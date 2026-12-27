@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>الصفحة غير موجودة | علي خضير</title>
+<!-- صفحة 404 لكل الموقع. تفهم الرابط الغلط: مؤكد = توجيه، محتمل = اقتراح، غير معروف = كل الوجهات. -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0f1c'/%3E%3Cpath d='M35 8 16 36h13l-4 20 23-30H34z' fill='%23f5b21b'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--bg:#0a0f1c;--panel:#121a2e;--panel2:#17213a;--line:#2b3859;--text:#f1f4fa;--muted:#aab5cc;--gold:#f5b21b;--ink:#1c1402;--focus:#ffcf5c}
+@media(prefers-color-scheme:light){:root{color-scheme:light;--bg:#f7f5f0;--panel:#fff;--panel2:#fff;--line:#d9d3c5;--text:#0e1a2c;--muted:#48566c;--focus:#0b5fd6}}
+*,::before,::after{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;align-items:center;background:var(--bg);color:var(--text);font:500 1rem/1.7 "IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif}
+main{width:min(100% - 32px,1000px);margin-inline:auto;padding-block:28px}
+h1,h2,p{margin:0}a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-block-end:14px}
+.code{font:800 1.125rem/1 system-ui,sans-serif;color:var(--muted)}
+button{min-height:44px;padding-inline:16px;border:1.5px solid var(--line);border-radius:12px;background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+h1{font:800 clamp(1.625rem,1.1rem + 2.2vw,2.75rem)/1.4 Kufam,"IBM Plex Sans Arabic",system-ui,sans-serif;text-wrap:balance}
+.lead{margin-block-start:8px;color:var(--muted);font-size:1.0625rem;max-width:60ch}
+.path{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom;direction:ltr;unicode-bidi:isolate;color:var(--text);font-weight:600}
+.guess{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-block-start:22px;padding:16px 20px;border-radius:16px;background:var(--gold);color:var(--ink)}
+.guess[hidden]{display:none}
+.guess small{display:block;font-size:.9375rem;font-weight:600}
+.guess strong{display:block;font-size:1.375rem;line-height:1.4}
+.guess b{flex:none;display:inline-flex;align-items:center;min-height:44px;padding-inline:20px;border-radius:12px;background:var(--ink);color:#fff}
+h2{margin-block:26px 12px;font-size:1.125rem}
+.go{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.go a{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.go a:hover{border-color:var(--gold)}
+.go img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;background:var(--panel2)}
+.go .me img{object-position:50% 22%}
+.go span{padding:12px 16px 16px}
+.go strong{display:block;font-size:1.1875rem}
+.go em{font-style:normal;color:var(--muted);font-size:.9375rem;line-height:1.6;display:block}
+@media(max-width:720px){body{align-items:start}.go{grid-template-columns:1fr;gap:12px}.go a{flex-direction:row;align-items:center}.go img{width:116px;height:92px;aspect-ratio:auto;flex:none}.go span{padding:10px 14px}.guess{flex-wrap:wrap}.guess b{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:no-preference){.go a,.guess b{transition:border-color .15s,transform .15s}.guess:hover b{transform:scale(1.03)}}
+</style>
+</head><body><main>
+<div class="top"><span class="code" aria-hidden="true">404</span><button type="button" id="lang" lang="en">English</button></div>
+<h1 data-t="h">هذه الصفحة غير موجودة</h1>
+<p class="lead"><span data-t="p">ممكن الرابط ناقص أو تغيّر مكانه:</span> <span class="path" id="path"></span></p>
+<a class="guess" id="guess" hidden href="/"><span><small data-t="g">أقرب شيء لرابطك</small><strong id="gname"></strong></span><b data-t="o">افتحها</b></a>
+<h2 data-t="w">وين تبغى تروح؟</h2>
+<nav class="go">
+<a class="me" href="/"><img src="/assets/photo.jpg" alt="" width="600" height="315"><span><strong data-t="a1">علي خضير</strong><em data-t="a2">صفحتي الشخصية: مشاريعي وخبراتي والسيرة الذاتية</em></span></a>
+<a href="/games/"><img src="/games/assets/store/og.jpg" alt="" width="600" height="315"><span><strong data-t="b1">متجر الألعاب</strong><em data-t="b2">مسابقات وألعاب جاهزة للعرض على الشاشة</em></span></a>
+<a href="/games/6-%20%D8%A3%D9%84%D8%B9%D8%A7%D8%A8%20%D8%AD%D8%B1%D9%83%D9%8A%D8%A9/%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%A3%D9%84%D8%B9%D8%A7%D8%A8%20%D8%A7%D9%84%D8%AD%D8%B1%D9%83%D9%8A%D8%A9.html"><img src="/games/6-%20%D8%A3%D9%84%D8%B9%D8%A7%D8%A8%20%D8%AD%D8%B1%D9%83%D9%8A%D8%A9/lib/og.jpg" alt="" width="600" height="315"><span><strong data-t="c1">المكتبة الحركية</strong><em data-t="c2">137 لعبة حركية، لكل لعبة مشهد يشرحها</em></span></a>
+</nav>
+</main>
+<script>
+(function(){
+var GAMES=[["sinjim","سين جيم","",""],["shater","شاطر أو محظوظ","",""],["haraj","حراج السيارات","",""],["sahm","سهمك الصاعد","","سوق الأسهم"],["huruf","ساحة الحروف","",""],["quran","المسابقة القرآنية","",""],["surah","سورة اليوم","",""],["muthabir","مُثابر","معركة الصعود","معركة الصعود"],["jawaher","جواهر المثابر","سباق التاج","سباق التاج"],["manana","من أنا؟","",""],["khutah","على خُطاه","",""],["blackhole","عبقرينو","الهروب من الثقب الأسود",""],["abqarino","عبقرينو الكلاسيكية","",""],["tarabee","ترابيع","","معركة المربعات"],["nufooz","خريطة النفوذ","",""],["hive","تحدي الخلية","",""],["forest","تحدي الغابة","",""],["baik","مسابقة البيك","",""],["emoji","إيموجي","",""],["kardees","كراديس","",""],["hunt","صيد الغابة","",""],["lanes","رايح جاي","",""],["dive","رحلة الغوص","",""],["ahzir","فِراسة","",""],["hazir","حزر أيش","صور حقيقية","صور حقيقية"],["malameh","ملامح","تسبق اللون","تسبق اللون"],["tawami","وين توأمي","","تطابق البطاقات"],["counter","العدّاد","",""],["buzzer","أسرع إصبع","",""],["wheel","عجلة الاختيار","",""],["penalty","ضربات الجزاء","",""],["truefalse","صح أو خطأ","",""],["ayat","أكمل الآية","",""],["puzzles50","50 لغز وتمرين ذهني","",""],["kashkelni","كشكلني","","مصنع الكشاكيل"],["weekly","مسابقة كشاكيل الأسبوعية","","على الجهاز"],["tasmeen","مشروع تسمين","",""],["prayer","تحدي الصلاة","","أكمل - اختر - رتب"],["picturepuzzles","ألغاز مصورة","",""],["cultural","كشاكيل ثقافية","",""],["haraki","مكتبة الألعاب الحركية","",""],["lettersrace","سباق الحروف","",""],["adhkar","كنز الأذكار","",""],["mawsooa","موسوعة الأسئلة الثقافية","",""],["bank1500","بنك 1500 سؤال","","للطباعة"],["xlsx","موسوعة الأسئلة Excel","","Excel للطباعة والتعديل"]],LIB='/games/6-%20%D8%A3%D9%84%D8%B9%D8%A7%D8%A8%20%D8%AD%D8%B1%D9%83%D9%8A%D8%A9/%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%A3%D9%84%D8%B9%D8%A7%D8%A8%20%D8%A7%D9%84%D8%AD%D8%B1%D9%83%D9%8A%D8%A9.html',D=document,$=function(i){return D.getElementById(i)};
+var EN={h:'This page doesn’t exist',p:'The link may be incomplete, or the page has moved:',g:'Closest match to your link',o:'Open',w:'Where would you like to go?',a1:'Ali Khudhayr',a2:'Personal page: projects, experience and CV',b1:'Games Store',b2:'Ready-to-play quizzes and games (in Arabic)',c1:'Active Games Library',c2:'137 active games, each with an animated scene (in Arabic)'},AR={};
+D.querySelectorAll('[data-t]').forEach(function(e){AR[e.dataset.t]=e.textContent});
+var PLACES={me:['/','علي خضير: الصفحة الشخصية','Ali Khudhayr: personal page'],cv:['/assets/Ali-Khudhayr-CV.pdf','السيرة الذاتية (PDF)','CV (PDF)'],work:['/#work','مشاريع علي خضير','Ali’s projects'],contact:['/#contact','التواصل مع علي','Contact Ali'],about:['/#about','نبذة عن علي','About Ali'],certs:['/#certificates','شهادات علي','Ali’s certificates'],exp:['/#experience','خبرات علي','Ali’s experience'],videos:['/#videos','فيديوهات علي','Ali’s videos'],store:['/games/','متجر الألعاب','Games Store'],lib:[LIB,'المكتبة الحركية','Active Games Library']};
+var WORDS={me:'home index main ali khudhayr alikhudhayr الرئيسية علي خضير',cv:'cv resume السيرة سيرة',work:'work projects project portfolio مشاريع المشاريع اعمالي',contact:'contact email linkedin تواصل',about:'about نبذة',certs:'certificates certificate certs شهادات',exp:'experience خبرات',videos:'videos video فيديوهات',store:'games game store gems play متجر العاب الالعاب المتجر',lib:'haraki haraka library kinetic حركية المكتبة'};
+/* توحيد الكتابة: حروف عربية وهمزات ورموز */
+function norm(s){return s.toLowerCase().replace(/[\u064b-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\.(html?|php|aspx?|pdf|docx?|png|jpe?g|webp)$/,'').replace(/[^a-z0-9\u0621-\u064a]+/g,' ').trim()}
+function dist(a,b){var m=[],i,j;for(i=0;i<=a.length;i++){m[i]=[i];for(j=1;j<=b.length;j++)m[i][j]=!i?j:Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1),i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1]?m[i-2][j-2]+1:99)}return m[a.length][b.length]}
+function near(a,b){a=a.replace(/ /g,'');b=b.replace(/ /g,'');var m=Math.max(a.length,b.length);if(!m)return 0;var r=1-dist(a,b)/m;if(Math.min(a.length,b.length)>3&&(a.indexOf(b)>=0||b.indexOf(a)>=0))r=Math.max(r,.82);return r}
+/* يرجع [الدرجة، الرابط، الاسم بالعربي، الاسم بالإنجليزي] */
+function find(path){
+  var seg=path.split('/').filter(Boolean),first=norm(seg[0]||''),last=norm((seg[seg.length-1]||'').replace(/^\d+\s*-\s*/,'')),inGames=near(first,'games')>=.75,best=[0];
+  function put(s,x){if(s>best[0])best=[s].concat(x)}
+  if(!last)return best;
+  if(inGames&&seg.length===1)return [first==='games'||first==='game'?1:.8].concat(PLACES.store);
+  Object.keys(WORDS).forEach(function(k){if(inGames&&k!=='lib')return;norm(WORDS[k]).split(' ').forEach(function(w){var s=w===last?1:last.length<3?0:near(last,w)*.92;if(seg.length>1&&!inGames)s*=.9;put(s,PLACES[k])})});
+  GAMES.forEach(function(g){[g[0],norm(g[1]),norm(g[1]+' '+g[2]),norm(g[3])].forEach(function(w){var s=last.length<3?0:w===last?.95:near(last,w)*.93;put(s,['/games/#/game/'+g[0],g[1],g[1]])});});
+  if(best[0]<.68&&inGames)return [.7].concat(PLACES.store);
+  return best}
+var raw=location.pathname,path=raw;try{path=decodeURIComponent(raw)}catch(e){}
+var hit=find(path),asset=/\.(png|jpe?g|webp|svg|css|js|json|mp4|ico|woff2?)$/i.test(path);
+/* مطابقة مؤكدة: توجيه مباشر، بشرط ألا نكون راجعين من نفس التوجيه */
+var been=false;try{been=sessionStorage.getItem('404')===raw;if(hit[0]===1&&!asset&&!been)sessionStorage.setItem('404',raw)}catch(e){been=true}
+if(hit[0]===1&&!asset&&!been){location.replace(hit[1]);return}
+$('path').textContent=path.length>70?path.slice(0,70)+'…':path;
+if(hit[0]>=.68){$('guess').href=hit[1];$('guess').hidden=false}
+function show(l){var T=l==='en'?EN:AR;D.documentElement.lang=l;D.documentElement.dir=l==='en'?'ltr':'rtl';D.querySelectorAll('[data-t]').forEach(function(e){e.textContent=T[e.dataset.t]});$('gname').textContent=l==='en'?hit[3]||'':hit[2]||'';$('gname').dir='auto';$('lang').textContent=l==='en'?'العربية':'English';$('lang').lang=l==='en'?'ar':'en';D.title=(l==='en'?'Page not found | Ali Khudhayr':'الصفحة غير موجودة | علي خضير')}
+var arabic=/[\u0600-\u06ff]/.test(path)||/^\/games?(\/|$)/i.test(path)||/^ar/i.test(navigator.language||'');
+show(arabic?'ar':'en');$('lang').addEventListener('click',function(){show(D.documentElement.lang==='en'?'ar':'en')});
+var f=D.createElement('style');f.textContent="@font-face{font-family:\"Kufam\";font-style:normal;font-weight:800;font-display:swap;src:url(\"@@assets/store/fonts/kufam-arabic-800.5f237a35.woff2\") format(\"woff2\");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFC}@font-face{font-family:\"IBM Plex Sans Arabic\";font-style:normal;font-weight:500;font-display:swap;src:url(\"@@assets/store/fonts/plex-arabic-500.90aef64f.woff2\") format(\"woff2\");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFC}@font-face{font-family:\"IBM Plex Sans Arabic\";font-style:normal;font-weight:700;font-display:swap;src:url(\"@@assets/store/fonts/plex-arabic-700.04c730b4.woff2\") format(\"woff2\");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFC}".replace(/@@/g,'/games/');D.head.append(f);
+})();
+</script>
+</body></html>
