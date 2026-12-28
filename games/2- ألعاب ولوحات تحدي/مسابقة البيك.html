@@ -833,7 +833,7 @@ details.more[open]>summary::after{transform:rotate(180deg)}
 <script>
 'use strict';
 const SOLO = "baik";
-const BRAND = {"name":"مسابقة البيك","words":[["مسابقة","#fff"],["البيك","#ffd21f"]],"tagline":"مين يطلّع أدسم وجبة؟","why":["٢٨ علبة: صدر وفخذ ورجل وجناح وثوم","كل قطعة بسعراتها، والحرّاق يسرق أعلى قطعة"],"orbs":["drumstick","fries","chili","garlic"],"ambient":[{"a":"fries","x":"2%","y":"62%","s":4.4,"an":"amb-c","d":5.5},{"a":"ketchup","x":"93.5%","y":"30%","s":3.8,"an":"amb-c","d":6.5,"dl":-2}],"tile":"tile_baik","pot":"mealbox"};
+const BRAND = {"name":"مسابقة البيك","words":[["مسابقة","#fff"],["البيك","#ffd21f"]],"tagline":"مين يطلّع أدسم وجبة؟","why":["28 علبة: صدر وفخذ ورجل وجناح وثوم","كل قطعة بسعراتها، والحرّاق يسرق أعلى قطعة"],"orbs":["drumstick","fries","chili","garlic"],"ambient":[{"a":"fries","x":"2%","y":"62%","s":4.4,"an":"amb-c","d":5.5},{"a":"ketchup","x":"93.5%","y":"30%","s":3.8,"an":"amb-c","d":6.5,"dl":-2}],"tile":"tile_baik","pot":"mealbox"};
 const SPRITES = {"crown":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\"><defs><radialGradient id=\"gs\" cx=\"0.5\" cy=\"0.5\" r=\"0.5\"><stop offset=\"0\" stop-color=\"#000\" stop-opacity=\"0.32\"/><stop offset=\"0.7\" stop-color=\"#000\" stop-opacity=\"0.12\"/><stop offset=\"1\" stop-color=\"#000\" stop-opacity=\"0\"/></radialGradient><linearGradient id=\"cr\" x1=\"0.500\" y1=\"0.000\" x2=\"0.500\" y2=\"1.000\"><stop offset=\"0\" stop-color=\"#ffb300\" stop-opacity=\"0.95\"/><stop offset=\"1\" stop-color=\"#ffe46a\" stop-opacity=\"0.55\"/></linearGradient><linearGradient id=\"cv\" x1=\"0.500\" y1=\"0.000\" x2=\"0.500\" y2=\"1.000\"><stop offset=\"0\" stop-color=\"#d81e3c\"/><stop offset=\"1\" stop-color=\"#7a0b22\"/></linearGradient><linearGradient id=\"cg\" x1=\"0.500\" y1=\"0.000\" x2=\"0.500\" y2=\"1.000\"><stop offset=\"0\" stop-color=\"#fff07a\"/><stop offset=\"0.5\" stop-color=\"#ffc821\"/><stop offset=\"1\" stop-color=\"#f09a0c\"/></linearGradient><linearGradient id=\"cb\" x1=\"0.500\" y1=\"0.000\" x2=\"0.500\" y2=\"1.000\"><stop offset=\"0\" stop-color=\"#ffd84a\"/><stop offset=\"1\" stop-color=\"#e88a0a\"/></linearGradient><radialGradient id=\"cp\" cx=\"0.38\" cy=\"0.3\" r=\"0.8\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"0.5\" stop-color=\"#ffe9a0\"/><stop offset=\"1\" stop-color=\"#f5b81e\"/></radialGradient></defs><ellipse cx=\"120\" cy=\"224\" rx=\"90\" ry=\"10\" fill=\"url(#gs)\"/>\n    <path d=\"M66.4 134.6 L0.2 134.3 L66 127Z M66.6 120 L22.4 106.4 L68.2 112.7Z M70.7 106 L14 71.7 L74.2 99.4Z M78.3 93.7 L47.5 59.2 L83.5 88.2Z M89 83.8 L58.2 25.1 L95.5 79.9Z M102 77.1 L93.3 31.6 L109.2 75.1Z M116.2 74.1 L120 8 L123.8 74.1Z M130.8 75.1 L146.7 31.6 L138 77.1Z M144.5 79.9 L181.8 25.1 L151 83.8Z M156.5 88.2 L192.5 59.2 L161.7 93.7Z M165.8 99.4 L226 71.7 L169.3 106Z M171.8 112.7 L217.6 106.4 L173.4 120Z M174 127 L239.8 134.3 L173.6 134.6Z\" fill=\"url(#cr)\"/>\n    <path d=\"M44 150 C60 86 180 86 196 150 L196 186 L44 186Z\" fill=\"url(#cv)\" stroke=\"#6a3400\" stroke-width=\"7\" stroke-linejoin=\"round\"/>\n    <path d=\"M36 196 L18 92 L60 134 L74 72 L102 122 L120 46 L138 122 L166 72 L180 134 L222 92 L204 196 Q120 226 36 196Z\" fill=\"url(#cg)\" stroke=\"#6a3400\" stroke-width=\"8.5\" stroke-linejoin=\"round\"/>\n    <path d=\"M204 196 L222 92 L196 118 L184 196 Q120 220 56 204 Q120 226 204 196Z\" fill=\"#c26a00\" opacity=\".55\"/>\n    <path d=\"M32 112 L58 148 L74 92 L100 142 L120 66 L112 136 L90 156 L72 118 L62 166 L38 138Z\" fill=\"#fff8c0\" opacity=\".6\"/>\n    <path d=\"M32 166 Q120 196 208 166 L204 200 Q120 228 36 200Z\" fill=\"url(#cb)\" stroke=\"#6a3400\" stroke-width=\"6.5\" stroke-linejoin=\"round\"/>\n    <path d=\"M42 176 Q120 202 198 176\" fill=\"none\" stroke=\"#fff6c4\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\".8\"/>\n    <circle cx=\"18\" cy=\"88\" r=\"11\" fill=\"url(#cp)\" stroke=\"#6a3400\" stroke-width=\"6\"/><ellipse cx=\"14.7\" cy=\"84.48\" rx=\"3.96\" ry=\"2.42\" fill=\"#fff\" opacity=\"0.9\" transform=\"rotate(-28 14.7 84.48)\"/><circle cx=\"74\" cy=\"66\" r=\"11\" fill=\"url(#cp)\" stroke=\"#6a3400\" stroke-width=\"6\"/><ellipse cx=\"70.7\" cy=\"62.48\" rx=\"3.96\" ry=\"2.42\" fill=\"#fff\" opacity=\"0.9\" transform=\"rotate(-28 70.7 62.48)\"/><circle cx=\"166\" cy=\"66\" r=\"11\" fill=\"url(#cp)\" stroke=\"#6a3400\" stroke-width=\"6\"/><ellipse cx=\"162.7\" cy=\"62.48\" rx=\"3.96\" ry=\"2.42\" fill=\"#fff\" opacity=\"0.9\" transform=\"rotate(-28 162.7 62.48)\"/><circle cx=\"222\" cy=\"88\" r=\"11\" fill=\"url(#cp)\" stroke=\"#6a3400\" stroke-width=\"6\"/><ellipse cx=\"218.7\" cy=\"84.48\" rx=\"3.96\" ry=\"2.42\" fill=\"#fff\" opacity=\"0.9\" transform=\"rotate(-28 218.7 84.48)\"/>\n    <g transform=\"translate(120 34)\"><path d=\"M0 -17 L15.3 0 L0 17 L-15.3 0Z\" fill=\"#ff3a5c\" stroke=\"#6a3400\" stroke-width=\"4.5\" stroke-linejoin=\"round\"/><path d=\"M0 -17 L15.3 0 L0 0Z\" fill=\"#ff9fb0\"/><path d=\"M0 17 L-15.3 0 L0 0Z\" fill=\"#a80d30\"/></g>\n    <g transform=\"translate(120 134)\"><path d=\"M0 -22 L19.8 0 L0 22 L-19.8 0Z\" fill=\"#ff2f55\" stroke=\"#6a3400\" stroke-width=\"4.5\" stroke-linejoin=\"round\"/><path d=\"M0 -22 L19.8 0 L0 0Z\" fill=\"#ffa3b6\"/><path d=\"M0 22 L-19.8 0 L0 0Z\" fill=\"#a30b2e\"/></g>\n    <g transform=\"translate(72 188)\"><path d=\"M0 -13 L11.700000000000001 0 L0 13 L-11.700000000000001 0Z\" fill=\"#1fc26b\" stroke=\"#6a3400\" stroke-width=\"4.5\" stroke-linejoin=\"round\"/><path d=\"M0 -13 L11.700000000000001 0 L0 0Z\" fill=\"#a6ffcf\"/><path d=\"M0 13 L-11.700000000000001 0 L0 0Z\" fill=\"#0b7a44\"/></g><g transform=\"translate(168 188)\"><path d=\"M0 -13 L11.700000000000001 0 L0 13 L-11.700000000000001 0Z\" fill=\"#1fc26b\" stroke=\"#6a3400\" stroke-width=\"4.5\" stroke-linejoin=\"round\"/><path d=\"M0 -13 L11.700000000000001 0 L0 0Z\" fill=\"#a6ffcf\"/><path d=\"M0 13 L-11.700000000000001 0 L0 0Z\" fill=\"#0b7a44\"/></g>\n    <g transform=\"translate(120 197)\"><path d=\"M0 -15 L13.5 0 L0 15 L-13.5 0Z\" fill=\"#2f7bff\" stroke=\"#6a3400\" stroke-width=\"4.5\" stroke-linejoin=\"round\"/><path d=\"M0 -15 L13.5 0 L0 0Z\" fill=\"#b4d3ff\"/><path d=\"M0 15 L-13.5 0 L0 0Z\" fill=\"#123fae\"/></g>\n    <path d=\"M38 29 Q38 44 53 44 Q38 44 38 59 Q38 44 23 44 Q38 44 38 29Z\" fill=\"#fff\"/><path d=\"M210 28 Q210 40 222 40 Q210 40 210 52 Q210 40 198 40 Q210 40 210 28Z\" fill=\"#fff\"/><path d=\"M158 10 Q158 18 166 18 Q158 18 158 26 Q158 18 150 18 Q158 18 158 10Z\" fill=\"#fff\"/><path d=\"M120 121 Q120 126 125 126 Q120 126 120 131 Q120 126 115 126 Q120 126 120 121Z\" fill=\"#fff\"/></svg>","swapG":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\"><defs><radialGradient id=\"swapG-c\" cx=\"0.34\" cy=\"0.22\" r=\"0.95\"><stop offset=\"0\" stop-color=\"#fff3a8\"/><stop offset=\"0.5\" stop-color=\"#ffcf3a\"/><stop offset=\"1\" stop-color=\"#e89a10\"/></radialGradient><radialGradient id=\"swapG-f\" cx=\"0.36\" cy=\"0.28\" r=\"0.85\"><stop offset=\"0\" stop-color=\"#fff6c2\"/><stop offset=\"0.5\" stop-color=\"#ffd84a\"/><stop offset=\"1\" stop-color=\"#f2ab1e\"/></radialGradient><linearGradient id=\"swapG-s\" x1=\"0.500\" y1=\"0.000\" x2=\"0.500\" y2=\"1.000\"><stop offset=\"0\" stop-color=\"#fffbe0\"/><stop offset=\"1\" stop-color=\"#ffd84a\"/></linearGradient><linearGradient id=\"swapG-a\" x1=\"0.500\" y1=\"0.000\" x2=\"0.500\" y2=\"1.000\"><stop offset=\"0\" stop-color=\"#c07bff\"/><stop offset=\"1\" stop-color=\"#7a2ce8\"/></linearGradient><linearGradient id=\"swapG-b\" x1=\"0.500\" y1=\"0.000\" x2=\"0.500\" y2=\"1.000\"><stop offset=\"0\" stop-color=\"#9a50f5\"/><stop offset=\"1\" stop-color=\"#5a18c4\"/></linearGradient></defs><circle cx=\"120\" cy=\"120\" r=\"70\" fill=\"url(#swapG-c)\" stroke=\"#7a4300\" stroke-width=\"9\"/>\n    <circle cx=\"120\" cy=\"120\" r=\"66\" fill=\"none\" stroke=\"#b56c00\" stroke-width=\"6\" stroke-dasharray=\"5 6\"/>\n    <circle cx=\"120\" cy=\"120\" r=\"54\" fill=\"url(#swapG-f)\" stroke=\"#d9920e\" stroke-width=\"5\"/>\n    <path d=\"M82 148C100 172 146 170 164 136C160 160 142 172 120 172C104 172 90 162 82 148Z\" fill=\"#c9860e\" opacity=\".55\"/>\n    <path d=\"M120 86L128.8 107.9L152.3 109.5L134.3 124.6L140 147.5L120 135L100 147.5L105.7 124.6L87.7 109.5L111.2 107.9Z\" fill=\"#b56c00\" transform=\"translate(2.5 3)\"/><path d=\"M120 86L128.8 107.9L152.3 109.5L134.3 124.6L140 147.5L120 135L100 147.5L105.7 124.6L87.7 109.5L111.2 107.9Z\" fill=\"url(#swapG-s)\" stroke=\"#a86a00\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/>\n    <ellipse cx=\"88\" cy=\"88\" rx=\"17\" ry=\"8\" fill=\"#fff\" opacity=\"0.9\" transform=\"rotate(-38 88 88)\"/>\n    <path d=\"M29.5 67.8A104.5 104.5 0 0 1 213.9 74.2L223.3 69.6L215 120L187.5 87.1L196.8 82.5A85.5 85.5 0 0 0 46 77.3Z\" fill=\"url(#swapG-a)\" stroke=\"#2e0d6e\" stroke-width=\"8\" stroke-linejoin=\"round\"/><path d=\"M210.5 172.3A104.5 104.5 0 0 1 26.1 165.8L16.7 170.4L25 120L52.5 152.9L43.2 157.5A85.5 85.5 0 0 0 194 162.8Z\" fill=\"url(#swapG-b)\" stroke=\"#2e0d6e\" stroke-width=\"8\" stroke-linejoin=\"round\"/>\n    <path d=\"M39.9 61.8A99 99 0 0 1 166.5 32.6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" opacity=\".7\"/></svg>","tile_gold":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\"><defs><linearGradient id=\"tile_gold-f\" x1=\"0.750\" y1=\"0.067\" x2=\"0.250\" y2=\"0.933\"><stop offset=\"0\" stop-color=\"#fff09a\"/><stop offset=\"0.5\" stop-color=\"#ffd23a\"/><stop offset=\"1\" stop-color=\"#fbb41e\"/></linearGradient></defs><rect x=\"6\" y=\"6\" width=\"228\" height=\"228\" rx=\"24\" fill=\"#f0a818\" stroke=\"#7a4300\" stroke-width=\"9\"/>\n    <path d=\"M12 30C12 20 20 12 30 12H210C220 12 228 20 228 30L198 40H42Z\" fill=\"#fffbd0\"/>\n    <path d=\"M12 30L42 40V200L12 210Z\" fill=\"#ffec8a\"/>\n    <path d=\"M228 30L198 40V200L228 210Z\" fill=\"#e8980e\"/>\n    <path d=\"M12 210L42 200H198L228 210C228 220 220 228 210 228H30C20 228 12 220 12 210Z\" fill=\"#c67c06\"/>\n    <rect x=\"40\" y=\"38\" width=\"160\" height=\"164\" rx=\"10\" fill=\"url(#tile_gold-f)\" stroke=\"#a86200\" stroke-width=\"4\"/>\n    <clipPath id=\"tile_gold-c\"><rect x=\"42\" y=\"40\" width=\"156\" height=\"160\" rx=\"9\"/></clipPath>\n    <g clip-path=\"url(#tile_gold-c)\"><path d=\"M42 112L114 40H154L42 152ZM42 176L176 40H194L42 194Z\" fill=\"#fff\" opacity=\".34\"/><path d=\"M198 120V200H110Z\" fill=\"#e89a10\" opacity=\".22\"/></g>\n    <path d=\"M26 1Q30 22 51 26Q30 30 26 51Q22 30 1 26Q22 22 26 1Z\" fill=\"#fff\"/><path d=\"M214 6Q217.2 22.8 234 26Q217.2 29.2 214 46Q210.8 29.2 194 26Q210.8 22.8 214 6Z\" fill=\"#fff\"/><path d=\"M26 196Q28.9 211.1 44 214Q28.9 216.9 26 232Q23.1 216.9 8 214Q23.1 211.1 26 196Z\" fill=\"#fff\"/><path d=\"M214 189Q218 210 239 214Q218 218 214 239Q210 218 189 214Q210 210 214 189Z\" fill=\"#fff\"/></svg>","breast":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\"><defs><radialGradient id=\"b0_gs\" cx=\"0.5\" cy=\"0.5\" r=\"0.5\"><stop offset=\"0\" stop-color=\"#000\" stop-opacity=\"0.32\"/><stop offset=\"0.7\" stop-color=\"#000\" stop-opacity=\"0.12\"/><stop offset=\"1\" stop-color=\"#000\" stop-opacity=\"0\"/></radialGradient><linearGradient id=\"b0_bn\" x1=\"0.500\" y1=\"0.000\" x2=\"0.500\" y2=\"1.000\"><stop offset=\"0\" stop-color=\"#fffaf0\"/><stop offset=\"1\" stop-color=\"#f3deb4\"/></linearGradient><path id=\"b0_ap\" d=\"M120 33Q126 18 132 33Q139 18 145 34Q153 18 159 35Q167 22 169 37Q187 21 189 45Q207 34 204 55Q227 49 217 70Q238 72 223 86Q239 90 225 97Q241 108 222 112Q234 132 211 130Q219 152 197 145Q201 163 184 154Q187 174 170 164Q174 178 161 169Q166 190 146 181Q150 195 139 186Q137 211 118 192Q110 204 110 190Q99 200 101 185Q82 196 84 174Q73 183 76 168Q65 178 68 164Q51 174 53 154Q40 163 44 148Q21 155 29 132Q13 136 23 122Q9 124 19 114Q-2 110 15 97Q2 93 16 90Q3 81 18 80Q7 67 24 68Q15 45 39 52Q35 38 47 47Q47 25 64 39Q67 21 78 35Q86 15 97 34Q109 12 120 33Z\"/><clipPath id=\"b0_ac\"><use href=\"#b0_ap\"/></clipPath><radialGradient id=\"b0_ag\" cx=\"0.34\" cy=\"0.26\" r=\"0.9\"><stop offset=\"0\" stop-color=\"#ffd86a\"/><stop offset=\"0.5\" stop-color=\"#f8a629\"/><stop offset=\"1\" stop-color=\"#d9780f\"/></radialGradient><linearGradient id=\"b0_t\" x1=\"0.500\" y1=\"0.000\" x2=\"0.500\" y2=\"1.000\"><stop offset=\"0\" stop-color=\"#ee3a2c\"/><stop offset=\"1\" stop-color=\"#b81a16\"/></linearGradient></defs><ellipse cx=\"120\" cy=\"226\" rx=\"96\" ry=\"10\" fill=\"url(#b0_gs)\"/>\n    <path d=\"M6 150 L40 134 L204 134 L234 150 L214 206 H26Z\" fill=\"#fff6e4\" stroke=\"#5a2606\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\n    <path d=\"M18 162h12v12h-12ZM210 162h12v12h-12ZM30 150h12v12h-12ZM198 150h12v12h-12ZM42 162h12v12h-12ZM186 162h12v12h-12ZM54 150h12v12h-12ZM174 150h12v12h-12ZM66 162h12v12h-12ZM162 162h12v12h-12ZM78 150h12v12h-12ZM150 150h12v12h-12Z\" fill=\"#e22a24\"/>\n    <use href=\"#b0_ap\" fill=\"#a44c07\" stroke=\"#5a2606\" stroke-width=\"8\" stroke-linejoin=\"round\"/><g clip-path=\"url(#b0_ac)\"><use href=\"#b0_ap\" fill=\"url(#b0_ag)\" transform=\"translate(-7,-9)\"/><path d=\"M40 62Q45 50 57 55Q62 50 66 56Q72 54 72 61Q72 72 61 69Q52 76 44 67Q38 67 40 62ZM106 64Q107 75 96 71Q89 75 89 67Q82 64 88 59Q84 49 94 50Q101 43 104 52Q114 57 106 64ZM112 60Q112 54 117 57Q124 49 131 57Q142 55 139 66Q137 78 127 74Q119 80 114 72Q103 67 112 60ZM165 72Q162 78 155 74Q151 79 148 74Q133 72 138 58Q142 43 156 48Q167 45 170 57Q176 67 165 72ZM46 93Q38 98 32 91Q21 89 29 80Q35 71 43 77Q48 72 52 78Q63 78 58 88Q54 97 46 93ZM81 74Q91 72 92 82Q100 92 87 98Q79 107 72 97Q65 96 68 89Q63 81 72 77Q75 70 81 74ZM47 118Q42 113 48 111Q48 102 56 105Q62 101 62 108Q72 115 64 122Q63 130 56 127Q45 128 47 118Z\" fill=\"#ffc95a\" stroke=\"#d98d1e\" stroke-width=\"2.6\"/><path d=\"M171 53Q179 46 186 53Q196 55 194 65Q196 74 187 76Q184 83 178 79Q165 82 162 68Q158 55 171 53ZM98 99Q84 100 89 86Q93 79 100 82Q105 78 110 83Q120 80 123 90Q122 101 110 99Q104 105 98 99ZM145 73Q159 79 149 92Q142 102 133 96Q123 100 120 90Q111 83 121 76Q127 66 137 72Q142 68 145 73ZM161 95Q151 90 162 85Q166 76 173 83Q180 78 182 87Q189 91 181 94Q180 102 174 98Q166 105 161 95ZM211 76Q217 79 212 83Q214 89 208 89Q200 99 190 89Q179 85 186 76Q188 68 196 71Q207 65 211 76ZM98 117Q100 124 93 123Q87 130 81 123Q73 126 74 118Q73 107 83 110Q88 104 91 110Q100 109 98 117ZM111 106Q108 98 116 98Q127 92 127 104Q134 110 127 117Q126 129 116 121Q108 121 112 115Q105 111 111 106ZM172 115Q163 126 151 119Q140 120 140 108Q137 101 144 99Q148 93 155 95Q165 91 171 100Q180 106 172 115ZM174 100Q180 92 186 99Q196 101 189 109Q188 116 182 112Q178 117 176 111Q169 112 171 106Q168 100 174 100ZM54 147Q43 155 36 142Q26 131 39 123Q46 115 55 122Q63 123 62 131Q68 137 60 141Q61 148 54 147ZM70 131Q83 126 88 140Q94 144 89 149Q86 162 73 159Q65 163 61 155Q54 153 58 146Q56 131 70 131ZM112 151Q107 154 105 149Q95 147 101 139Q102 132 108 135Q114 129 119 136Q126 135 124 142Q123 155 112 151ZM147 131Q154 129 156 137Q164 148 151 154Q144 161 136 155Q125 156 124 144Q121 138 128 135Q135 125 147 131ZM86 152Q89 145 95 149Q106 146 106 157Q110 163 103 165Q98 174 90 167Q84 169 85 163Q78 157 86 152Z\" fill=\"#f6a531\" stroke=\"#bd6a0d\" stroke-width=\"2.6\"/><path d=\"M156 150Q148 151 150 143Q147 137 153 137Q160 128 168 135Q180 135 175 146Q176 152 170 150Q163 158 156 150ZM128 178Q123 186 116 180Q103 180 107 167Q107 157 117 160Q127 154 131 165Q137 165 133 170Q136 178 128 178Z\" fill=\"#d87f16\" stroke=\"#8f4707\" stroke-width=\"2.6\"/><path d=\"M53 57Q57 55 56 60Q53 64 50 61Q45 62 47 58Q50 55 53 57ZM93 58Q88 54 94 53Q95 51 96 53Q99 53 97 56Q97 61 93 58ZM123 60Q126 60 124 62Q122 66 118 63Q115 65 115 61Q118 56 123 60ZM144 58Q141 55 144 54Q148 50 152 53Q157 55 153 58Q148 62 144 58ZM178 58Q179 63 175 62Q169 65 167 59Q170 53 175 57Q178 56 178 59ZM32 81Q35 77 39 79Q44 78 42 82Q40 85 37 83Q33 85 32 81ZM81 82Q79 87 75 84Q70 84 73 80Q75 76 78 79Q82 79 81 82ZM93 86Q96 82 100 85Q106 84 103 89Q99 92 95 89Q92 90 93 86ZM134 81Q130 85 125 81Q122 81 124 78Q128 73 133 76Q138 78 134 81ZM165 85Q168 82 171 87Q171 90 168 88Q166 91 164 88Q160 86 165 85ZM196 79Q194 81 192 79Q187 78 192 74Q195 71 198 75Q201 79 196 79ZM53 109Q56 107 56 110Q58 111 56 112Q54 117 51 113Q48 108 53 109ZM82 115Q78 117 79 113Q80 110 82 112Q84 110 85 113Q86 118 82 115ZM118 102Q121 102 119 105Q120 109 116 107Q112 108 114 105Q113 99 118 102ZM148 105Q143 101 149 100Q154 97 158 102Q156 107 151 105Q149 107 148 105ZM181 101Q182 106 178 104Q176 106 175 103Q174 98 178 101Q180 99 181 101ZM38 130Q39 123 45 126Q50 126 47 131Q46 134 43 132Q39 133 38 130ZM74 139Q72 145 66 142Q61 142 64 137Q66 133 70 136Q73 135 74 139ZM104 139Q105 136 107 137Q109 135 111 138Q114 142 109 141Q105 143 104 139ZM141 139Q139 143 136 141Q131 142 131 137Q132 134 135 135Q141 133 141 139ZM94 153Q98 154 94 156Q93 159 91 157Q85 157 89 153Q92 149 94 153Z\" fill=\"#ffe587\"/></g><use href=\"#b0_ap\" fill=\"none\" stroke=\"#5a2606\" stroke-width=\"8\" stroke-linejoin=\"round\"/>\n    <path d=\"M58 88 C70 62 96 54 118 58\" fill=\"none\" stroke=\"#fff2b8\" stroke-width=\"10\" stroke-linecap=\"round\" opacity=\".75\"/>\n    <path d=\"M66 67Q66 76 75 76Q66 76 66 85Q66 76 57 76Q66 76 66 67ZM172 68Q172 74 178 74Q172 74 172 80Q172 74 166 74Q172 74 172 68ZM104 107Q104 112 109 112Q104 112 104 117Q104 112 99 112Q104 112 104 107Z\" fill=\"#fff\"/>\n    <path d=\"M22 176 Q120 204 218 176 L198 224 Q198 228 192 228 H48 Q42 228 42 224Z\" fill=\"url(#b0_t)\" stroke=\"#5a2606\" stroke-width=\"7\" stroke-linejoin=\"round\"/>\n    <path d=\"M36 192 Q120 216 204 192 L201 200 Q120 224 39 200Z\" fill=\"#fff4d8\"/>\n    <path d=\"M48 222 H192 L196 212 Q120 228 44 212Z\" fill=\"#8f1210\" opacity=\".5\"/>\n    <path d=\"M92 34 C82 24 100 18 90 6\" fill=\"none\" stroke=\"#c9843a\" stroke-width=\"11\" stroke-linecap=\"round\" opacity=\".35\"/><path d=\"M92 34 C82 24 100 18 90 6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"6.5\" stroke-linecap=\"round\"/><path d=\"M150 32 C140 22 158 16 148 4\" fill=\"none\" stroke=\"#c9843a\" stroke-width=\"11\" stroke-linecap=\"round\" opacity=\".35\"/><path d=\"M150 32 C140 22 158 16 148 4\" fill=\"none\" stroke=\"#fff\" stroke-width=\"6.5\" stroke-linecap=\"round\"/>\n    <path d=\"M20 27Q21.95 38.05 33 40Q21.95 41.95 20 53Q18.05 41.95 7 40Q18.05 38.05 20 27ZM222 17Q223.65 26.35 233 28Q223.65 29.65 222 39Q220.35 29.65 211 28Q220.35 26.35 222 17Z\" fill=\"#ffd84a\" stroke=\"#a9610a\" stroke-width=\"3\" stroke-linejoin=\"round\"/></svg>","thigh":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\"><defs><radialGradient id=\"b1_gs\" cx=\"0.5\" cy=\"0.5\" r=\"0.5\"><stop offset=\"0\" stop-color=\"#000\" stop-opacity=\"0.32\"/><stop offset=\"0.7\" stop-color=\"#000\" stop-opacity=\"0.12\"/><stop offset=\"1\" stop-color=\"#000\" stop-opacity=\"0\"/></radialGradient><linearGradient id=\"b1_bn\" x1=\"0.500\" y1=\"0.000\" x2=\"0.500\" y2=\"1.000\"><stop offset=\"0\" stop-color=\"#fffaf0\"/><stop offset=\"1\" stop-color=\"#f3deb4\"/></linearGradient><path id=\"b1_ap\" d=\"M144 81Q146 63 161 77Q164 56 177 74Q192 60 193 81Q209 71 205 90Q229 89 214 108Q232 112 216 120Q234 130 214 137Q227 147 211 147Q224 169 198 168Q206 188 184 181Q189 202 171 192Q175 206 163 197Q166 218 149 206Q148 226 135 212Q122 235 111 211Q101 224 101 208Q89 220 90 203Q71 216 72 193Q56 203 60 185Q38 194 44 171Q30 177 37 165Q12 167 25 145Q4 141 21 127Q4 123 20 116Q5 109 21 105Q5 90 27 89Q16 70 38 74Q33 47 57 59Q57 44 66 57Q74 36 85 55Q93 39 98 56Q111 40 113 61Q134 51 129 73Q146 63 144 81Z\"/><clipPath id=\"b1_ac\"><use href=\"#b1_ap\"/></clipPath><radialGradient id=\"b1_ag\" cx=\"0.34\" cy=\"0.26\" r=\"0.9\"><stop offset=\"0\" stop-color=\"#ffd86a\"/><stop offset=\"0.5\" stop-color=\"#f8a629\"/><stop offset=\"1\" stop-color=\"#d9780f\"/></radialGradient></defs><ellipse cx=\"120\" cy=\"226\" rx=\"80\" ry=\"10\" fill=\"url(#b1_gs)\"/>\n    <path d=\"M128 92 L162 42\" stroke=\"#5a2606\" stroke-width=\"44\" stroke-linecap=\"round\"/>\n    <g fill=\"#5a2606\" stroke=\"#5a2606\" stroke-width=\"12\"><path d=\"M134 84L170 36\" stroke-width=\"36\" stroke-linecap=\"round\" fill=\"none\"/><circle cx=\"179\" cy=\"42\" r=\"15\"/><circle cx=\"161\" cy=\"30\" r=\"15\"/></g><g fill=\"url(#b1_bn)\" stroke=\"url(#b1_bn)\" stroke-width=\"0\"><path d=\"M134 84L170 36\" stroke-width=\"24\" stroke-linecap=\"round\" fill=\"none\" stroke=\"#fbeccb\"/><circle cx=\"179\" cy=\"42\" r=\"15\"/><circle cx=\"161\" cy=\"30\" r=\"15\"/></g><path d=\"M138 87L174 39\" stroke=\"#d9bb85\" stroke-width=\"8\" stroke-linecap=\"round\"/><ellipse cx=\"158\" cy=\"27\" rx=\"6\" ry=\"5\" fill=\"#fff\" transform=\"rotate(-30 158 27)\"/>\n    <use href=\"#b1_ap\" fill=\"#a44c07\" stroke=\"#5a2606\" stroke-width=\"8\" stroke-linejoin=\"round\"/><g clip-path=\"url(#b1_ac)\"><use href=\"#b1_ap\" fill=\"url(#b1_ag)\" transform=\"translate(-7,-9)\"/><path d=\"M53 78Q56 67 66 72Q77 69 77 81Q80 92 69 92Q64 98 60 92Q51 93 52 84Q47 80 53 78ZM108 83Q104 93 97 85Q91 87 93 81Q84 74 94 69Q95 62 102 67Q109 63 109 71Q118 78 108 83ZM39 98Q46 89 50 100Q57 102 52 107Q55 113 49 113Q45 121 40 114Q33 115 35 108Q29 100 39 98ZM86 117Q82 122 78 117Q66 122 63 109Q62 98 72 99Q81 92 89 99Q98 98 98 107Q98 119 86 117ZM117 93Q124 89 126 97Q133 97 130 103Q136 115 123 118Q112 126 107 114Q99 109 105 103Q106 91 117 93ZM29 152Q18 147 26 137Q35 124 49 132Q62 132 59 145Q60 152 53 152Q48 159 41 155Q34 159 29 152ZM80 127Q88 136 79 144Q78 152 71 149Q56 146 61 132Q57 126 65 124Q67 116 74 121Q80 120 80 127Z\" fill=\"#ffc95a\" stroke=\"#d98d1e\" stroke-width=\"2.6\"/><path d=\"M149 114Q142 116 142 108Q136 103 143 99Q142 92 148 95Q160 89 161 101Q167 107 160 110Q157 119 149 114ZM189 97Q198 95 195 103Q198 112 189 111Q185 117 181 111Q169 111 175 100Q175 93 181 97Q186 91 189 97ZM79 140Q76 126 90 128Q98 122 105 129Q112 127 113 135Q117 142 108 144Q105 150 99 146Q86 153 79 140ZM150 132Q153 145 139 144Q130 151 125 139Q117 135 124 129Q123 120 131 122Q135 117 139 122Q151 120 150 132ZM148 134Q147 127 153 128Q156 122 160 127Q171 122 173 134Q175 143 166 142Q162 148 158 143Q146 145 148 133ZM42 170Q34 167 38 160Q33 155 39 153Q39 140 50 145Q61 149 56 159Q60 165 54 167Q50 177 42 170ZM92 155Q100 159 95 166Q98 174 90 176Q79 184 75 171Q67 163 77 156Q76 150 82 151Q89 147 92 155ZM102 168Q94 160 103 153Q109 142 120 147Q127 143 130 150Q144 157 135 169Q127 182 112 175Q104 177 102 168ZM82 185Q79 175 90 174Q95 170 97 177Q107 182 99 190Q102 195 96 195Q87 204 84 191Q78 189 82 185Z\" fill=\"#f6a531\" stroke=\"#bd6a0d\" stroke-width=\"2.6\"/><path d=\"M217 147Q213 156 204 153Q195 159 187 151Q180 152 181 145Q182 131 195 133Q201 128 206 134Q220 133 217 147ZM161 168Q166 178 154 181Q145 190 135 182Q125 183 125 174Q121 160 135 160Q146 151 155 162Q162 161 161 168ZM174 179Q163 184 157 173Q149 166 158 159Q159 152 166 155Q178 147 187 159Q197 170 182 176Q180 182 174 179ZM138 198Q140 209 128 208Q119 207 122 198Q117 196 122 192Q117 188 123 185Q124 173 135 182Q145 188 138 198Z\" fill=\"#d87f16\" stroke=\"#8f4707\" stroke-width=\"2.6\"/><path d=\"M63 76Q67 80 62 80Q59 83 57 79Q54 76 58 76Q61 73 63 76ZM95 74Q92 70 97 70Q100 67 101 71Q102 75 99 74Q96 77 95 74ZM43 101Q46 102 43 103Q43 106 41 104Q36 105 39 100Q42 97 43 101ZM69 104Q70 100 73 102Q77 99 80 102Q83 106 79 105Q73 109 69 104ZM118 101Q118 105 115 104Q111 107 109 102Q108 98 112 98Q117 95 118 101ZM145 99Q145 96 148 98Q152 95 152 100Q152 104 148 102Q143 104 145 99ZM184 101Q181 105 178 101Q177 98 181 99Q183 97 184 99Q187 100 184 101ZM32 136Q36 132 41 136Q42 142 37 140Q33 143 31 139Q28 136 32 136ZM69 132Q65 135 64 129Q63 124 68 126Q73 125 71 129Q73 132 69 132ZM89 131Q94 128 95 134Q94 137 91 135Q87 138 84 133Q85 129 89 131ZM132 131Q129 132 128 130Q127 124 132 126Q135 124 136 127Q136 132 132 131ZM158 130Q161 128 161 131Q160 136 156 133Q152 134 153 131Q155 127 158 130ZM42 150Q43 147 45 149Q50 151 46 154Q45 158 43 155Q38 153 42 150ZM83 161Q81 165 79 162Q74 159 79 156Q81 153 83 157Q87 160 83 161ZM111 152Q115 149 118 153Q121 155 118 157Q114 162 109 158Q104 153 111 152ZM89 178Q94 178 91 182Q88 187 86 182Q83 180 87 179Q87 176 89 178Z\" fill=\"#ffe587\"/></g><use href=\"#b1_ap\" fill=\"none\" stroke=\"#5a2606\" stroke-width=\"8\" stroke-linejoin=\"round\"/>\n    <path d=\"M132 76 C122 92 112 118 128 150\" fill=\"none\" stroke=\"#5a2606\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n    <path d=\"M138 80 C130 96 122 118 136 146\" fill=\"none\" stroke=\"#ffd768\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n    <path d=\"M44 112 C50 90 66 78 86 78\" fill=\"none\" stroke=\"#fff2b8\" stroke-width=\"10\" stroke-linecap=\"round\" opacity=\".75\"/>\n    <path d=\"M58 84Q58 92 66 92Q58 92 58 100Q58 92 50 92Q58 92 58 84ZM176 90Q176 96 182 96Q176 96 176 102Q176 96 170 96Q176 96 176 90Z\" fill=\"#fff\"/></svg>","drumstick":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\"><defs><radialGradient id=\"b2_gs\" cx=\"0.5\" cy=\"0.5\" r=\"0.5\"><stop offset=\"0\" stop-color=\"#000\" stop-opacity=\"0.32\"/><stop offset=\"0.7\" stop-color=\"#000\" stop-opacity=\"0.12\"/><stop offset=\"1\" stop-color=\"#000\" stop-opacity=\"0\"/></radialGradient><linearGradient id=\"b2_bn\" x1=\"0.500\" y1=\"0.000\" x2=\"0.500\" y2=\"1.000\"><stop offset=\"0\" stop-color=\"#fffaf0\"/><stop offset=\"1\" stop-color=\"#f3deb4\"/></linearGradient><path id=\"b2_ap\" d=\"M82 17Q88 4 93 18Q106 2 111 22Q128 8 129 30Q141 23 135 37Q159 35 147 55Q168 56 155 73Q171 74 159 84Q178 88 163 101Q186 106 172 123Q192 122 181 139Q202 150 179 159Q189 175 170 172Q175 185 164 177Q154 200 146 177Q125 186 129 164Q109 177 107 154Q98 166 96 151Q79 168 72 145Q54 158 54 136Q33 145 37 122Q16 127 25 108Q6 106 20 92Q-3 82 18 68Q3 57 21 53Q11 38 29 41Q22 28 35 35Q30 22 41 30Q40 9 57 21Q60 5 69 18Q75 3 82 17Z\"/><clipPath id=\"b2_ac\"><use href=\"#b2_ap\"/></clipPath><radialGradient id=\"b2_ag\" cx=\"0.34\" cy=\"0.26\" r=\"0.9\"><stop offset=\"0\" stop-color=\"#ffd86a\"/><stop offset=\"0.5\" stop-color=\"#f8a629\"/><stop offset=\"1\" stop-color=\"#d9780f\"/></radialGradient></defs><ellipse cx=\"130\" cy=\"226\" rx=\"92\" ry=\"9\" fill=\"url(#b2_gs)\"/>\n    <g fill=\"#5a2606\" stroke=\"#5a2606\" stroke-width=\"12\"><path d=\"M170 168L208 206\" stroke-width=\"32\" stroke-linecap=\"round\" fill=\"none\"/><circle cx=\"200\" cy=\"214\" r=\"15\"/><circle cx=\"216\" cy=\"198\" r=\"15\"/></g><g fill=\"url(#b2_bn)\" stroke=\"url(#b2_bn)\" stroke-width=\"0\"><path d=\"M170 168L208 206\" stroke-width=\"20\" stroke-linecap=\"round\" fill=\"none\" stroke=\"#fbeccb\"/><circle cx=\"200\" cy=\"214\" r=\"15\"/><circle cx=\"216\" cy=\"198\" r=\"15\"/></g><path d=\"M167 171L205 209\" stroke=\"#d9bb85\" stroke-width=\"6\" stroke-linecap=\"round\"/><ellipse cx=\"213\" cy=\"195\" rx=\"6\" ry=\"5\" fill=\"#fff\" transform=\"rotate(-30 213 195)\"/>\n    <path d=\"M160 190 Q186 186 194 158 L182 146 L148 178Z\" fill=\"#e9a968\" stroke=\"#5a2606\" stroke-width=\"6\" stroke-linejoin=\"round\"/>\n    <use href=\"#b2_ap\" fill=\"#a44c07\" stroke=\"#5a2606\" stroke-width=\"8\" stroke-linejoin=\"round\"/><g clip-path=\"url(#b2_ac)\"><use href=\"#b2_ap\" fill=\"url(#b2_ag)\" transform=\"translate(-7,-9)\"/><path d=\"M58 34Q67 28 74 36Q82 36 78 43Q77 50 70 48Q64 55 57 48Q44 49 49 38Q52 30 58 34ZM91 56Q82 61 79 51Q73 44 82 43Q86 36 92 41Q100 37 103 45Q109 55 97 55Q95 60 91 56ZM123 34Q134 33 133 44Q139 52 129 56Q124 65 116 58Q107 61 107 51Q100 44 109 39Q113 28 123 34ZM43 73Q32 69 39 59Q36 55 42 54Q41 49 46 52Q56 47 55 58Q62 64 54 69Q51 81 43 73ZM86 58Q92 58 89 63Q94 70 86 72Q85 79 78 75Q66 78 67 66Q63 56 73 56Q81 48 86 58ZM53 92Q58 100 50 105Q41 117 28 109Q14 106 19 92Q18 85 25 86Q32 77 41 84Q52 82 53 92ZM47 92Q47 80 59 81Q66 76 72 82Q80 82 80 89Q83 97 75 99Q67 107 57 101Q47 102 47 92ZM44 109Q54 100 64 110Q73 112 69 121Q71 128 63 128Q57 137 48 130Q40 133 38 124Q31 112 44 109Z\" fill=\"#ffc95a\" stroke=\"#d98d1e\" stroke-width=\"2.6\"/><path d=\"M101 72Q95 70 100 66Q99 57 107 60Q113 54 116 62Q127 66 118 73Q116 81 109 76Q102 81 101 72ZM103 99Q102 109 94 105Q87 110 84 102Q76 98 84 94Q85 87 91 91Q97 85 100 93Q107 94 103 99ZM107 88Q109 78 117 84Q126 79 126 90Q130 100 120 97Q116 103 113 97Q106 101 106 92Q101 90 107 88ZM161 101Q156 111 147 104Q142 107 141 101Q130 95 141 89Q144 81 151 86Q157 81 160 88Q172 95 161 101ZM81 124Q79 129 76 124Q67 127 70 118Q66 111 74 111Q79 104 83 112Q90 111 87 117Q90 126 81 124ZM107 116Q112 111 115 118Q120 116 119 122Q124 133 112 133Q103 140 98 130Q90 128 96 122Q98 112 107 116ZM131 127Q123 130 121 122Q115 116 123 114Q125 108 130 111Q141 105 147 116Q152 123 143 125Q138 132 131 127Z\" fill=\"#f6a531\" stroke=\"#bd6a0d\" stroke-width=\"2.6\"/><path d=\"M128 130Q138 130 136 140Q139 150 129 152Q123 159 117 153Q104 150 110 136Q109 129 117 130Q123 123 128 130ZM165 158Q158 168 148 161Q139 161 141 152Q138 146 144 144Q146 138 152 141Q161 137 164 145Q172 152 165 158Z\" fill=\"#d87f16\" stroke=\"#8f4707\" stroke-width=\"2.6\"/><path d=\"M63 38Q62 42 58 40Q54 42 53 38Q55 33 59 36Q62 34 63 38ZM83 45Q85 41 89 44Q92 43 91 46Q90 49 88 47Q84 50 83 45ZM120 42Q117 47 113 44Q109 43 112 40Q113 36 116 38Q121 37 120 42ZM42 56Q42 54 44 55Q48 54 47 58Q48 63 44 61Q39 60 42 56ZM77 62Q76 65 74 63Q72 65 71 62Q69 57 75 58Q80 58 77 62ZM105 63Q108 61 110 64Q111 68 107 66Q104 68 103 65Q102 62 105 63ZM31 94Q27 96 25 92Q25 86 31 88Q36 87 36 92Q35 95 31 94ZM59 85Q63 83 64 87Q61 92 57 89Q51 89 55 85Q57 82 59 85ZM88 96Q83 94 88 93Q90 91 92 94Q95 94 92 96Q90 99 88 96ZM115 87Q119 90 114 89Q111 92 110 89Q108 86 111 86Q113 84 115 87ZM143 92Q141 87 146 89Q149 86 151 91Q151 95 147 93Q145 96 143 92ZM53 113Q55 115 52 116Q50 118 48 117Q41 118 45 112Q49 108 53 113ZM73 115Q72 112 75 113Q77 110 78 114Q81 115 78 116Q75 119 73 115ZM108 121Q108 124 105 123Q102 126 100 121Q99 118 102 119Q106 116 108 121ZM125 115Q126 112 128 114Q132 111 134 116Q133 120 129 117Q126 120 125 115Z\" fill=\"#ffe587\"/></g><use href=\"#b2_ap\" fill=\"none\" stroke=\"#5a2606\" stroke-width=\"8\" stroke-linejoin=\"round\"/>\n    <path d=\"M36 70 C42 46 60 34 82 34\" fill=\"none\" stroke=\"#fff2b8\" stroke-width=\"10\" stroke-linecap=\"round\" opacity=\".75\"/>\n    <path d=\"M50 44Q50 52 58 52Q50 52 50 60Q50 52 42 52Q50 52 50 44ZM120 65Q120 70 125 70Q120 70 120 75Q120 70 115 70Q120 70 120 65Z\" fill=\"#fff\"/></svg>","wing":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\"><defs><radialGradient id=\"b3_gs\" cx=\"0.5\" cy=\"0.5\" r=\"0.5\"><stop offset=\"0\" stop-color=\"#000\" stop-opacity=\"0.32\"/><stop offset=\"0.7\" stop-color=\"#000\" stop-opacity=\"0.12\"/><stop offset=\"1\" stop-color=\"#000\" stop-opacity=\"0\"/></radialGradient><path id=\"b3_ap\" d=\"M37 41Q35 24 49 33Q51 14 67 26Q79 9 85 29Q99 20 96 36Q119 34 108 55Q125 61 111 71Q131 81 114 96Q130 102 115 111Q136 119 122 136Q136 134 128 145Q149 147 135 164Q150 171 135 178Q148 187 132 191Q140 202 126 198Q123 222 105 207Q100 219 96 207Q77 217 78 195Q55 198 64 176Q45 174 57 159Q36 153 50 137Q28 135 39 115Q23 117 32 104Q16 104 27 92Q4 87 19 70Q3 53 26 50Q22 34 37 41Z\"/><clipPath id=\"b3_ac\"><use href=\"#b3_ap\"/></clipPath><radialGradient id=\"b3_ag\" cx=\"0.34\" cy=\"0.26\" r=\"0.9\"><stop offset=\"0\" stop-color=\"#ffd86a\"/><stop offset=\"0.5\" stop-color=\"#f8a629\"/><stop offset=\"1\" stop-color=\"#d9780f\"/></radialGradient><path id=\"b3_bp\" d=\"M123 197Q106 202 111 186Q89 181 106 164Q95 145 117 142Q109 129 125 130Q118 111 138 113Q133 99 148 102Q143 81 165 83Q159 70 173 74Q166 57 184 58Q175 40 195 39Q190 21 208 25Q208 4 225 20Q238 19 229 28Q246 37 231 48Q244 60 227 66Q238 78 222 81Q231 94 216 94Q225 112 205 113Q212 123 200 122Q208 136 192 137Q202 157 180 159Q187 172 172 171Q179 186 162 185Q168 196 155 192Q158 208 144 200Q130 217 123 197Z\"/><clipPath id=\"b3_bc\"><use href=\"#b3_bp\"/></clipPath><radialGradient id=\"b3_bg\" cx=\"0.34\" cy=\"0.26\" r=\"0.9\"><stop offset=\"0\" stop-color=\"#ffd86a\"/><stop offset=\"0.5\" stop-color=\"#f8a629\"/><stop offset=\"1\" stop-color=\"#d9780f\"/></radialGradient></defs><ellipse cx=\"120\" cy=\"228\" rx=\"66\" ry=\"8\" fill=\"url(#b3_gs)\"/>\n    <use href=\"#b3_bp\" fill=\"#a44c07\" stroke=\"#5a2606\" stroke-width=\"8\" stroke-linejoin=\"round\"/><g clip-path=\"url(#b3_bc)\"><use href=\"#b3_bp\" fill=\"url(#b3_bg)\" transform=\"translate(-7,-9)\"/><path d=\"M211 57Q218 52 222 60Q228 71 215 69Q208 77 201 69Q195 72 196 65Q194 55 202 58Q206 52 211 57ZM193 89Q183 88 189 79Q186 73 193 73Q195 68 198 73Q205 72 203 79Q208 86 200 88Q197 94 193 89ZM189 99Q200 104 191 113Q190 123 181 118Q173 122 172 113Q165 108 172 103Q174 93 182 97Q187 93 189 99ZM137 138Q127 132 137 125Q139 115 148 121Q156 117 157 126Q165 130 158 136Q158 144 151 141Q142 148 137 138ZM176 132Q181 134 176 137Q181 141 175 143Q171 154 163 144Q154 141 161 134Q158 126 166 127Q175 121 176 132ZM126 157Q121 154 127 151Q125 143 133 146Q138 142 138 149Q146 154 139 160Q140 168 133 165Q123 166 126 157ZM174 154Q176 162 169 161Q162 170 155 162Q146 163 148 155Q146 143 158 144Q163 139 167 145Q177 145 174 154ZM116 177Q113 170 120 172Q127 165 128 175Q136 179 128 183Q127 192 120 185Q114 188 116 182Q110 180 116 177Z\" fill=\"#f6a531\" stroke=\"#bd6a0d\" stroke-width=\"2.6\"/><path d=\"M154 190Q152 200 144 192Q137 188 142 182Q138 178 144 177Q143 171 149 173Q156 172 155 180Q160 185 154 190Z\" fill=\"#d87f16\" stroke=\"#8f4707\" stroke-width=\"2.6\"/><path d=\"M210 61Q207 65 204 62Q200 64 201 60Q204 57 207 59Q209 57 210 61ZM191 77Q192 73 195 76Q199 77 195 79Q193 82 192 79Q189 78 191 77ZM181 105Q179 109 175 105Q173 104 175 103Q177 98 181 102Q185 103 181 105ZM141 125Q145 121 147 127Q147 130 144 129Q141 131 140 128Q136 126 141 125ZM167 134Q165 137 164 134Q160 132 164 130Q167 127 168 131Q171 134 167 134ZM130 149Q133 148 133 151Q135 151 133 152Q131 157 129 153Q126 149 130 149ZM156 152Q152 153 153 149Q154 145 157 147Q159 145 160 148Q161 154 156 152ZM121 174Q124 174 122 176Q122 180 119 177Q117 179 118 176Q118 171 121 174Z\" fill=\"#ffe587\"/></g><use href=\"#b3_bp\" fill=\"none\" stroke=\"#5a2606\" stroke-width=\"8\" stroke-linejoin=\"round\"/><use href=\"#b3_ap\" fill=\"#a44c07\" stroke=\"#5a2606\" stroke-width=\"8\" stroke-linejoin=\"round\"/><g clip-path=\"url(#b3_ac)\"><use href=\"#b3_ap\" fill=\"url(#b3_ag)\" transform=\"translate(-7,-9)\"/><path d=\"M66 63Q64 70 58 66Q55 70 53 65Q40 62 47 50Q49 37 60 43Q70 41 70 51Q75 60 66 63ZM86 48Q90 42 94 48Q101 46 99 53Q102 60 95 59Q94 64 90 60Q83 65 82 55Q77 47 86 48ZM43 87Q35 91 35 82Q27 76 34 69Q33 60 43 63Q49 61 48 67Q56 73 49 79Q51 88 43 87ZM72 62Q80 58 84 67Q91 79 77 79Q69 87 61 78Q54 80 55 73Q52 63 62 64Q66 57 72 62Z\" fill=\"#ffc95a\" stroke=\"#d98d1e\" stroke-width=\"2.6\"/><path d=\"M57 108Q46 109 50 98Q51 90 58 93Q61 88 65 93Q73 91 73 99Q76 109 66 108Q62 114 57 108ZM94 80Q106 86 98 96Q96 107 86 102Q78 106 77 97Q69 91 77 85Q77 75 87 78Q92 74 94 80ZM62 126Q53 122 61 116Q60 107 68 112Q75 108 74 116Q81 119 75 123Q78 129 71 128Q64 136 62 126ZM112 112Q117 114 112 117Q117 121 112 123Q110 135 101 126Q92 122 98 115Q94 108 102 107Q112 101 112 112ZM54 147Q50 142 57 141Q60 134 65 139Q70 135 72 141Q83 145 73 150Q70 157 64 152Q55 157 54 147ZM56 161Q58 152 66 155Q76 147 84 157Q95 161 86 169Q79 181 69 174Q62 178 60 171Q51 168 56 161Z\" fill=\"#f6a531\" stroke=\"#bd6a0d\" stroke-width=\"2.6\"/><path d=\"M95 147Q98 152 91 151Q88 159 83 152Q76 153 79 147Q75 138 85 140Q88 134 91 140Q99 140 95 147ZM113 154Q106 156 108 149Q102 145 108 141Q107 136 112 138Q122 132 122 143Q128 148 121 150Q120 159 113 154ZM105 170Q102 182 94 172Q87 168 92 161Q88 157 94 155Q94 148 100 151Q108 151 106 159Q111 165 105 170ZM80 199Q69 195 77 185Q84 173 97 181Q109 181 106 193Q107 199 101 199Q97 206 90 201Q84 206 80 199Z\" fill=\"#d87f16\" stroke=\"#8f4707\" stroke-width=\"2.6\"/><path d=\"M51 51Q48 49 51 48Q53 44 56 47Q61 48 57 51Q54 55 51 51ZM90 51Q91 54 88 52Q85 55 84 51Q86 47 88 50Q90 48 90 51ZM36 70Q36 65 40 67Q44 68 41 71Q41 74 38 73Q35 73 36 70ZM70 68Q68 72 64 69Q59 71 61 66Q64 63 67 66Q70 64 70 68ZM54 97Q56 93 59 96Q64 95 60 99Q58 102 55 99Q52 99 54 97ZM86 87Q83 91 80 87Q77 86 79 84Q82 79 86 83Q90 85 86 87ZM64 115Q68 112 68 116Q69 120 66 118Q64 121 64 118Q60 115 64 115ZM104 115Q102 117 101 114Q98 112 102 110Q104 107 105 111Q108 114 104 115ZM61 141Q63 139 64 142Q67 142 65 144Q62 147 59 144Q57 139 61 141ZM69 158Q74 157 72 161Q69 165 65 162Q62 163 61 160Q65 154 69 158Z\" fill=\"#ffe587\"/></g><use href=\"#b3_ap\" fill=\"none\" stroke=\"#5a2606\" stroke-width=\"8\" stroke-linejoin=\"round\"/>\n    <path d=\"M36 62 C42 48 54 42 70 42\" fill=\"none\" stroke=\"#fff2b8\" stroke-width=\"9\" stroke-linecap=\"round\" opacity=\".75\"/>\n    <path d=\"M46 49Q46 56 53 56Q46 56 46 63Q46 56 39 56Q46 56 46 49ZM192 50Q192 56 198 56Q192 56 192 62Q192 56 186 56Q192 56 192 50Z\" fill=\"#fff\"/></svg>","fries":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\"><defs><radialGradient id=\"b4_gs\" cx=\"0.5\" cy=\"0.5\" r=\"0.5\"><stop offset=\"0\" stop-color=\"#000\" stop-opacity=\"0.32\"/><stop offset=\"0.7\" stop-color=\"#000\" stop-opacity=\"0.12\"/><stop offset=\"1\" stop-color=\"#000\" stop-opacity=\"0\"/></radialGradient><linearGradient id=\"b4_fy\" x1=\"0.000\" y1=\"0.500\" x2=\"1.000\" y2=\"0.500\"><stop offset=\"0\" stop-color=\"#ffee96\"/><stop offset=\"0.55\" stop-color=\"#ffd23c\"/><stop offset=\"1\" stop-color=\"#ee9a12\"/></linearGradient><linearGradient id=\"b4_r\" x1=\"0.500\" y1=\"0.000\" x2=\"0.500\" y2=\"1.000\"><stop offset=\"0\" stop-color=\"#f03a2c\"/><stop offset=\"1\" stop-color=\"#c81c18\"/></linearGradient></defs><ellipse cx=\"120\" cy=\"228\" rx=\"72\" ry=\"8\" fill=\"url(#b4_gs)\"/>\n    <path d=\"M44 104 Q120 62 196 104 L190 140 H50Z\" fill=\"#b81a16\" stroke=\"#6d1209\" stroke-width=\"7\" stroke-linejoin=\"round\"/>\n    <g fill=\"url(#b4_fy)\" stroke=\"#8c4c06\" stroke-width=\"4.5\" stroke-linejoin=\"round\"><rect x=\"-7\" y=\"-43\" width=\"15\" height=\"86\" rx=\"3.5\" transform=\"translate(58 60) rotate(-22)\"/><rect x=\"-7\" y=\"-50\" width=\"15\" height=\"100\" rx=\"3.5\" transform=\"translate(84 42) rotate(-10)\"/><rect x=\"-7\" y=\"-55\" width=\"15\" height=\"110\" rx=\"3.5\" transform=\"translate(116 46) rotate(2)\"/><rect x=\"-7\" y=\"-52\" width=\"15\" height=\"104\" rx=\"3.5\" transform=\"translate(148 40) rotate(10)\"/><rect x=\"-7\" y=\"-45\" width=\"15\" height=\"90\" rx=\"3.5\" transform=\"translate(180 58) rotate(20)\"/><rect x=\"-7\" y=\"-30\" width=\"15\" height=\"60\" rx=\"3.5\" transform=\"translate(102 34) rotate(-5)\"/><rect x=\"-7\" y=\"-28\" width=\"15\" height=\"56\" rx=\"3.5\" transform=\"translate(134 28) rotate(6)\"/></g>\n    <g fill=\"url(#b4_fy)\" stroke=\"#8c4c06\" stroke-width=\"4.5\" stroke-linejoin=\"round\"><rect x=\"-7\" y=\"-42\" width=\"15\" height=\"84\" rx=\"3.5\" transform=\"translate(68 88) rotate(-14)\"/><rect x=\"-7\" y=\"-48\" width=\"15\" height=\"96\" rx=\"3.5\" transform=\"translate(96 74) rotate(-4)\"/><rect x=\"-7\" y=\"-48\" width=\"15\" height=\"96\" rx=\"3.5\" transform=\"translate(126 84) rotate(3)\"/><rect x=\"-7\" y=\"-46\" width=\"15\" height=\"92\" rx=\"3.5\" transform=\"translate(156 76) rotate(12)\"/><rect x=\"-7\" y=\"-35\" width=\"15\" height=\"70\" rx=\"3.5\" transform=\"translate(176 96) rotate(16)\"/><rect x=\"-7\" y=\"-38\" width=\"15\" height=\"76\" rx=\"3.5\" transform=\"translate(112 100) rotate(-8)\"/><rect x=\"-7\" y=\"-38\" width=\"15\" height=\"76\" rx=\"3.5\" transform=\"translate(140 104) rotate(8)\"/></g>\n    <clipPath id=\"b4_cl\"><path d=\"M44 104 Q120 150 196 104 L176 222 Q175 228 168 228 H72 Q65 228 64 222Z\"/></clipPath>\n    <path d=\"M44 104 Q120 150 196 104 L176 222 Q175 228 168 228 H72 Q65 228 64 222Z\" fill=\"#fff6e6\"/>\n    <g clip-path=\"url(#b4_cl)\"><path d=\"M44 110L61 110L78 226L66 226ZM78 110L95 110L102 226L90 226ZM112 110L128 110L126 226L114 226ZM145 110L162 110L150 226L138 226ZM179 110L196 110L174 226L162 226Z\" fill=\"url(#b4_r)\"/><path d=\"M150 100 L200 100 L180 232 H120Z\" fill=\"#7a0d08\" opacity=\".22\"/><path d=\"M50 196 H190 V232 H50Z\" fill=\"#6d0c08\" opacity=\".22\"/><path d=\"M50 100 L84 128 L90 228 H64Z\" fill=\"#fff\" opacity=\".22\"/></g>\n    <path d=\"M44 104 Q120 150 196 104 L176 222 Q175 228 168 228 H72 Q65 228 64 222Z\" fill=\"none\" stroke=\"#6d1209\" stroke-width=\"8\" stroke-linejoin=\"round\"/>\n    <g fill=\"url(#b4_fy)\" stroke=\"#8c4c06\" stroke-width=\"4.5\" stroke-linejoin=\"round\"><rect x=\"-6\" y=\"-23\" width=\"13\" height=\"46\" rx=\"3.5\" transform=\"translate(28 176) rotate(-62)\"/><rect x=\"-6\" y=\"-21\" width=\"13\" height=\"42\" rx=\"3.5\" transform=\"translate(212 196) rotate(58)\"/></g></svg>","garlic":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\"><defs><radialGradient id=\"b5_gs\" cx=\"0.5\" cy=\"0.5\" r=\"0.5\"><stop offset=\"0\" stop-color=\"#000\" stop-opacity=\"0.32\"/><stop offset=\"0.7\" stop-color=\"#000\" stop-opacity=\"0.12\"/><stop offset=\"1\" stop-color=\"#000\" stop-opacity=\"0\"/></radialGradient><radialGradient id=\"b5_g\" cx=\"0.36\" cy=\"0.3\" r=\"0.85\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"0.5\" stop-color=\"#f6ecf7\"/><stop offset=\"1\" stop-color=\"#d9bfe6\"/></radialGradient><linearGradient id=\"b5_c\" x1=\"0.500\" y1=\"0.000\" x2=\"0.500\" y2=\"1.000\"><stop offset=\"0\" stop-color=\"#3fb574\"/><stop offset=\"1\" stop-color=\"#1f7d4b\"/></linearGradient><radialGradient id=\"b5_s\" cx=\"0.4\" cy=\"0.3\" r=\"0.8\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"0.5\" stop-color=\"#fff8dc\"/><stop offset=\"1\" stop-color=\"#f3e4ae\"/></radialGradient></defs><ellipse cx=\"120\" cy=\"224\" rx=\"104\" ry=\"11\" fill=\"url(#b5_gs)\"/>\n    <path d=\"M74 32 Q82 14 92 20 L88 42\" fill=\"#f3e4c8\" stroke=\"#3d2a4a\" stroke-width=\"7\" stroke-linejoin=\"round\"/>\n    <path d=\"M58 182 l-6 14 M72 186 l-2 16 M88 186 l2 16 M104 182 l6 14\" stroke=\"#a7825a\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n    <path d=\"M78 34 C74 50 58 62 46 74 C20 96 14 134 30 158 C42 178 66 186 84 184 C106 188 128 176 138 156 C150 130 140 96 112 74 C98 62 86 50 84 34Z\" fill=\"url(#b5_g)\" stroke=\"#3d2a4a\" stroke-width=\"8\" stroke-linejoin=\"round\"/>\n    <path d=\"M80 56 C62 82 52 130 66 182 M84 56 C102 84 112 130 100 182\" fill=\"none\" stroke=\"#3d2a4a\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n    <path d=\"M42 96 C30 118 32 150 46 170 M122 100 C132 124 130 150 118 168 M80 76 C74 104 76 140 82 170\" fill=\"none\" stroke=\"#b58ad0\" stroke-width=\"5\" stroke-linecap=\"round\" opacity=\".75\"/>\n    <ellipse cx=\"44\" cy=\"110\" rx=\"7\" ry=\"20\" fill=\"#fff\" opacity=\"0.85\" transform=\"rotate(14 44 110)\"/>\n    <path d=\"M92 128 L196 128 L184 206 Q182 216 170 216 H118 Q106 216 104 206Z\" fill=\"url(#b5_c)\" stroke=\"#17472e\" stroke-width=\"8\" stroke-linejoin=\"round\"/>\n    <path d=\"M98 178 Q144 192 190 178 L186 206 Q184 216 170 216 H118 Q106 216 102 206Z\" fill=\"#0f3b24\" opacity=\".45\"/>\n    <path d=\"M112 146 L118 196\" stroke=\"#a8f0c0\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\".65\"/>\n    <ellipse cx=\"144\" cy=\"128\" rx=\"60\" ry=\"24\" fill=\"#2f9a60\" stroke=\"#17472e\" stroke-width=\"8\"/>\n    <ellipse cx=\"144\" cy=\"128\" rx=\"49\" ry=\"17\" fill=\"#134a2d\"/>\n    <path d=\"M96 128 C102 112 118 116 124 108 C132 96 146 92 150 104 C166 104 190 112 192 128 C186 144 106 146 96 128Z\" fill=\"url(#b5_s)\" stroke=\"#9a8a58\" stroke-width=\"5\" stroke-linejoin=\"round\"/>\n    <path d=\"M118 124 C132 112 158 114 170 124 C156 134 136 134 124 128\" fill=\"none\" stroke=\"#d6c68e\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\n    <ellipse cx=\"126\" cy=\"114\" rx=\"10\" ry=\"5\" fill=\"#fff\" opacity=\"0.95\" transform=\"rotate(-20 126 114)\"/>\n    <path d=\"M136 132h5v4h-5ZM160 120h5v4h-5ZM112 128h4v4h-4ZM150 110h4v4h-4Z\" fill=\"#3f9a3c\"/></svg>","ketchup":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\"><defs><radialGradient id=\"b6_gs\" cx=\"0.5\" cy=\"0.5\" r=\"0.5\"><stop offset=\"0\" stop-color=\"#000\" stop-opacity=\"0.32\"/><stop offset=\"0.7\" stop-color=\"#000\" stop-opacity=\"0.12\"/><stop offset=\"1\" stop-color=\"#000\" stop-opacity=\"0\"/></radialGradient><radialGradient id=\"b6_k\" cx=\"0.32\" cy=\"0.26\" r=\"0.9\"><stop offset=\"0\" stop-color=\"#ff5a3c\"/><stop offset=\"0.5\" stop-color=\"#e01f1a\"/><stop offset=\"1\" stop-color=\"#b81010\"/></radialGradient><linearGradient id=\"b6_b\" x1=\"0.500\" y1=\"0.000\" x2=\"0.500\" y2=\"1.000\"><stop offset=\"0\" stop-color=\"#ff4a30\"/><stop offset=\"1\" stop-color=\"#c81212\"/></linearGradient><linearGradient id=\"b6_n\" x1=\"0.000\" y1=\"0.500\" x2=\"1.000\" y2=\"0.500\"><stop offset=\"0\" stop-color=\"#ff6a48\"/><stop offset=\"1\" stop-color=\"#d41a14\"/></linearGradient><linearGradient id=\"b6_cp\" x1=\"0.500\" y1=\"0.000\" x2=\"0.500\" y2=\"1.000\"><stop offset=\"0\" stop-color=\"#fff7ea\"/><stop offset=\"1\" stop-color=\"#e7c79c\"/></linearGradient></defs><ellipse cx=\"114\" cy=\"224\" rx=\"104\" ry=\"11\" fill=\"url(#b6_gs)\"/>\n    <path d=\"M150 208 C150 190 178 186 196 192 C222 190 236 204 226 216 C214 228 160 228 150 208Z\" fill=\"url(#b6_b)\" stroke=\"#5e0a0a\" stroke-width=\"7\" stroke-linejoin=\"round\"/>\n    <ellipse cx=\"186\" cy=\"200\" rx=\"16\" ry=\"5\" fill=\"#fff\" opacity=\"0.85\" transform=\"rotate(-6 186 200)\"/>\n    <g transform=\"rotate(-6 100 120)\">\n      <path d=\"M92 12 L108 12 L126 58 H74Z\" fill=\"url(#b6_n)\" stroke=\"#5e0a0a\" stroke-width=\"7\" stroke-linejoin=\"round\"/>\n      <path d=\"M90 34 L84 52\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" opacity=\".75\"/>\n      <rect x=\"62\" y=\"52\" width=\"76\" height=\"20\" rx=\"7\" fill=\"url(#b6_cp)\" stroke=\"#5e0a0a\" stroke-width=\"7\"/>\n      <path d=\"M68 58 H132\" stroke=\"#fff\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\".8\"/>\n      <path d=\"M64 70 C30 82 18 112 20 144 C22 184 40 216 66 218 H134 C160 216 178 184 180 144 C182 112 170 82 136 70Z\" fill=\"url(#b6_k)\" stroke=\"#5e0a0a\" stroke-width=\"8.5\" stroke-linejoin=\"round\"/>\n      <path d=\"M170 118 C178 158 164 204 134 212 H96 C136 200 164 170 170 118Z\" fill=\"#8c0f0f\" opacity=\".6\"/>\n      <path d=\"M42 112 C34 134 36 166 48 186\" fill=\"none\" stroke=\"#fff\" stroke-width=\"13\" stroke-linecap=\"round\" opacity=\".8\"/>\n      <circle cx=\"58\" cy=\"200\" r=\"5\" fill=\"#fff\" opacity=\".7\"/>\n      <path d=\"M70 92 Q100 82 130 92\" fill=\"none\" stroke=\"#ff9a7a\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\".8\"/>\n    </g>\n    <path d=\"M196 148 C206 162 210 170 204 178 C198 184 186 182 186 172 C186 164 192 158 196 148Z\" fill=\"url(#b6_b)\" stroke=\"#5e0a0a\" stroke-width=\"5.5\" stroke-linejoin=\"round\"/></svg>","chili":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\"><defs><radialGradient id=\"b7_gs\" cx=\"0.5\" cy=\"0.5\" r=\"0.5\"><stop offset=\"0\" stop-color=\"#000\" stop-opacity=\"0.32\"/><stop offset=\"0.7\" stop-color=\"#000\" stop-opacity=\"0.12\"/><stop offset=\"1\" stop-color=\"#000\" stop-opacity=\"0\"/></radialGradient><linearGradient id=\"b7_p\" x1=\"0.250\" y1=\"0.067\" x2=\"0.750\" y2=\"0.933\"><stop offset=\"0\" stop-color=\"#ff4a32\"/><stop offset=\"0.5\" stop-color=\"#e31c1a\"/><stop offset=\"1\" stop-color=\"#a50c10\"/></linearGradient><linearGradient id=\"b7_c\" x1=\"0.500\" y1=\"0.000\" x2=\"0.500\" y2=\"1.000\"><stop offset=\"0\" stop-color=\"#7ed83e\"/><stop offset=\"1\" stop-color=\"#2f8f28\"/></linearGradient><linearGradient id=\"b7_fo\" x1=\"0.500\" y1=\"0.000\" x2=\"0.500\" y2=\"1.000\"><stop offset=\"0\" stop-color=\"#ffd23c\"/><stop offset=\"0.5\" stop-color=\"#ff8a14\"/><stop offset=\"1\" stop-color=\"#f0480c\"/></linearGradient></defs><ellipse cx=\"120\" cy=\"228\" rx=\"84\" ry=\"8\" fill=\"url(#b7_gs)\"/>\n    <g transform=\"translate(120 74) scale(1.15)\"><path d=\"M0 -44 C12 -24 30 -12 24 12 C20 28 8 32 0 32 C-14 32 -28 22 -26 2 C-24 -8 -16 -12 -14 -24 C-8 -20 -4 -32 0 -44Z\" fill=\"url(#b7_fo)\" stroke=\"#a02c06\" stroke-width=\"5.217391304347826\" stroke-linejoin=\"round\"/><path d=\"M0 -12 C6 -2 14 6 10 16 C6 26 -8 26 -11 14 C-12 6 -4 2 0 -12Z\" fill=\"#fff0a0\"/></g><g transform=\"translate(36 176) scale(0.78)\"><path d=\"M0 -44 C12 -24 30 -12 24 12 C20 28 8 32 0 32 C-14 32 -28 22 -26 2 C-24 -8 -16 -12 -14 -24 C-8 -20 -4 -32 0 -44Z\" fill=\"url(#b7_fo)\" stroke=\"#a02c06\" stroke-width=\"7.692307692307692\" stroke-linejoin=\"round\"/><path d=\"M0 -12 C6 -2 14 6 10 16 C6 26 -8 26 -11 14 C-12 6 -4 2 0 -12Z\" fill=\"#fff0a0\"/></g><g transform=\"translate(208 172) scale(0.78)\"><path d=\"M0 -44 C12 -24 30 -12 24 12 C20 28 8 32 0 32 C-14 32 -28 22 -26 2 C-24 -8 -16 -12 -14 -24 C-8 -20 -4 -32 0 -44Z\" fill=\"url(#b7_fo)\" stroke=\"#a02c06\" stroke-width=\"7.692307692307692\" stroke-linejoin=\"round\"/><path d=\"M0 -12 C6 -2 14 6 10 16 C6 26 -8 26 -11 14 C-12 6 -4 2 0 -12Z\" fill=\"#fff0a0\"/></g>\n    <path d=\"M168 42 C200 58 210 96 192 134 C170 176 118 204 50 212 C42 214 40 206 48 202 C94 180 124 146 134 104 C138 80 142 58 168 42Z\" fill=\"url(#b7_p)\" stroke=\"#5a0a0c\" stroke-width=\"8\" stroke-linejoin=\"round\"/><path d=\"M176 66 C188 84 184 106 174 124\" fill=\"none\" stroke=\"#fff\" stroke-width=\"8\" stroke-linecap=\"round\" opacity=\".85\"/>\n    <path d=\"M150 58 C146 40 158 28 170 30 C184 34 192 46 186 60 C176 50 162 50 150 58Z\" fill=\"url(#b7_c)\" stroke=\"#17501e\" stroke-width=\"6.5\" stroke-linejoin=\"round\"/>\n    <path d=\"M170 32 C170 22 176 14 188 10\" fill=\"none\" stroke=\"#17501e\" stroke-width=\"14\" stroke-linecap=\"round\"/><path d=\"M170 32 C170 22 176 14 188 10\" fill=\"none\" stroke=\"#6fc23c\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n    <path d=\"M66 36 C34 56 26 98 46 136 C70 180 124 206 194 212 C204 214 204 204 196 200 C150 180 118 146 106 104 C100 78 94 54 66 36Z\" fill=\"url(#b7_p)\" stroke=\"#5a0a0c\" stroke-width=\"8\" stroke-linejoin=\"round\"/><path d=\"M58 62 C46 84 50 112 62 134\" fill=\"none\" stroke=\"#fff\" stroke-width=\"8\" stroke-linecap=\"round\" opacity=\".85\"/>\n    <path d=\"M86 56 C92 38 80 26 66 28 C52 32 44 46 50 58 C60 48 76 48 86 56Z\" fill=\"url(#b7_c)\" stroke=\"#17501e\" stroke-width=\"6.5\" stroke-linejoin=\"round\"/>\n    <path d=\"M66 30 C66 20 60 12 48 8\" fill=\"none\" stroke=\"#17501e\" stroke-width=\"14\" stroke-linecap=\"round\"/><path d=\"M66 30 C66 20 60 12 48 8\" fill=\"none\" stroke=\"#6fc23c\" stroke-width=\"6\" stroke-linecap=\"round\"/></svg>","cocktail":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\"><defs><radialGradient id=\"b8_gs\" cx=\"0.5\" cy=\"0.5\" r=\"0.5\"><stop offset=\"0\" stop-color=\"#000\" stop-opacity=\"0.32\"/><stop offset=\"0.7\" stop-color=\"#000\" stop-opacity=\"0.12\"/><stop offset=\"1\" stop-color=\"#000\" stop-opacity=\"0\"/></radialGradient><linearGradient id=\"b8_fy\" x1=\"0.000\" y1=\"0.500\" x2=\"1.000\" y2=\"0.500\"><stop offset=\"0\" stop-color=\"#ffee96\"/><stop offset=\"0.55\" stop-color=\"#ffd23c\"/><stop offset=\"1\" stop-color=\"#ee9a12\"/></linearGradient><linearGradient id=\"b8_c\" x1=\"0.500\" y1=\"0.000\" x2=\"0.500\" y2=\"1.000\"><stop offset=\"0\" stop-color=\"#fff8f2\"/><stop offset=\"1\" stop-color=\"#f9d9de\"/></linearGradient><radialGradient id=\"b8_s\" cx=\"0.4\" cy=\"0.3\" r=\"0.85\"><stop offset=\"0\" stop-color=\"#ffc4d4\"/><stop offset=\"0.5\" stop-color=\"#ff86a8\"/><stop offset=\"1\" stop-color=\"#ec5f8a\"/></radialGradient><linearGradient id=\"b8_s2\" x1=\"0.500\" y1=\"0.000\" x2=\"0.500\" y2=\"1.000\"><stop offset=\"0\" stop-color=\"#ff9cb8\"/><stop offset=\"1\" stop-color=\"#ec5f8a\"/></linearGradient></defs><ellipse cx=\"120\" cy=\"226\" rx=\"88\" ry=\"9\" fill=\"url(#b8_gs)\"/>\n    <path d=\"M28 118 L198 118 L176 214 Q174 224 162 224 H78 Q66 224 64 214 L42 118Z\" fill=\"url(#b8_c)\" stroke=\"#7a1e3c\" stroke-width=\"8\" stroke-linejoin=\"round\"/>\n    <path d=\"M42 124L72 216M58 124L82 216M73 124L91 216M89 124L101 216M104 124L110 216M120 124L120 216M136 124L130 216M151 124L139 216M167 124L149 216M182 124L158 216M198 124L168 216\" stroke=\"#e9a8ba\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n    <path d=\"M178 124 L212 124 L176 214 Q174 224 150 224Z\" fill=\"#9c3a58\" opacity=\"0\"/>\n    <path d=\"M186 130 L176 214 Q174 224 162 224 H128 Q160 204 186 130Z\" fill=\"#b95a78\" opacity=\".35\"/>\n    <ellipse cx=\"120\" cy=\"116\" rx=\"92\" ry=\"34\" fill=\"url(#b8_c)\" stroke=\"#7a1e3c\" stroke-width=\"8\"/>\n    <ellipse cx=\"120\" cy=\"116\" rx=\"79\" ry=\"26\" fill=\"url(#b8_s)\" stroke=\"#a82a58\" stroke-width=\"5\"/>\n    <g fill=\"url(#b8_fy)\" stroke=\"#8c4c06\" stroke-width=\"5\" stroke-linejoin=\"round\"><rect x=\"-14\" y=\"-62\" width=\"28\" height=\"118\" rx=\"5\" transform=\"translate(166 58) rotate(28)\"/></g>\n    <path d=\"M124 116 L136 88 C146 86 158 90 164 100 L158 116 C150 128 130 128 124 116Z\" fill=\"url(#b8_s2)\" stroke=\"#a82a58\" stroke-width=\"5\" stroke-linejoin=\"round\"/>\n    <path d=\"M60 116 C76 100 106 98 118 110 C102 112 88 118 86 126 C76 128 66 124 60 116Z\" fill=\"#ffc7d6\"/>\n    <ellipse cx=\"86\" cy=\"108\" rx=\"14\" ry=\"4.5\" fill=\"#fff\" opacity=\"0.9\" transform=\"rotate(-8 86 108)\"/>\n    <path d=\"M150 20 L146 52\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" opacity=\".75\" transform=\"rotate(4 150 36)\"/>\n    <path d=\"M72 138 C72 158 76 172 84 172 C92 172 92 156 90 142Z\" fill=\"url(#b8_s)\" stroke=\"#a82a58\" stroke-width=\"5\" stroke-linejoin=\"round\"/></svg>","mealbox":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-24 -24 288 288\"><defs><radialGradient id=\"b9_gs\" cx=\"0.5\" cy=\"0.5\" r=\"0.5\"><stop offset=\"0\" stop-color=\"#000\" stop-opacity=\"0.32\"/><stop offset=\"0.7\" stop-color=\"#000\" stop-opacity=\"0.12\"/><stop offset=\"1\" stop-color=\"#000\" stop-opacity=\"0\"/></radialGradient><linearGradient id=\"b9_bn\" x1=\"0.500\" y1=\"0.000\" x2=\"0.500\" y2=\"1.000\"><stop offset=\"0\" stop-color=\"#fffaf0\"/><stop offset=\"1\" stop-color=\"#f3deb4\"/></linearGradient><linearGradient id=\"b9_fy\" x1=\"0.000\" y1=\"0.500\" x2=\"1.000\" y2=\"0.500\"><stop offset=\"0\" stop-color=\"#ffee96\"/><stop offset=\"0.55\" stop-color=\"#ffd23c\"/><stop offset=\"1\" stop-color=\"#ee9a12\"/></linearGradient><path id=\"b9_ap\" d=\"M120 31Q125 19 132 30Q137 17 144 29Q153 18 157 32Q166 22 167 35Q186 27 183 48Q201 51 189 64Q202 79 183 83Q190 98 173 96Q177 108 165 103Q167 119 153 113Q156 132 137 126Q126 143 118 125Q105 133 105 118Q91 127 90 111Q80 118 81 106Q64 111 68 94Q56 96 63 87Q43 77 61 65Q52 57 64 57Q57 46 70 49Q69 31 85 38Q85 26 94 35Q96 23 103 33Q110 18 120 31Z\"/><clipPath id=\"b9_ac\"><use href=\"#b9_ap\"/></clipPath><radialGradient id=\"b9_ag\" cx=\"0.34\" cy=\"0.26\" r=\"0.9\"><stop offset=\"0\" stop-color=\"#ffd86a\"/><stop offset=\"0.5\" stop-color=\"#f8a629\"/><stop offset=\"1\" stop-color=\"#d9780f\"/></radialGradient><path id=\"b9_bp\" d=\"M2 66Q-4 56 7 58Q3 43 18 48Q22 31 33 43Q37 34 41 43Q53 30 59 47Q70 36 74 51Q79 41 84 51Q93 39 98 54Q116 55 106 70Q116 84 98 80Q95 97 82 88Q85 101 72 98Q76 107 67 103Q70 120 54 113Q51 130 38 119Q27 135 19 117Q10 125 10 113Q-8 118 -2 99Q-18 92 -4 82Q-15 69 2 66Z\"/><clipPath id=\"b9_bc\"><use href=\"#b9_bp\"/></clipPath><radialGradient id=\"b9_bg\" cx=\"0.34\" cy=\"0.26\" r=\"0.9\"><stop offset=\"0\" stop-color=\"#ffd86a\"/><stop offset=\"0.5\" stop-color=\"#f8a629\"/><stop offset=\"1\" stop-color=\"#d9780f\"/></radialGradient><path id=\"b9_cp\" d=\"M194 46Q204 38 205 51Q221 51 213 64Q224 76 208 79Q210 91 199 87Q201 103 185 101Q191 111 178 114Q180 133 163 126Q154 137 151 124Q131 122 143 107Q136 100 146 98Q140 83 156 83Q150 73 162 73Q155 63 167 62Q161 54 171 54Q168 36 186 44Q192 36 194 46Z\"/><clipPath id=\"b9_cc\"><use href=\"#b9_cp\"/></clipPath><radialGradient id=\"b9_cg\" cx=\"0.34\" cy=\"0.26\" r=\"0.9\"><stop offset=\"0\" stop-color=\"#ffd86a\"/><stop offset=\"0.5\" stop-color=\"#f8a629\"/><stop offset=\"1\" stop-color=\"#d9780f\"/></radialGradient><linearGradient id=\"b9_r\" x1=\"0.500\" y1=\"0.000\" x2=\"0.500\" y2=\"1.000\"><stop offset=\"0\" stop-color=\"#f0382c\"/><stop offset=\"1\" stop-color=\"#c81c18\"/></linearGradient></defs><ellipse cx=\"120\" cy=\"230\" rx=\"104\" ry=\"9\" fill=\"url(#b9_gs)\"/>\n    <path d=\"M36 112 L62 56 L180 56 L204 112Z\" fill=\"#c21d18\" stroke=\"#5e1208\" stroke-width=\"7\" stroke-linejoin=\"round\"/>\n    <path d=\"M62 60 L178 60 L182 70 L58 70Z\" fill=\"#f05040\"/>\n    <g fill=\"url(#b9_fy)\" stroke=\"#8c4c06\" stroke-width=\"4.5\" stroke-linejoin=\"round\"><rect x=\"-7\" y=\"-44\" width=\"14\" height=\"88\" rx=\"3.5\" transform=\"translate(148 52) rotate(16)\"/><rect x=\"-7\" y=\"-40\" width=\"14\" height=\"80\" rx=\"3.5\" transform=\"translate(174 62) rotate(26)\"/><rect x=\"-7\" y=\"-40\" width=\"14\" height=\"80\" rx=\"3.5\" transform=\"translate(124 44) rotate(4)\"/><rect x=\"-7\" y=\"-33\" width=\"14\" height=\"66\" rx=\"3.5\" transform=\"translate(196 84) rotate(36)\"/></g>\n    <g fill=\"#5a2606\" stroke=\"#5a2606\" stroke-width=\"12\"><path d=\"M50 44L26 18\" stroke-width=\"25\" stroke-linecap=\"round\" fill=\"none\"/><circle cx=\"31\" cy=\"13\" r=\"10\"/><circle cx=\"21\" cy=\"23\" r=\"10\"/></g><g fill=\"url(#b9_bn)\" stroke=\"url(#b9_bn)\" stroke-width=\"0\"><path d=\"M50 44L26 18\" stroke-width=\"13\" stroke-linecap=\"round\" fill=\"none\" stroke=\"#fbeccb\"/><circle cx=\"31\" cy=\"13\" r=\"10\"/><circle cx=\"21\" cy=\"23\" r=\"10\"/></g><path d=\"M52 42L28 16\" stroke=\"#d9bb85\" stroke-width=\"4\" stroke-linecap=\"round\"/><ellipse cx=\"18\" cy=\"20\" rx=\"4\" ry=\"3\" fill=\"#fff\" transform=\"rotate(-30 18 20)\"/>\n    <use href=\"#b9_bp\" fill=\"#a44c07\" stroke=\"#5a2606\" stroke-width=\"7\" stroke-linejoin=\"round\"/><g clip-path=\"url(#b9_bc)\"><use href=\"#b9_bp\" fill=\"url(#b9_bg)\" transform=\"translate(-5,-6)\"/><path d=\"M23 58Q29 52 32 60Q38 61 34 65Q36 71 30 69Q25 76 22 69Q12 68 18 61Q18 55 23 58ZM56 65Q48 70 44 61Q38 54 47 54Q51 47 57 52Q64 47 67 56Q72 65 61 64Q59 69 56 65Z\" fill=\"#ffc95a\" stroke=\"#d98d1e\" stroke-width=\"2.6\"/><path d=\"M23 81Q31 76 31 85Q36 93 27 91Q24 99 18 92Q12 97 12 89Q5 83 14 82Q17 73 23 81ZM39 93Q29 90 36 83Q32 79 38 79Q36 74 41 77Q50 72 47 81Q55 86 47 90Q47 101 39 93ZM65 79Q70 78 67 83Q72 88 65 88Q65 95 60 90Q51 94 53 84Q48 77 56 78Q61 71 65 79ZM3 105Q-3 104 2 101Q0 93 7 97Q12 90 13 98Q23 100 15 105Q14 113 9 107Q3 112 3 105ZM42 99Q48 103 41 106Q38 117 30 109Q20 108 26 99Q23 95 28 95Q31 87 37 93Q44 91 42 99Z\" fill=\"#f6a531\" stroke=\"#bd6a0d\" stroke-width=\"2.6\"/><path d=\"M43 99Q42 89 51 91Q56 86 61 92Q68 90 67 97Q70 103 63 104Q58 112 50 105Q42 107 43 99Z\" fill=\"#d87f16\" stroke=\"#8f4707\" stroke-width=\"2.6\"/><path d=\"M26 61Q26 64 23 62Q20 65 20 61Q20 57 23 60Q26 58 26 61ZM48 56Q50 51 54 54Q57 53 56 56Q55 59 53 57Q49 60 48 56ZM21 84Q19 88 16 85Q13 86 15 83Q16 80 18 82Q21 80 21 84ZM38 80Q38 78 40 79Q43 78 42 82Q43 85 39 83Q35 83 38 80ZM59 82Q58 85 57 82Q55 84 56 82Q53 78 58 80Q62 78 59 82ZM6 99Q8 96 9 99Q10 102 7 101Q5 103 4 100Q4 97 6 99ZM32 100Q29 102 29 98Q28 94 32 96Q36 95 34 98Q34 101 32 100Z\" fill=\"#ffe587\"/></g><use href=\"#b9_bp\" fill=\"none\" stroke=\"#5a2606\" stroke-width=\"7\" stroke-linejoin=\"round\"/>\n    <g fill=\"url(#b9_fy)\" stroke=\"#8c4c06\" stroke-width=\"4.5\" stroke-linejoin=\"round\"><rect x=\"-7\" y=\"-29\" width=\"14\" height=\"58\" rx=\"3.5\" transform=\"translate(188 104) rotate(22)\"/><rect x=\"-7\" y=\"-29\" width=\"14\" height=\"58\" rx=\"3.5\" transform=\"translate(168 96) rotate(12)\"/></g>\n    <use href=\"#b9_cp\" fill=\"#a44c07\" stroke=\"#5a2606\" stroke-width=\"7\" stroke-linejoin=\"round\"/><g clip-path=\"url(#b9_cc)\"><use href=\"#b9_cp\" fill=\"url(#b9_cg)\" transform=\"translate(-4,-5)\"/><path d=\"M196 71Q195 77 191 73Q188 77 187 72Q176 71 183 62Q184 51 192 57Q201 54 199 62Q205 69 196 71ZM179 73Q184 67 186 74Q192 75 188 80Q192 85 185 86Q185 91 182 87Q172 88 176 81Q171 74 180 73ZM173 99Q167 104 166 97Q158 93 165 88Q165 80 172 84Q176 81 177 87Q185 89 178 95Q180 102 173 99ZM166 106Q172 102 171 110Q179 117 169 118Q165 126 161 117Q155 118 159 114Q153 108 161 108Q162 102 166 106Z\" fill=\"#f6a531\" stroke=\"#bd6a0d\" stroke-width=\"2.6\"/><path d=\"M186 62Q183 61 186 60Q187 56 190 60Q193 60 190 62Q188 66 186 62ZM182 76Q184 78 181 78Q177 81 178 76Q178 72 181 75Q183 74 182 76ZM166 89Q167 85 170 87Q173 87 171 89Q171 92 169 90Q166 92 166 89ZM165 110Q165 114 162 111Q159 112 161 109Q162 106 164 109Q167 108 165 110Z\" fill=\"#ffe587\"/></g><use href=\"#b9_cp\" fill=\"none\" stroke=\"#5a2606\" stroke-width=\"7\" stroke-linejoin=\"round\"/>\n    <use href=\"#b9_ap\" fill=\"#a44c07\" stroke=\"#5a2606\" stroke-width=\"7\" stroke-linejoin=\"round\"/><g clip-path=\"url(#b9_ac)\"><use href=\"#b9_ap\" fill=\"url(#b9_ag)\" transform=\"translate(-5,-7)\"/><path d=\"M88 44Q89 33 100 38Q104 34 107 39Q113 38 111 44Q113 54 103 52Q95 59 90 49Q84 49 88 44ZM132 46Q130 56 122 50Q117 56 115 49Q108 50 111 44Q110 35 118 38Q123 31 127 39Q137 37 132 46ZM72 65Q78 59 83 66Q92 66 89 75Q92 82 84 83Q82 88 78 84Q67 88 66 77Q62 67 72 65ZM105 72Q99 78 94 71Q84 69 92 62Q95 53 103 59Q107 54 110 60Q120 61 114 68Q112 76 105 72ZM81 82Q91 84 83 92Q81 100 75 94Q69 99 68 91Q61 87 69 84Q70 76 76 81Q80 77 81 82Z\" fill=\"#ffc95a\" stroke=\"#d98d1e\" stroke-width=\"2.6\"/><path d=\"M128 47Q129 41 133 45Q138 38 144 45Q152 40 152 50Q150 61 142 55Q136 62 131 54Q120 55 128 47ZM176 53Q174 59 170 54Q167 59 165 54Q154 56 158 45Q160 33 169 39Q177 35 179 44Q185 51 176 53ZM131 60Q139 57 136 65Q144 72 134 76Q129 86 125 76Q119 75 123 70Q118 65 125 62Q125 56 131 60ZM152 76Q141 77 145 67Q147 59 153 63Q157 58 160 63Q168 61 168 69Q170 78 160 76Q156 81 152 76ZM90 99Q80 94 90 88Q93 78 101 84Q109 80 110 89Q118 93 110 98Q110 106 103 102Q94 109 90 99ZM124 83Q129 84 125 87Q129 91 123 91Q120 101 113 92Q105 89 111 84Q109 77 116 79Q124 73 124 83ZM131 91Q128 85 135 86Q138 79 144 84Q149 80 151 86Q162 90 152 95Q148 101 142 96Q134 101 131 91ZM180 88Q182 94 175 92Q171 100 166 93Q158 96 160 88Q158 78 167 82Q171 77 174 83Q182 80 180 88Z\" fill=\"#f6a531\" stroke=\"#bd6a0d\" stroke-width=\"2.6\"/><path d=\"M98 106Q95 100 102 100Q111 94 110 105Q117 109 109 114Q110 125 101 118Q95 118 98 113Q92 110 98 106ZM139 99Q148 98 147 107Q149 117 139 116Q134 122 128 116Q115 116 122 103Q123 96 129 99Q135 93 139 99Z\" fill=\"#d87f16\" stroke=\"#8f4707\" stroke-width=\"2.6\"/><path d=\"M97 40Q101 38 99 43Q97 47 94 44Q91 45 93 41Q94 38 97 40ZM117 43Q113 38 118 40Q120 38 121 40Q123 40 122 42Q120 46 117 43ZM138 47Q141 46 138 48Q136 51 134 49Q131 50 130 47Q134 43 138 47ZM162 44Q159 43 162 42Q164 39 167 42Q171 43 167 45Q164 49 162 44ZM77 70Q79 73 75 72Q71 75 70 70Q71 65 75 68Q77 67 77 70ZM94 63Q96 58 100 61Q103 60 102 63Q100 66 98 64Q95 66 94 63ZM130 66Q130 70 127 67Q123 66 126 64Q127 60 129 63Q132 63 130 66ZM148 66Q150 62 153 65Q158 64 155 68Q153 71 150 68Q147 69 148 66ZM75 86Q73 89 71 86Q68 86 70 84Q72 80 75 83Q79 84 75 86ZM93 88Q97 84 100 89Q100 93 96 91Q94 94 93 91Q89 89 93 88ZM116 85Q115 87 114 84Q110 84 114 81Q116 78 117 82Q120 85 116 85ZM139 86Q141 84 143 87Q145 87 143 88Q140 92 137 89Q135 84 139 86ZM166 86Q163 88 163 85Q164 82 166 84Q168 82 169 84Q170 89 166 86Z\" fill=\"#ffe587\"/></g><use href=\"#b9_ap\" fill=\"none\" stroke=\"#5a2606\" stroke-width=\"7\" stroke-linejoin=\"round\"/>\n    <path d=\"M84 63Q84 70 91 70Q84 70 84 77Q84 70 77 70Q84 70 84 63ZM132 51Q132 56 137 56Q132 56 132 61Q132 56 127 56Q132 56 132 51Z\" fill=\"#fff\"/>\n    <path d=\"M22 128 L2 106 L34 96 L62 132Z\" fill=\"#fff4dc\" stroke=\"#5e1208\" stroke-width=\"7\" stroke-linejoin=\"round\"/>\n    <path d=\"M218 128 L238 106 L206 96 L178 132Z\" fill=\"#d42620\" stroke=\"#5e1208\" stroke-width=\"7\" stroke-linejoin=\"round\"/>\n    <clipPath id=\"b9_k\"><path d=\"M22 128 Q120 156 218 128 L198 222 Q196 230 188 230 H52 Q44 230 42 222Z\"/></clipPath>\n    <path d=\"M22 128 Q120 156 218 128 L198 222 Q196 230 188 230 H52 Q44 230 42 222Z\" fill=\"#fff4de\"/>\n    <g clip-path=\"url(#b9_k)\"><path d=\"M26 138L43 138L58 228L44 228ZM60 138L77 138L85 228L72 228ZM94 138L111 138L113 228L99 228ZM129 138L146 138L141 228L127 228ZM163 138L180 138L168 228L155 228ZM197 138L214 138L196 228L182 228Z\" fill=\"url(#b9_r)\"/><path d=\"M168 120 H230 V232 H150Z\" fill=\"#6d0c08\" opacity=\".2\"/><path d=\"M20 204 H220 V232 H20Z\" fill=\"#6d0c08\" opacity=\".25\"/><path d=\"M24 126 Q120 154 216 126 L214 138 Q120 166 26 138Z\" fill=\"#fff\" opacity=\".35\"/></g>\n    <path d=\"M22 128 Q120 156 218 128 L198 222 Q196 230 188 230 H52 Q44 230 42 222Z\" fill=\"none\" stroke=\"#5e1208\" stroke-width=\"8\" stroke-linejoin=\"round\"/>\n    <path d=\"M218 27Q219.95 38.05 231 40Q219.95 41.95 218 53Q216.05 41.95 205 40Q216.05 38.05 218 27ZM14 53Q15.35 60.65 23 62Q15.35 63.35 14 71Q12.65 63.35 5 62Q12.65 60.65 14 53Z\" fill=\"#ffd84a\" stroke=\"#a9610a\" stroke-width=\"3\" stroke-linejoin=\"round\"/></svg>","tile_baik":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\"><defs><linearGradient id=\"b10_r\" x1=\"0.500\" y1=\"0.000\" x2=\"0.500\" y2=\"1.000\"><stop offset=\"0\" stop-color=\"#f0382c\"/><stop offset=\"1\" stop-color=\"#cc1c18\"/></linearGradient><linearGradient id=\"b10_f\" x1=\"0.500\" y1=\"0.000\" x2=\"0.500\" y2=\"1.000\"><stop offset=\"0\" stop-color=\"#fff8e8\"/><stop offset=\"1\" stop-color=\"#efd0a2\"/></linearGradient><linearGradient id=\"b10_h\" x1=\"0.500\" y1=\"0.000\" x2=\"0.500\" y2=\"1.000\"><stop offset=\"0\" stop-color=\"#fff7e4\"/><stop offset=\"1\" stop-color=\"#e9c490\"/></linearGradient><radialGradient id=\"b10_c\" cx=\"0.42\" cy=\"0.36\" r=\"0.72\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"0.5\" stop-color=\"#fffdf6\"/><stop offset=\"1\" stop-color=\"#fff1d4\"/></radialGradient></defs>\n    <path d=\"M86 32 C84 2 156 2 154 32\" fill=\"none\" stroke=\"#5e1208\" stroke-width=\"20\" stroke-linecap=\"round\"/>\n    <path d=\"M86 32 C84 2 156 2 154 32\" fill=\"none\" stroke=\"url(#b10_h)\" stroke-width=\"9\" stroke-linecap=\"round\"/>\n    <path d=\"M18 54 L44 26 H196 L222 54Z\" fill=\"url(#b10_f)\" stroke=\"#5e1208\" stroke-width=\"7\" stroke-linejoin=\"round\"/>\n    <path d=\"M50 32 H190\" stroke=\"#fff\" stroke-width=\"5\" stroke-linecap=\"round\" opacity=\".8\"/>\n    <clipPath id=\"b10_k\"><path d=\"M18 54 H222 L212 226 Q211 234 203 234 H37 Q29 234 28 226Z\"/></clipPath>\n    <path d=\"M18 54 H222 L212 226 Q211 234 203 234 H37 Q29 234 28 226Z\" fill=\"#fff4de\"/>\n    <g clip-path=\"url(#b10_k)\"><path d=\"M18 54L41 54L48 232L28 232ZM63 54L86 54L89 232L69 232ZM109 54L131 54L130 232L110 232ZM154 54L177 54L171 232L151 232ZM199 54L222 54L212 232L192 232Z\" fill=\"url(#b10_r)\"/><path d=\"M14 54 H226 V66 H14Z\" fill=\"#6d0c08\" opacity=\".3\"/><path d=\"M14 208 H226 V236 H14Z\" fill=\"#6d0c08\" opacity=\".28\"/><path d=\"M196 50 H230 V236 H186Z\" fill=\"#6d0c08\" opacity=\".16\"/><path d=\"M20 66 L46 66 L50 234 H28Z\" fill=\"#fff\" opacity=\".2\"/></g>\n    <path d=\"M18 54 H222 L212 226 Q211 234 203 234 H37 Q29 234 28 226Z\" fill=\"none\" stroke=\"#5e1208\" stroke-width=\"8\" stroke-linejoin=\"round\"/>\n    <circle cx=\"120\" cy=\"124\" r=\"68\" fill=\"#ffc83a\" stroke=\"#5e1208\" stroke-width=\"7\"/>\n    <circle cx=\"120\" cy=\"124\" r=\"60\" fill=\"url(#b10_c)\"/>\n    <path d=\"M72 96 C84 76 108 68 130 70\" fill=\"none\" stroke=\"#fff\" stroke-width=\"6\" stroke-linecap=\"round\"/></svg>"};
 /* ==========================================================================
    مشاهد الخلفية: كل لوحة لها مشهد SVG بطبقات وحركة خفيفة (1600×900، يتمدد ويقص على أي شاشة)
@@ -1045,6 +1045,14 @@ const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { cons
 const rnd = a => a[Math.random() * a.length | 0];
 const ar = n => String(n).replace(/-/g, '−');   // أرقام واضحة على البروجكتر (الصفر العربي يبان نقطة)
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// العدد مع اسمه بالصياغة الصحيحة: خانة وحدة · خانتين · 3 خانات · 11 خانة
+const NN = {
+  cell: ['خانة وحدة', 'خانتين', 'خانات', 'خانة'], pt: ['نقطة', 'نقطتين', 'نقاط', 'نقطة'], cal: ['سعرة', 'سعرتين', 'سعرات', 'سعرة'],
+  team: ['فريق واحد', 'فريقين', 'فرق', 'فريقًا'], min: ['دقيقة', 'دقيقتين', 'دقائق', 'دقيقة'], place: ['مركز واحد', 'مركزين', 'مراكز', 'مركزًا'],
+  extra: ['إضافة وحدة', 'إضافتين', 'إضافات', 'إضافة'], trap: ['فخ واحد', 'فخّين', 'فخاخ', 'فخًا'],
+};
+const few = n => { const m = Math.abs(n) % 100; return m >= 3 && m <= 10; };
+const cnt = (n, k) => n === 1 ? NN[k][0] : n === 2 ? NN[k][1] : n === 0 ? 'بدون ' + NN[k][2] : ar(n) + ' ' + (few(n) ? NN[k][2] : NN[k][3]);
 const clone = o => JSON.parse(JSON.stringify(o));
 const wait = ms => new Promise(r => setTimeout(r, RM || window.__fast ? 0 : ms));
 // حركة بالـ Web Animations مع حد أقصى للوقت (عشان ما تعلّق على الأجهزة البطيئة)
@@ -1101,12 +1109,13 @@ const THEMES = {
       { e: '🍟', n: 'بطاطس', t: 'add', v: 20, c: 1.6, art: 'fries', txt: 'إضافة مقرمشة' },
       { e: '🧄', n: 'ثوم', t: 'add', v: 15, c: 1.6, art: 'garlic', txt: 'صوص الثوم' },
       { e: '🥫', n: 'كاتشاب', t: 'add', v: 10, c: 2, art: 'ketchup', txt: 'صوص الكاتشاب' },
-      { e: '🌶️', n: 'حرّاق', t: 'top', v: 0, c: 4.8, art: 'chili', txt: 'خذوا أعلى قطعة سعرات من أي فريق' },
+      { e: '🌶️', n: 'حرّاق', t: 'top', v: 0, c: 2.4, art: 'chili', txt: 'خذوا أعلى قطعة سعرات من أي فريق' },
+      { e: '🔥', n: 'جناح محروق', t: 'sub', v: 50, c: 3, art: 'burnt', txt: 'نسيتوه على النار! حتى القطو ما أكله' },
       { e: '🥣', n: 'كوكتيل', t: 'again', v: 0, c: 2, art: 'cocktail', txt: 'تبديل: افتحوا خانة ثانية بدالها' },
     ] },
   // من العرض الأصلي: تحديات بين الفرق، والأول يفتح خانتين والثاني خانة والباقين ولا شي
   emoji: { name: 'إيموجي', sub: 'صناديق المفاجآت', icon: '😄', hero: 'emo_hero', color: '#1fa3ff', unit: 'نقطة', step: 5, layout: 'grid', cols: 5, pot: ['الصندوق', '🎁'], combo: 5, gap: 10,
-    rank: [2, 1, 0, 0, 0, 0], challenges: ['١٠ أعلام دول', '٧ فيسات في دقيقة', 'وزّع الفيسات المناسبة على الطلاب'],
+    rank: [2, 1, 0, 0, 0, 0], challenges: ['10 أعلام دول', '7 فيسات في دقيقة', 'وزّع الفيسات المناسبة على الطلاب'],
     items: [
       { e: '😄', n: 'إضافة', t: 'add', v: 5, c: 16.6, art: 'emo_add', txt: 'زيادة لفريقكم' },
       { e: '😭', n: 'خصم', t: 'sub', v: 5, c: 1.8, art: 'emo_sub', txt: 'انخصم من فريقكم' },
@@ -1170,7 +1179,7 @@ const FRAME_OF = { hive: 'hex', kardees: 'shield', hunt: 'shield', lanes: 'shiel
 const MODS = [
   ['push', '🎲', 'كمّل أو اكتفِ', 'بعد الخانة يقرر الفريق: يكمّل ويجمع أكثر، أو يكتفي ويحفظ. الفخ (خصم) يطيّر المجموع.'],
   ['cards', '🃏', 'بطاقات القوى', 'كل فريق معه: 🛡️ درع يصد ضربة · 🔄 عكس الضربة · ❄️ تجميد فريق دور. كل بطاقة مرة وحدة.'],
-  ['combo', '🔥', 'السلسلة', '٣ خانات زينة ورا بعض = بونص فوقها.'],
+  ['combo', '🔥', 'السلسلة', '3 خانات زينة ورا بعض = بونص فوقها.'],
   ['catchup', '🎯', 'فرصة المتأخر', 'الفريق الأخير (لو بعيد) يفتح خانتين ويختار وحدة.'],
   ['gold', '✨', 'اللوحة الذهبية', 'جولة أخيرة: قيم مضاعفة و«قلب الطاولة»، الأخير يبدأ.'],
 ];
@@ -1282,7 +1291,8 @@ function overlay(html, cls = 'reveal', closable = true) {
   if (closable) ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('[data-close]')) closeOverlay(); });
   document.body.append(ov); ovEl = ov; return ov.firstElementChild;
 }
-function closeOverlay() { if (ovEl) { ovEl.remove(); ovEl = null; } }
+let ovShut = -1e9;            // لحظة إغلاق آخر نافذة
+function closeOverlay() { if (ovEl) { ovEl.remove(); ovEl = null; ovShut = performance.now(); } }
 
 /* ==========================================================================
    6) حالة اللعبة
@@ -1291,7 +1301,8 @@ let G = null;                 // اللعبة الجارية
 const hist = [];              // للتراجع
 let busy = false;             // أثناء حركة كشف الخانة
 let shown = [];               // النقاط المعروضة (للعدّ التصاعدي)
-const saveGame = () => { if (G) Store.set(GAME_KEY, G); };
+let held = false;             // خانة مفتوحة وما انطبقت مفاجأتها: ما نحفظ لين تخلص، فالتحديث يرجّعها مقفلة بدون ما تضيع
+const saveGame = () => { if (G && !held) Store.set(GAME_KEY, G); };
 const snap = () => { hist.push(clone(G)); if (hist.length > 40) hist.shift(); };
 const TH = () => THEMES[G.theme];
 const mod = m => !!(G && G.mods && G.mods[m]);
@@ -1300,7 +1311,7 @@ const SIZES = [['s', 'صغير', .6], ['m', 'متوسط', 1], ['l', 'كبير', 
 const baseN = k => Math.max(1, Math.min(80, itemsOf(k).reduce((s, x) => s + (+x.c || 0), 0)));
 const sizeKey = k => (prefs.size && prefs.size[k]) || 'm';
 const sizeN = (k, s) => { const f = (SIZES.find(x => x[0] === s) || SIZES[1])[2]; let n = Math.max(8, Math.min(80, Math.round(baseN(k) * f))); if (THEMES[k].layout === 'regions') n = Math.max(8, Math.min(80, Math.round(n / 4) * 4)); return n; };
-const estMin = n => Math.max(5, Math.round(n * 40 / 300) * 5);   // تقريباً ٤٠ ثانية لكل خانة مع سؤالها
+const estMin = n => Math.max(5, Math.round(n * 40 / 300) * 5);   // تقريباً 40 ثانية لكل خانة مع سؤالها
 const defPct = k => { const it = itemsOf(k), t = it.reduce((s, x) => s + (+x.c || 0), 0) || 1; return it.map(x => Math.round((+x.c || 0) / t * 1000) / 10); };
 const pctOf = k => { const p = prefs.pct && prefs.pct[k], d = defPct(k); return Array.isArray(p) && p.length === d.length ? p : d; };
 // «مستوى الحظ»: هادئ/متوسط/مجنون — يعيد توزيع النسب: الضار كله يصير T من المجموع، والنافع الباقي، وكل خانة تحافظ على وزنها داخل صنفها
@@ -1319,7 +1330,7 @@ function luckOf(k) {
 function luckHTML(k, N) {
   if (!itemsOf(k).some(x => HARM.includes(x.t))) return '';
   const cur = luckOf(k), { h, n } = harmCount(k, N);
-  return `<div class="row luckrow" style="justify-content:space-between;flex-wrap:wrap;gap:.4rem;margin-top:.7rem"><b>مستوى الحظ <span class="hint">· الخانات الضارة ${ar(h)} من ${ar(n)} (${ar(Math.round(h * 100 / (n || 1)))}٪)${cur ? '' : ' — نسب مخصّصة'}</span></b><div class="row">${LUCK.map(([id, e, nm, T]) => `<button class="chip ${cur === id ? 'on' : ''}" data-act="luck" data-v="${id}" aria-pressed="${cur === id}" title="${T ? 'الخانات الضارة تقريباً ' + ar(Math.round(T * 100)) + '٪' : 'الافتراضي: الخانات الضارة بين ١٥ و٢٠٪'}">${e} ${nm}</button>`).join('')}</div></div>`;
+  return `<div class="row luckrow" style="justify-content:space-between;flex-wrap:wrap;gap:.4rem;margin-top:.7rem"><b>مستوى الحظ <span class="hint">· الخانات الضارة ${ar(h)} من ${ar(n)} (${ar(Math.round(h * 100 / (n || 1)))}٪)${cur ? '' : ' — نسب مخصّصة'}</span></b><div class="row">${LUCK.map(([id, e, nm, T]) => `<button class="chip ${cur === id ? 'on' : ''}" data-act="luck" data-v="${id}" aria-pressed="${cur === id}" title="${T ? 'الخانات الضارة تقريباً ' + ar(Math.round(T * 100)) + '٪' : 'الافتراضي: الخانات الضارة بين 15 و20٪'}">${e} ${nm}</button>`).join('')}</div></div>`;
 }
 const HARM = ['sub', 'hit', 'top', 'steal'];
 // عدد ثابت لكل خانة (الباقي الأكبر): نفس الأرقام اللي يعرضها الإعداد، فالنسبة المعروضة = الفعلية
@@ -1359,7 +1370,7 @@ function newGame(theme) {
   else if (th.design) { G.kmode = KD.mode; G.boards = T.map((_, ti) => Array.from({ length: KD.cells }, (_, j) => kdCell(kdParse((KD.boards[ti] || [])[j] || '', T)))); G.view = null; syncView(); }
   else if (th.perTeam) G.boards = T.map(() => deck(theme).map(x => ({ ...x, open: false, by: null })));
   else G.board = deck(theme).map(x => ({ ...x, open: false, by: null }));
-  hist.length = 0; shown = G.teams.map(() => 0); saveGame(); showGame(); Snd.whoosh();
+  hist.length = 0; held = false; shown = G.teams.map(() => 0); saveGame(); showGame(); Snd.whoosh();
 }
 // اللوحة المعروضة: في كراديس ممكن تكون لوحة فريق ثاني (G.view)، وإلا لوحة صاحب الدور
 const boardOf = () => TH().perTeam ? G.boards[G.view ?? G.turn] : G.board;
@@ -1382,7 +1393,7 @@ function advanceTurn() {
   G.turn = (k + 1) % n;
 }
 
-/* --- كراديس: رموز الخانات مثل العرض الأصلي: ٥٠ نقاط · غ٢٥ غرامة · ب بيدق · ح امنعك تلعب · ح٢ امنع الفريق ٢ · ف افتح من عندك · فاضي فراغ --- */
+/* --- كراديس: رموز الخانات مثل العرض الأصلي: 50 نقاط · غ25 غرامة · ب بيدق · ح امنعك تلعب · ح2 امنع الفريق 2 · ف افتح من عندك · فاضي فراغ --- */
 const toLat = s => String(s).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
 function kdParse(raw, T) {
   const s = toLat(raw).replace(/[\s\/\-ـ]+/g, ''); let m;
@@ -1436,7 +1447,7 @@ function renderSetup() {
   setTheme(k); fixMode();
   const md = prefs.mode, sz = sizeKey(k), N = th.lanes ? 0 : th.design ? KD.cells : sizeN(k, sz);
   const items = th.lanes || th.design ? '' : itemsOf(k).map(it => { const s = artSrc(artFor(k, it)); return `<span class="chip" title="${esc(it.txt)}" style="cursor:default;display:inline-flex;align-items:center;gap:.35em">${s ? `<img src="${s}" alt="" style="width:1.7em;height:1.7em;border-radius:.4em;object-fit:cover">` : `<span style="filter:${it.hue || 'none'}">${esc(it.e)}</span>`} ${esc(it.n)} ${valTxt(it)}</span>`; }).join(' ');
-  // ١) الأساسي: النمط، الفرق، الحجم
+  // 1) الأساسي: النمط، الفرق، الحجم
   const modes = `<div class="card"><div class="row" style="justify-content:space-between"><b>نمط اللعب</b>${md === 'custom' ? '<span class="tagc">مخصص</span>' : ''}</div>
     <div class="pmodes">${PLAY_MODES.map(([id, ic, nm, ds]) => `<button class="pm ${md === id ? 'on' : ''}" data-act="pmode" data-m="${id}" aria-pressed="${md === id}"><span class="pi">${ic}</span><b>${nm}</b><small>${ds}</small></button>`).join('')}</div></div>`;
   const teams = `<div class="card"><div class="row" style="justify-content:space-between"><b>الفرق <span class="hint">· اضغط الشعار عشان تختار شعار ولون</span></b><div class="row"><button class="ib" data-act="team-n" data-d="-1" ${n <= 2 ? 'disabled' : ''} aria-label="فريق أقل">−</button><b style="font-size:1.3rem">${ar(n)}</b><button class="ib" data-act="team-n" data-d="1" ${n >= 6 ? 'disabled' : ''} aria-label="فريق أكثر">+</button></div></div>
@@ -1444,20 +1455,20 @@ function renderSetup() {
   const size = th.lanes ? `<div class="card"><b>الفكرة</b><div style="margin-top:.6rem">${lanesHow()}</div></div>`
     : th.design ? `<div class="card"><div class="row" style="justify-content:space-between"><b>حجم اللعبة <span class="hint">· خانات كل فريق</span></b><div class="row">${[12, 16, 20, 25].map(v => `<button class="chip ${KD.cells === v ? 'on' : ''}" data-act="kd-set" data-k="cells" data-v="${v}">${ar(v)}</button>`).join('')}</div></div>
         <p class="hint" style="margin:.5rem 0 0;line-height:1.8">قبل اللعب، كل فريق يوزّع نقاطه على خاناته بنفسه: أرقام، فراغات، غرامات، بيدق، «امنعك تلعب»، أو «افتح مربع من عندك».</p></div>`
-    : `<div class="card"><div class="row" style="justify-content:space-between"><b>حجم اللعبة</b><span class="hint">اختر حسب وقتك</span></div><div class="sizes">${SIZES.map(([id, nm]) => { const c = sizeN(k, id); return `<button class="sz ${sz === id ? 'on' : ''}" data-act="size" data-v="${id}" aria-pressed="${sz === id}"><b>${nm}</b><span>${ar(c)} خانة</span><small>≈ ${ar(estMin(c))} دقيقة</small></button>`; }).join('')}</div>${luckHTML(k, sizeN(k, sz))}</div>`;
-  // ٢) إعدادات إضافية
+    : `<div class="card"><div class="row" style="justify-content:space-between"><b>حجم اللعبة</b><span class="hint">اختر حسب وقتك</span></div><div class="sizes">${SIZES.map(([id, nm]) => { const c = sizeN(k, id); return `<button class="sz ${sz === id ? 'on' : ''}" data-act="size" data-v="${id}" aria-pressed="${sz === id}"><b>${nm}</b><span>${cnt(c, 'cell')}</span><small>≈ ${cnt(estMin(c), 'min')}</small></button>`; }).join('')}</div>${luckHTML(k, sizeN(k, sz))}</div>`;
+  // 2) إعدادات إضافية
   const kdMore = th.design ? `<div class="row" style="justify-content:space-between"><b>نقاط كل فريق يوزّعها</b><div class="row">${[[0, 'بدون حد'], [1000, ar(1000)], [1150, ar(1150)], [1500, ar(1500)]].map(([v, l]) => `<button class="chip ${KD.budget === v ? 'on' : ''}" data-act="kd-set" data-k="budget" data-v="${v}">${l}</button>`).join('')}</div></div>
         <div class="row" style="justify-content:space-between"><b>مين يفتح لوحة الفريق؟</b><div class="row"><button class="chip ${KD.mode === 'others' ? 'on' : ''}" data-act="kd-set" data-k="mode" data-v="others">الفرق الثانية</button><button class="chip ${KD.mode === 'own' ? 'on' : ''}" data-act="kd-set" data-k="mode" data-v="own">الفريق نفسه</button></div></div>
         <p class="hint" style="margin:0">${KD.mode === 'others' ? 'الفريق اللي عليه الدور يختار لوحة فريق ثاني ويفتح منها، وياخذ اللي فيها (أو تنطبق عليه الغرامة والمنع). عشان كذا كل فريق يحط فخاخ لغيره.' : 'كل فريق يفتح من لوحته هو، وياخذ اللي فيها.'}</p>` : '';
-  const mods = `<div><div class="row" style="justify-content:space-between"><b>✨ الإضافات</b><span class="hint">النمط يشغّلها لك، وتقدر تغيّرها</span></div><div class="mods">${MODS.map(([m, ic, nm, ds]) => { const ok = modOK(k, m); return `<button class="mod ${ok && prefs.mods[m] ? 'on' : ''} ${ok ? '' : 'na'}" ${ok ? `data-act="mod" data-m="${m}"` : 'disabled'}><span class="mi">${ic}</span><span><b>${nm}</b><small>${ok ? ds : 'ما تنطبق على هاللوحة'}</small></span><span class="sw"></span></button>`; }).join('')}</div></div>`;
+  const mods = `<div><div class="row" style="justify-content:space-between"><b>✨ الإضافات</b><span class="hint">النمط يشغّلها لك، وتقدر تغيّرها</span></div><div class="mods">${MODS.filter(([m]) => !th.lanes || modOK(k, m)).map(([m, ic, nm, d0]) => { const ok = modOK(k, m), ds = th.lanes ? 'زر في شاشة اللعب يضاعف نقاط كل الجولات اللي بعده. خلّوه للختام.' : d0; return `<button class="mod ${ok && prefs.mods[m] ? 'on' : ''} ${ok ? '' : 'na'}" ${ok ? `data-act="mod" data-m="${m}"` : 'disabled'}><span class="mi">${ic}</span><span><b>${th.lanes ? 'الجولات الذهبية' : nm}</b><small>${ok ? ds : 'ما تنطبق على هاللوحة'}</small></span><span class="sw"></span></button>`; }).join('')}</div></div>`;
   const turn = th.lanes ? '' : `<div class="row" style="justify-content:space-between"><b>الدور</b><div class="row"><button class="chip ${prefs.autoTurn ? 'on' : ''}" data-act="auto" data-v="1">ينتقل تلقائياً بعد كل خانة</button><button class="chip ${!prefs.autoTurn ? 'on' : ''}" data-act="auto" data-v="0">المشرف يختار الفريق</button></div></div>`;
   const more = `<details class="more card" data-more="1" ${prefs.open1 ? 'open' : ''}><summary><b>⚙️ إعدادات إضافية</b><span class="hint">${th.lanes ? 'الإضافات' : th.design ? 'النقاط · الإضافات · الدور' : 'نسب الظهور · الإضافات · الدور'}</span></summary><div class="more-in">${th.lanes || th.design ? '' : pctHTML(k, N)}${kdMore}${mods}${turn}</div></details>`;
-  // ٣) للمشرف
+  // 3) للمشرف
   const admin = th.lanes || th.design ? '' : `<details class="more card" data-more="2" ${prefs.open2 ? 'open' : ''}><summary><b>🛠️ للمشرف</b><span class="hint">تعديل ما وراء الخانات${th.challenges ? ' والتحديات' : ''}</span></summary><div class="more-in">
       <div class="row" style="justify-content:space-between"><span class="hint">العناصر الحالية وقيمها</span><button class="btn ghost" data-act="edit-items">✏️ تعديل الخانات</button></div><div class="row" style="justify-content:flex-start">${items}</div>
-      ${th.challenges ? `<p class="hint" style="margin:0;line-height:1.8">🏆 التحديات: بين الصناديق تلعبون تحدي (${th.challenges.map(esc).join('، ')}…)، والأول يفتح ${ar(th.rank[0])} خانة والثاني ${ar(th.rank[1])}. زر «🏆 تحدي» تحت اللوحة، وتقدر تعدّل التحديات منه.</p>` : ''}</div></details>`;
+      ${th.challenges ? `<p class="hint" style="margin:0;line-height:1.8">🏆 التحديات: بين الصناديق تلعبون تحدي (${th.challenges.map(esc).join('، ')}…)، والأول يفتح ${cnt(th.rank[0], 'cell')} والثاني ${cnt(th.rank[1], 'cell')}. زر «🏆 تحدي» تحت اللوحة، وتقدر تعدّل التحديات منه.</p>` : ''}</div></details>`;
   const mName = md === 'custom' ? 'مخصص' : PLAY_MODES.find(x => x[0] === md)[2];
-  const sum = [mName, `${ar(n)} فرق`, N ? `${ar(N)} خانة${th.design ? ' لكل فريق' : ''}` : '', N && !th.design ? `≈ ${ar(estMin(N))} دقيقة` : ''].filter(Boolean).join(' · ');
+  const sum = [th.lanes ? '' : mName, cnt(n, 'team'), N ? `${cnt(N, 'cell')}${th.design ? ' لكل فريق' : ''}` : '', N && !th.design ? `≈ ${cnt(estMin(N), 'min')}` : ''].filter(Boolean).join(' · ');
   $('#setup-body').innerHTML = `<h2 class="plate">${heroHTML(k).startsWith('<img') ? heroHTML(k) : th.icon} ${th.name}</h2>
     ${modes}${teams}${size}${more}${admin}
     <div class="startbar"><span class="sum">${sum}</span><button class="btn ghost" data-act="to-home">→ رجوع</button><button class="btn acc big" data-act="start">▶ ابدأ اللعبة<kbd>Enter</kbd></button></div>`;
@@ -1528,9 +1539,9 @@ function showGame() {
   const th = TH(); setTheme(G.theme);
   const vw = G.view ?? G.turn, hs = artSrc(th.hero);
   $('#g-title').innerHTML = `${hs ? `<img src="${hs}" alt="">` : `<span style="font-size:2rem">${th.icon}</span>`}<div><b>${th.name}</b><small>${th.perTeam ? `لوحة ${esc(G.teams[vw].n)}${vw !== G.turn ? ` · يفتح منها ${esc(G.teams[G.turn].n)}` : ''}` : esc(th.sub)}</small></div>`;
-  $('#g-gold').innerHTML = G.goldRound || G.goldMul > 1 ? '<span class="goldtag">✨ الذهبية ×٢</span>' : '';
+  $('#g-gold').innerHTML = G.goldRound || G.goldMul > 1 ? '<span class="goldtag">✨ الذهبية ×2</span>' : '';
   show('game'); renderTeams();
-  if (th.lanes) renderLanes(); else { renderBoard(); renderBar(); const bd = $('#bd'); if (bd) bd.classList.add('enter'); }   // حركة ظهور الخانات أول مرة بس
+  if (th.lanes) renderLanes(); else { renderBar(); renderBoard(); const bd = $('#bd'); if (bd) bd.classList.add('enter'); }   // حركة ظهور الخانات أول مرة بس
 }
 
 const layoutOf = () => G.goldRound ? 'gold' : TH().layout;
@@ -1540,7 +1551,7 @@ function tileHTML(c, i, label) {
     const v = c.v * (c.mul || 1), tag = v && c.t !== 'none' ? `${c.t === 'add' ? '+' : c.t === 'sub' || c.t === 'hit' ? '−' : ''}${ar(v)}` : '';
     return `<button class="tile open" style="--oc:${oc}" data-act="tile" data-i="${i}" aria-label="${esc(c.n)}" title="${esc(c.n)}${c.by != null && G.teams[c.by] ? ' — ' + esc(G.teams[c.by].n) : ''}"><span class="ph">${faceHTML(c)}</span>${tag ? `<span class="tag">${tag}</span>` : ''}</button>`;
   }
-  if (G.dbl && G.dbl.first === i) return `<button class="tile open peek" style="--oc:#7c4dff" data-act="tile" data-i="${i}"><span class="ph">${faceHTML(c)}</span><span class="tag">١</span></button>`;
+  if (G.dbl && G.dbl.first === i) return `<button class="tile open peek" style="--oc:#7c4dff" data-act="tile" data-i="${i}"><span class="ph">${faceHTML(c)}</span><span class="tag">1</span></button>`;
   return `<button class="tile" style="--k:${i}" data-act="tile" data-i="${i}" aria-label="خانة ${label}"><span class="num">${label}</span></button>`;
 }
 function renderBoard() {
@@ -1580,7 +1591,7 @@ function renderBar() {
   // اختيارات التحدي/الذهبية الباقية (اللي عليه الدور + اللي في الطابور)
   const q = G.queue ? G.teams.map((t, i) => { const k = (G.queue || []).filter(x => x === i).length + (i === G.turn ? 1 : 0); return k ? `${esc(t.n)}×${ar(k)}` : ''; }).filter(Boolean).join(' · ') : '';
   const perk = G.dbl ? `<span class="banner">🎯 فرصة المتأخر: ${esc(G.teams[G.dbl.team].n)} ${G.dbl.first == null ? 'يختارون خانتين ويحتفظون بوحدة' : 'اختاروا الخانة الثانية'}<button data-act="perk-skip">تجاهل</button></span>` : '';
-  $('#bar').innerHTML = `${perk}${tabs}<span class="info">${ar(left)} خانة مقفلة من ${ar(B.length)}${q ? ` · ${G.goldRound ? '✨' : '🏆'} ${q}` : ''}</span><span id="numbuf"></span>
+  $('#bar').innerHTML = `${perk}${tabs}<span class="info">${left ? `باقي ${cnt(left, 'cell')} من ${ar(B.length)}` : 'انفتحت كل الخانات'}${q ? ` · ${G.goldRound ? '✨' : '🏆'} ${q}` : ''}</span><span id="numbuf"></span>
     ${th.challenges && !G.goldRound ? '<button class="btn acc" data-act="challenge">🏆 تحدي</button>' : ''}${th.design ? '<button class="btn ghost" data-act="kd-edit">✏️ عدّل اللوحات</button>' : ''}
     ${mod('gold') && !G.goldRound && !(G.goldMul > 1) ? '<button class="btn gold" data-act="gold">✨ اللوحة الذهبية</button>' : ''}
     <button class="btn ghost" data-act="next-turn">⏭ الدور التالي<kbd>N</kbd></button>
@@ -1601,9 +1612,9 @@ function addTo(i, d) { const t = G.teams[i]; t.score += d; if (d > 0) t.st.bestG
 function updateRanks() { G.teams.forEach(t => { const r = 1 + G.teams.filter(o => o.score > t.score).length; t.st.worst = Math.max(t.st.worst || 1, r); }); }
 
 async function openTile(i, quick) {
-  const B = boardOf(), c = B[i]; if (!c || c.open || ovEl || busy || G.over) return;
+  const B = boardOf(), c = B[i]; if (!c || c.open || ovEl || busy || G.over || (!quick && !window.__fast && performance.now() - ovShut < 350)) return;
   if (G.dbl && !quick) return perkPick(i);
-  snap(); busy = true;
+  snap(); busy = true; held = true;
   c.open = true; c.by = G.turn; c.mul = G.goldMul || 1; G.last = i; G.picks++; saveGame();
   const el = $(`.tile[data-i="${i}"]`);
   try {
@@ -1621,7 +1632,9 @@ function others() { return G.teams.map((t, i) => i).filter(i => i !== G.turn); }
 const pickHTML = (list, act) => `<div class="pick">${list.map(i => `<button style="--tc:${G.teams[i].c}" data-act="${act}" data-i="${i}">${embHTML(G.teams[i], G.theme, '')} ${esc(G.teams[i].n)}</button>`).join('')}</div>`;
 const doneBtn = (txt = 'تمام') => `<button class="btn acc big" data-act="r-done" data-primary>${txt}<kbd>Enter</kbd></button>`;
 const artBox = (c, rc) => `<div class="art cat-${catOf(c)}" style="--rc:${rc}">${faceHTML(c)}</div>`;
-const unit = () => esc(TH().unit || 'نقطة');
+// نقاط اللعبة بوحدتها وصياغتها: +5 نقاط · +نقطتين · +20 نقطة
+const pts = (v, s = '') => { const u = TH().unit || 'نقطة', w = u === 'نقطة' ? NN.pt : u === 'سعرة' ? NN.cal : null;
+  return s + (!w ? ar(v) + ' ' + esc(u) : v === 2 ? w[1] : ar(v) + ' ' + (few(v) ? w[2] : w[3])); };
 
 // بطاقات القوى اللي يقدر الفريق يرد فيها على ضربة
 const canReact = i => mod('cards') && G.teams[i].cards && (G.teams[i].cards.shield || G.teams[i].cards.reflect);
@@ -1633,9 +1646,9 @@ function reactHTML(tg) {
 // يطبّق الضرر فعلياً ويرجع وصف النتيجة
 function applyHarm(tg, amt, kind, by) {
   const t = G.teams[tg], a = G.teams[by];
-  if (kind === 'sub') { addTo(tg, -amt); Snd.bad(); return `<div class="eff bad">−${ar(amt)} ${unit()} من ${esc(t.n)}</div>`; }
-  if (kind === 'hit') { addTo(tg, -amt); a.st.dealt += amt; Snd.bad(); return `<div class="eff bad">−${ar(amt)} ${unit()} من ${esc(t.n)}</div>`; }
-  if (kind === 'steal') { const x = Math.min(amt, Math.max(0, t.score)); addTo(tg, -x); addTo(by, x); a.st.dealt += x; Snd.good(); return `<div class="eff acc">${esc(a.n)} أخذوا ${ar(x)} ${unit()} من ${esc(t.n)}</div>`; }
+  if (kind === 'sub') { addTo(tg, -amt); Snd.bad(); return `<div class="eff bad">${pts(amt, '−')} من ${esc(t.n)}</div>`; }
+  if (kind === 'hit') { addTo(tg, -amt); a.st.dealt += amt; Snd.bad(); return `<div class="eff bad">${pts(amt, '−')} من ${esc(t.n)}</div>`; }
+  if (kind === 'steal') { const x = Math.min(amt, Math.max(0, t.score)); if (!x) return '<div class="eff">ما عندهم نقاط تنسرق… حظ أوفر</div>'; addTo(tg, -x); addTo(by, x); a.st.dealt += x; Snd.good(); return `<div class="eff acc">${esc(a.n)} أخذوا ${pts(x)} من ${esc(t.n)}</div>`; }
   if (kind === 'top') {
     if (!t.got.length) return '<div class="eff">ما عندهم قطع… حظ أوفر</div>';
     const k = t.got.reduce((b, x, j) => x.v > t.got[b].v ? j : b, 0), p = t.got.splice(k, 1)[0];
@@ -1672,15 +1685,15 @@ function reveal(c) {
   const th = TH(), me = cur(), name = esc(me.n), mul = c.mul || 1, v = c.v * mul;
   const head = `${artBox(c, me.c)}<h3>${esc(c.n)}</h3>${c.txt ? `<p>${esc(c.txt)}</p>` : ''}`;
   let body = '', after = null;
-  const pushing = mod('push') && !G.stopRun;
+  const pushing = mod('push') && !G.stopRun && !G.goldRound;
   switch (c.t) {
     case 'add': {
       me.streak++; me.st.maxStreak = Math.max(me.st.maxStreak, me.streak);
       if (pushing) {
         G.run = G.run || { pot: 0, n: 0, got: [] }; G.run.pot += v; G.run.n++; G.run.got.push({ e: c.e, n: c.n, v, art: c.art });
-        body = `<div class="eff good">+${ar(v)} ${unit()} في ${th.pot ? th.pot[0] : 'الجرة'}</div>`;
+        body = `<div class="eff good">${pts(v, '+')} في ${th.pot ? th.pot[0] : 'الجرة'}</div>`;
         Snd.coin();
-      } else { addTo(G.turn, v); me.got.push({ e: c.e, n: c.n, v, art: c.art }); body = `<div class="eff good">+${ar(v)} ${unit()} · ${name}</div>`; Snd.good(); }
+      } else { addTo(G.turn, v); me.got.push({ e: c.e, n: c.n, v, art: c.art }); body = `<div class="eff good">${pts(v, '+')} · ${name}</div>`; Snd.good(); }
       if (c.v >= Math.max(...itemsOf(G.theme).map(x => x.t === 'add' ? +x.v : 0))) FX.burst(70);
       if (mod('combo') && me.streak % 3 === 0 && th.combo) {
         const b = th.combo * (G.goldMul || 1) * (G.goldRound ? 2 : 1); addTo(G.turn, b);
@@ -1691,7 +1704,7 @@ function reveal(c) {
     }
     case 'sub': {
       const r = harm(G.turn, v, 'sub');
-      if (r.ask) { body = `<div class="eff bad">−${ar(v)} ${unit()} على ${name}</div><p>تستخدمون بطاقة قوة؟</p>${reactHTML(G.turn)}`; after = 'wait'; Snd.bad(); }
+      if (r.ask) { body = `<div class="eff bad">${pts(v, '−')} على ${name}</div><p>تستخدمون بطاقة قوة؟</p>${reactHTML(G.turn)}`; after = 'wait'; Snd.bad(); }
       else body = r.html + trapAfter(r.landed);
       break;
     }
@@ -1703,8 +1716,8 @@ function reveal(c) {
       if (ok.length) after = 'wait'; Snd.pop(); break;
     }
     case 'shield': me.held.push({ e: c.e, n: c.n, t: 'shield' }); body = `<div class="eff acc">${name} محميين من أول خصم أو هجوم</div>`; Snd.shield(); break;
-    case 'task': body = `<div class="eff acc">إذا نجحوا: +${ar(v)} ${unit()}</div><div class="row"><button class="btn good big" data-act="r-task" data-ok="1">✓ نجحوا</button><button class="btn bad big" data-act="r-task" data-ok="0">✗ ما نجحوا</button></div>`; after = 'wait'; Snd.pop(); break;
-    case 'duel': body = `<div class="eff acc">مين الفائز؟ ياخذ +${ar(v)} ${unit()}</div>${pickHTML(G.teams.map((_, i) => i), 'r-duel')}<button class="btn ghost" data-act="r-duel" data-i="-1">ولا أحد</button>`; after = 'wait'; Snd.pop(); break;
+    case 'task': body = `<div class="eff acc">إذا نجحوا: ${pts(v, '+')}</div><div class="row"><button class="btn good big" data-act="r-task" data-ok="1">✓ نجحوا</button><button class="btn bad big" data-act="r-task" data-ok="0">✗ ما نجحوا</button></div>`; after = 'wait'; Snd.pop(); break;
+    case 'duel': body = `<div class="eff acc">مين الفائز؟ ياخذ ${pts(v, '+')}</div>${pickHTML(G.teams.map((_, i) => i), 'r-duel')}<button class="btn ghost" data-act="r-duel" data-i="-1">ولا أحد</button>`; after = 'wait'; Snd.pop(); break;
     case 'again': body = `<div class="eff good">${name} يفتحون خانة ثانية الحين!</div>`; G.again = true; Snd.good(); break;
     case 'swap': {   // اللوحة الذهبية: قلب الطاولة مع الفريق اللي فوقكم مباشرة
       const above = G.teams.map((t, i) => i).filter(i => G.teams[i].score > me.score).sort((a, b) => G.teams[a].score - G.teams[b].score)[0];
@@ -1730,12 +1743,16 @@ function reveal(c) {
   const r = overlay(head + body + (after ? '' : doneBtn()), 'reveal', false);
   r.style.borderColor = me.c;
 }
+// «كمّل أو اكتفِ»: 4 خانات بالكثير في الدور الواحد، وما فيه «كمّل» إذا ما بقى فخ في اللوحة (عشان ما يكنس فريق واحد اللوحة)
+const RUN_MAX = 4;
+const trapsLeft = () => boardOf().filter(x => !x.open && x.t === 'sub').length;
+const canPush = () => !!G.run && G.run.n < RUN_MAX && trapsLeft() > 0;
 // صندوق «كمّل أو اكتفِ»
 function runBox() {
-  const th = TH(), left = boardOf().filter(x => !x.open).length;
-  return `<div class="runbox"><span class="hint">${th.pot ? th.pot[1] + ' ' + th.pot[0] : 'المجموع'} (${G.run.n === 1 ? 'خانة وحدة' : G.run.n === 2 ? 'خانتين' : ar(G.run.n) + ' خانات'})</span><span class="potv">+${ar(G.run.pot)} ${unit()}</span>
-    <div class="row">${left ? `<button class="btn acc big" data-act="r-more">🎲 كمّل وافتح ثانية</button>` : ''}<button class="btn gold big" data-act="r-bank" data-primary>✋ اكتفِ وخذها<kbd>Enter</kbd></button></div>
-    <small class="hint">لو كمّلتوا وطلع لكم خصم، يطير اللي في ${th.pot ? th.pot[0] : 'الجرة'}!${left ? ` الباقي: ${ar(boardOf().filter(x => !x.open && HARM.includes(x.t)).length)} خانات ضارة من ${ar(left)}.` : ''}</small></div>`;
+  const th = TH(), left = boardOf().filter(x => !x.open).length, go = canPush(), tr = trapsLeft();
+  return `<div class="runbox"><span class="hint">${th.pot ? th.pot[1] + ' ' + th.pot[0] : 'المجموع'} (${cnt(G.run.n, 'cell')})</span><span class="potv">${pts(G.run.pot, '+')}</span>
+    <div class="row">${go ? `<button class="btn acc big" data-act="r-more">🎲 كمّل وافتح ثانية</button>` : ''}<button class="btn gold big" data-act="r-bank" data-primary>✋ اكتفِ وخذها<kbd>Enter</kbd></button></div>
+    <small class="hint">${go ? `لو كمّلتوا وطلع لكم خصم، يطير اللي في ${th.pot ? th.pot[0] : 'الجرة'}! باقي ${cnt(tr, 'trap')} في ${cnt(left, 'cell')}.` : G.run.n >= RUN_MAX ? `وصلتوا الحد: ${cnt(RUN_MAX, 'cell')} في الدور الواحد. خذوها وأنتم كسبانين!` : 'ما بقى فخ في اللوحة، خذوها والدور للي بعدكم.'}</small></div>`;
 }
 function runPrompt() {
   const r = overlay(`${artSrc(BRAND.pot) ? `<img class="pot-ico" src="${artSrc(BRAND.pot)}" alt="">` : `<div style="font-size:4rem;line-height:1">${TH().pot ? TH().pot[1] : '🎲'}</div>`}<h3>${esc(cur().n)}: كمّل أو اكتفِ؟</h3>${runBox()}`, 'reveal', false);
@@ -1749,10 +1766,20 @@ function bank() {
 function resolve() {
   closeOverlay();
   if (G.again) { G.again = false; return endPick(true); }
-  if (G.run && G.run.pot > 0 && !G.stopRun && boardOf().some(c => !c.open) && !G.forceOwn) return runPrompt();
+  if (canPush() && G.run.pot > 0 && !G.stopRun && !G.forceOwn) return runPrompt();
   bank(); endPick(false);
 }
+// اللي عليه الاختيار بعده في طابور التحدي أو الذهبية (المجمّد يفوته اختياره). ترجع false إذا خلص الطابور
+function nextQ() {
+  while (G.queue && G.queue.length) {
+    const i = G.queue.shift(), t = G.teams[i];
+    if (t.skip > 0) { t.skip--; toast(`❄️ ${t.n} يفوتهم هالاختيار`); continue; }
+    G.turn = i; return true;
+  }
+  G.queue = null; return false;
+}
 function endPick(stay) {
+  held = false;
   G.stopRun = false;
   const prev = G.turn;
   if (G.forceOwn) { G.forceOwn = false; G.ownPending = true; G.view = G.turn; }   // نفس الفريق يفتح من لوحته
@@ -1760,7 +1787,7 @@ function endPick(stay) {
     G.ownPending = false;
     if (!stay) {
       bank();
-      if (G.queue) { if (G.queue.length) G.turn = G.queue.shift(); else { G.queue = null; if (G.goldRound) { saveGame(); return finish(); } toast('🏆 خلصت اختيارات التحدي، جهّزوا التحدي الجاي'); } }
+      if (G.queue) { if (!nextQ()) { if (G.goldRound) { saveGame(); return finish(); } toast('🏆 خلصت اختيارات التحدي، جهّزوا التحدي الجاي'); } }
       else if (prefs.autoTurn) advanceTurn();
     }
     syncView();
@@ -1773,7 +1800,13 @@ function endPick(stay) {
 }
 function checkEnd() {
   const th = TH(); const all = th.perTeam ? G.boards.every(b => b.every(c => c.open)) : G.board.every(c => c.open);
-  if (all) { bank(); return setTimeout(() => finish(), 700); }
+  if (all) {
+    bank(); saveGame(); const g = G;
+    return setTimeout(() => {   // نتأكد إن ما أحد تراجع أو رجع للرئيسية خلال اللحظة
+      if (G !== g || G.over || ovEl || (th.perTeam ? G.boards.some(b => b.some(c => !c.open)) : G.board.some(c => !c.open))) return;
+      if (mod('gold') && !G.goldRound && !(G.goldMul > 1) && !th.design) goldDialog(true); else finish();
+    }, 700);
+  }
   if (th.perTeam && boardOf().every(c => c.open)) {
     if (G.kmode === 'others') { G.ownPending = false; syncView(); }
     else { const nx = G.boards.findIndex(b => b.some(c => !c.open)); if (nx >= 0) G.turn = G.view = nx; }
@@ -1816,7 +1849,7 @@ const R = {
     const html = applyHarm(p.tg, p.amt, p.kind, p.by);
     showResult(html + (self ? trapAfter(true) : ''));
   },
-  're-to'(el) { const i = +el.dataset.i, a = G.reflAmt || 0; G.reflAmt = 0; addTo(i, -a); cur().st.dealt += a; Snd.bad(); showResult(`<div class="eff bad">−${ar(a)} ${unit()} راحت على ${esc(G.teams[i].n)}</div>`); },
+  're-to'(el) { const i = +el.dataset.i, a = G.reflAmt || 0; G.reflAmt = 0; addTo(i, -a); cur().st.dealt += a; Snd.bad(); showResult(`<div class="eff bad">${pts(a, '−')} راحت على ${esc(G.teams[i].n)}</div>`); },
 };
 
 /* --- بطاقة التجميد: تنلعب بأي وقت من بطاقة الفريق --- */
@@ -1829,7 +1862,7 @@ function useCard(i, k) {
     const b = e.target.closest('[data-fz]'); if (!b) return;
     snap(); const j = +b.dataset.fz; t.cards.freeze = 0; G.teams[j].skip = (G.teams[j].skip || 0) + 1;
     closeOverlay(); Snd.freeze(); flash('rgba(160,220,255,.45)'); bigMsg('❄️ تجميد!', '#7fd3ff'); toast(`❄️ ${G.teams[j].n} يفوتهم دورهم الجاي`);
-    if (j === G.turn && !G.run) { advanceTurn(); syncView(); perkCheck(); }
+    if (j === G.turn && !G.run) { if (G.queue) { G.queue.unshift(j); if (!nextQ()) { if (G.goldRound) return finish(); } } else advanceTurn(); syncView(); perkCheck(); }
     saveGame(); TH().perTeam ? showGame() : (renderTeams(), renderBar());
   });
 }
@@ -1858,44 +1891,44 @@ function perkKeep(j) {
 }
 
 /* --- اللوحة الذهبية --- */
-function goldDialog() {
+function goldDialog(end) {   // end: خلصت الخانات، فالختام يجي لحاله
   const th = TH();
-  const how = th.lanes ? 'كل الجولات الجاية نقاطها ×٢.' : th.design ? 'كل الخانات الباقية في اللوحات قيمتها ×٢.' : `لوحة جديدة لمعة بقيم ×٢ وفيها «قلب الطاولة» 🔄 (تبدّلون نقاطكم مع الفريق اللي فوقكم). كل فريق ياخذ خانتين، والأخير يبدأ، وبعدها تنتهي اللعبة.`;
-  overlay(`<div style="font-size:4.5rem;line-height:1">✨</div><h3>اللوحة الذهبية</h3><p>${how}</p><div class="row"><button class="btn gold big" data-act="gold-go" data-primary>✨ يلا!<kbd>Enter</kbd></button><button class="btn ghost" data-close>مو الحين</button></div>`, 'reveal');
+  const how = th.lanes ? 'كل الجولات الجاية نقاطها ×2.' : th.design ? 'كل الخانات الباقية في اللوحات قيمتها ×2.' : `لوحة جديدة لمعة بقيم ×2 وفيها «قلب الطاولة» 🔄 (تبدّلون نقاطكم مع الفريق اللي فوقكم). كل فريق ياخذ خانتين، والأخير يبدأ، وبعدها تنتهي اللعبة.`;
+  overlay(`<div style="font-size:4.5rem;line-height:1">✨</div><h3>اللوحة الذهبية</h3><p>${how}</p><div class="row"><button class="btn gold big" data-act="gold-go" data-primary>✨ يلا!<kbd>Enter</kbd></button>${end ? '<button class="btn ghost" data-act="finish-ok">النتيجة بدونها</button>' : '<button class="btn ghost" data-close>مو الحين</button>'}</div>`, 'reveal', !end);
 }
 function startGold() {
-  closeOverlay(); snap(); bank(); G.dbl = null; const th = TH();
+  closeOverlay(); snap(); held = false; bank(); G.dbl = null; const th = TH();
   if (th.lanes || th.design) G.goldMul = 2;
   else {
     const n = Math.max(12, Math.min(24, G.teams.length * 3 + 4));
     const pool = deck(G.theme, Math.max(n, 24)).slice(0, n - 1).map(x => ({ ...x, v: x.v * 2, open: false, by: null }));
     G.board = shuffle([...pool, { e: '🔄', n: 'قلب الطاولة', t: 'swap', v: 0, txt: 'بدّلوا نقاطكم مع الفريق اللي فوقكم مباشرة!', art: 'swapG', open: false, by: null }]);
     const asc = G.teams.map((t, i) => i).sort((a, b) => G.teams[a].score - G.teams[b].score);
-    const q = [...asc, ...asc]; G.goldRound = true; G.turn = q.shift(); G.queue = q;
+    const q = [...asc, ...asc]; G.goldRound = true; G.queue = q; nextQ();
   }
   saveGame(); Snd.fanfare(); FX.burst(90, '✨', ['#ffd23f', '#fff3a8', '#ffb300', '#fff']); bigMsg('✨ اللوحة الذهبية', '#ffd23f'); showGame();
 }
 
 function finish() {
-  if (!G) return; bank(); G.over = true; saveGame(); closeOverlay(); document.body.classList.remove('gold');
+  if (!G) return; bank(); G.over = true; held = false; saveGame(); closeOverlay(); document.body.classList.remove('gold');
   const T = G.teams, order = T.map((t, i) => i).sort((a, b) => T[b].score - T[a].score), top = T[order[0]].score;
   const tie = order.filter(i => T[i].score === top).length > 1;
   const pod = [order[1], order[0], order[2]].filter(i => i != null);
   // الجوائز
-  const best = (f, min) => { let b = -1, bv = min - 1; T.forEach((t, i) => { const v = f(t, i); if (v > bv) { bv = v; b = i; } }); return b >= 0 && bv >= min ? [b, bv] : null; };
-  const fin = i => order.indexOf(i) + 1;
+  const best = (f, min) => { let b = -1, bv = min - 1; T.forEach((t, i) => { const v = f(t, i); if (v > bv) { bv = v; b = i; } }); if (b < 0 || bv < min) return null; const w = T.filter((t, i) => f(t, i) === bv); return [b, bv, w.length > 2 ? `${cnt(w.length, 'team')} بالتساوي` : w.map(t => esc(t.n)).join(' و')]; };
+  const fin = i => 1 + T.filter(t => t.score > T[i].score).length;   // المتعادلين ياخذون نفس المركز
   const AW = [
-    ['🔥', 'أطول سلسلة', best(t => t.st.maxStreak, 3), v => `${ar(v)} خانات زينة ورا بعض`],
-    ['🎲', 'أجرأ فريق', mod('push') ? best(t => t.st.maxRun, 3) : null, v => `${ar(v)} خانات في جرّة وحدة`],
+    ['🔥', 'أطول سلسلة', best(t => t.st.maxStreak, 3), v => `${cnt(v, 'cell')} زينة ورا بعض`],
+    ['🎲', 'أجرأ فريق', mod('push') ? best(t => t.st.maxRun, 3) : null, v => `${cnt(v, 'cell')} في دور واحد`],
     ['💥', 'أكبر ضربة', best(t => t.st.bestGain, 1), v => `+${ar(v)} مرة وحدة`],
-    ['🔄', 'أكبر قلبة', best((t, i) => (t.st.worst || 1) - fin(i), 1), v => `طلعوا ${ar(v)} مراكز`],
+    ['🔄', 'أكبر قلبة', best((t, i) => (t.st.worst || 1) - fin(i), 1), v => `طلعوا ${cnt(v, 'place')}`],
     ['🦹', 'أخطر فريق', best(t => t.st.dealt, 1), v => `ضربوا الفرق بـ ${ar(v)}`],
   ].filter(a => a[2]);
   const crownSrc = SVGA.items.crown;
   $('#end').innerHTML = `<img class="crown" src="${crownSrc}" alt=""><div class="end-title plate">${tie ? 'تعادل على التاج!' : `التاج لـ ${esc(T[order[0]].n)}`}</div>
-    <div class="podium">${pod.map(i => { const r = order.indexOf(i); return `<div class="pod" style="--tc:${T[i].c}">${embHTML(T[i], G.theme, 'e')}<span class="nm">${esc(T[i].n)}</span><span class="sc">${ar(T[i].score)}</span><div class="blk" style="height:${[8, 5.6, 3.8][r]}rem">${ar(r + 1)}</div></div>`; }).join('')}</div>
-    ${order.length > 3 ? `<div class="info" style="background:rgba(255,255,255,.88);border-radius:99px;padding:.3rem 1rem;font-weight:800">${order.slice(3).map((i, k) => `${ar(k + 4)}. ${esc(T[i].n)} (${ar(T[i].score)})`).join(' · ')}</div>` : ''}
-    ${AW.length ? `<div class="awards">${AW.map(([ic, nm, [i, v], d], k) => `<div class="award" style="--tc:${T[i].c};--i:${k}"><span class="ai">${ic}</span>${embHTML(T[i], G.theme, '')}<div><b>${nm}</b><small>${esc(T[i].n)} · ${d(v)}</small></div></div>`).join('')}</div>` : ''}
+    <div class="podium">${pod.map(i => { const r = fin(i) - 1; return `<div class="pod" style="--tc:${T[i].c}">${embHTML(T[i], G.theme, 'e')}<span class="nm">${esc(T[i].n)}</span><span class="sc">${ar(T[i].score)}</span><div class="blk" style="height:${[8, 5.6, 3.8][r]}rem">${ar(r + 1)}</div></div>`; }).join('')}</div>
+    ${order.length > 3 ? `<div class="info" style="background:rgba(255,255,255,.88);border-radius:99px;padding:.3rem 1rem;font-weight:800">${order.slice(3).map(i => `${ar(fin(i))}. ${esc(T[i].n)} (${ar(T[i].score)})`).join(' · ')}</div>` : ''}
+    ${AW.length ? `<div class="awards">${AW.map(([ic, nm, [i, v, who], d], k) => `<div class="award" style="--tc:${T[i].c};--i:${k}"><span class="ai">${ic}</span>${embHTML(T[i], G.theme, '')}<div><b>${nm}</b><small>${who} · ${d(v)}</small></div></div>`).join('')}</div>` : ''}
     <div class="row"><button class="btn acc big" data-act="again-same">🔁 لعبة جديدة</button><button class="btn ghost" data-act="to-home">🏠 الرئيسية</button><button class="btn ghost" data-act="back-board">↶ رجوع للوحة</button></div>`;
   show('end'); Snd.win(); FX.burst(90, '👑'); setTimeout(() => FX.burst(60), 900);
 }
@@ -1904,9 +1937,11 @@ function finish() {
    9) رايح جاي (مسارين بالترتيب)
    ========================================================================== */
 const ORD = ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس'];
+// النقاط على عدد الفرق: في الزيادة الأول ياخذ بعدد الفرق وكل مركز بعده أقل بنقطة، وفي النقصان الأول ما يخسر وكل مركز بعده يخسر نقطة زيادة
+const laneP = n => Array.from({ length: n }, (_, r) => n - r), laneM = n => Array.from({ length: n }, (_, r) => 0 - r);
 function renderLanes() {
   const th = TH(), cu = G.cur, mul = G.goldMul || 1;
-  const lane = (k, pts, col, title) => `<div class="lane" style="--lc:${col}"><h3>${title}${mul > 1 ? ' ×٢' : ''}</h3><div class="lt">${G.teams.map((t, i) => { const r = cu[k].indexOf(i); return `<button class="${r >= 0 ? 'ranked' : ''}" style="--tc:${t.c}" data-act="lane" data-k="${k}" data-i="${i}">${embHTML(t, G.theme, '')}${esc(t.n)}<span class="rk">${r >= 0 ? `<small>${ORD[r] || ar(r + 1)}</small> <b>${pts[r] != null ? (pts[r] > 0 ? '+' : '') + ar(pts[r] * mul) : ar(0)}</b>` : '—'}</span></button>`; }).join('')}</div></div>`;
+  const lane = (k, pts, col, title) => `<div class="lane" style="--lc:${col}"><h3>${title}${mul > 1 ? ' ×2' : ''}</h3><div class="lt">${G.teams.map((t, i) => { const r = cu[k].indexOf(i); return `<button class="${r >= 0 ? 'ranked' : ''}" style="--tc:${t.c}" data-act="lane" data-k="${k}" data-i="${i}">${embHTML(t, G.theme, '')}${esc(t.n)}<span class="rk">${r >= 0 ? `<small>${ORD[r] || ar(r + 1)}</small> <b>${pts[r] != null ? (pts[r] > 0 ? '+' : '') + ar(pts[r] * mul) : ar(0)}</b>` : '—'}</span></button>`; }).join('')}</div></div>`;
   $('#board-wrap').innerHTML = `<div style="display:flex;flex-direction:column;gap:1rem;align-items:center;width:100%;max-height:100%;overflow:auto">
     <div class="info" style="background:rgba(255,255,255,.9);border-radius:99px;padding:.3rem 1rem;font-weight:800">الجولة ${ar(G.rounds.length + 1)} · اضغط الفرق بترتيب وصولها في كل مسار (الضغطة الثانية تشيل الترتيب)</div>
     <div class="lanes">${lane('plus', th.plus, '#18a85a', '⬆️ مسار الزيادة')}${lane('minus', th.minus, '#e8342b', '⬇️ مسار النقصان')}</div>
@@ -1915,9 +1950,12 @@ function renderLanes() {
 }
 function laneClick(k, i) { const a = G.cur[k], j = a.indexOf(i); if (j >= 0) a.splice(j, 1); else a.push(i); Snd.pop(); saveGame(); renderLanes(); }
 function laneOk() {
-  const th = TH(), cu = G.cur, mul = G.goldMul || 1; if (!cu.plus.length && !cu.minus.length) return toast('رتّب الفرق في مسار واحد على الأقل');
+  const th = TH(), cu = G.cur, mul = G.goldMul || 1; if (!cu.plus.length && !cu.minus.length) return toast('رتّبوا الفرق في طريق واحد على الأقل');
+  const n = G.teams.length, P = laneP(n), M = laneM(n);
+  if (cu.minus.length && cu.minus.length < n - 1) return toast('رتّبوا كل الفرق في طريق النقصان، واللي ما وصل حطّوه آخر واحد');
   snap();
-  const d = G.teams.map((_, i) => { const a = cu.plus.indexOf(i), b = cu.minus.indexOf(i); return ((a >= 0 ? th.plus[a] ?? 0 : 0) + (b >= 0 ? th.minus[b] ?? th.minus[th.minus.length - 1] : 0)) * mul; });
+  if (cu.minus.length === n - 1) cu.minus.push(G.teams.findIndex((_, i) => !cu.minus.includes(i)));   // الباقي لحاله هو الأخير
+  const d = G.teams.map((_, i) => { const a = cu.plus.indexOf(i), b = cu.minus.indexOf(i); return ((a >= 0 ? P[a] : 0) + (b >= 0 ? M[b] : 0)) * mul; });
   d.forEach((x, i) => { if (x) addTo(i, x); });
   G.rounds.push(d); G.cur = { plus: [], minus: [] }; updateRanks(); saveGame(); renderTeams(); renderLanes(); Snd.good();
 }
@@ -1987,7 +2025,7 @@ function kdDesign(ti, inGame) {
     const codes = codesOf(ti);
     d.innerHTML = `<h3>🎨 لوحة ${esc(T[ti].n)} <small class="hint">(${ar(ti + 1)} من ${ar(T.length)})</small></h3>
       <p class="hint" style="margin:0;line-height:1.8">${KD.mode === 'others' ? 'هاللوحة بتفتحها الفرق الثانية، فالفريق يوزّع نقاطه ويحط فخاخه.' : 'هاللوحة يفتحها الفريق نفسه.'} اكتب في كل خانة:</p>
-      <div class="kd-legend"><span><code>٥٠</code> نقاط</span><span><code>غ٢٥</code> غرامة</span><span><code>ب</code> بيدق (ولا شي)</span><span><code>ح</code> امنعك تلعب</span><span><code>ح٢</code> امنع الفريق ٢</span><span><code>ف</code> افتح مربع من عندك</span><span><code>فاضي</code> فراغ</span></div>
+      <div class="kd-legend"><span><code>50</code> نقاط</span><span><code>غ25</code> غرامة</span><span><code>ب</code> بيدق (ولا شي)</span><span><code>ح</code> امنعك تلعب</span><span><code>ح2</code> امنع الفريق 2</span><span><code>ف</code> افتح مربع من عندك</span><span><code>فاضي</code> فراغ</span></div>
       <div class="row" style="justify-content:space-between"><span class="kd-budget" id="kd-b"></span>
         <div class="row"><button class="btn ghost" data-kd="rand">🎲 وزّع عشوائي</button><button class="btn ghost" data-kd="clear">🧹 مسح</button><button class="btn ghost" data-kd="hide">${hide ? '👁 أظهر القيم' : '🙈 أخفِ القيم'}</button></div></div>
       <div class="kd-grid" style="--kc:${n % 4 === 0 && n <= 16 ? 4 : 5}">${codes.map((r, j) => { const p = kdParse(r, T); return `<label class="kd-cell"><span>${ar(j + 1)}</span><input class="fld ${p.k === 'err' ? 'bad' : ''}" ${hide ? 'type="password"' : ''} data-j="${j}" value="${esc(r)}" maxlength="14" ${locked(ti, j) ? 'disabled title="انفتحت"' : ''} aria-label="خانة ${j + 1}"><b>${hide ? '' : kdLabel(p, T)}</b></label>`; }).join('')}</div>
@@ -2031,7 +2069,7 @@ function challenge() {
   const th = TH(), list = () => Store.get(CH_KEY, null) || th.challenges;
   clearInterval(chTimer);
   const d = overlay('', 'dlg');
-  let ch = null, order = [], edit = false;
+  let ch = null, order = [], edit = false, tt = '';   // tt: نص المؤقت الحالي
   const paint = () => {
     if (edit) {
       d.innerHTML = `<h3>✏️ التحديات</h3><p class="hint" style="margin:0">كل تحدي في سطر.</p><textarea class="fld" id="ch-txt" rows="8" style="font-size:1.1rem;line-height:1.8">${esc(list().join('\n'))}</textarea>
@@ -2039,23 +2077,23 @@ function challenge() {
       return;
     }
     if (ch == null) {
-      d.innerHTML = `<h3>🏆 تحدي إيموجي</h3><p class="hint" style="margin:0">اختاروا التحدي. بعده رتّبوا الفرق: الأول يفتح ${ar(th.rank[0])} خانة، والثاني ${ar(th.rank[1])}، والباقين ولا شي.</p>
+      d.innerHTML = `<h3>🏆 تحدي إيموجي</h3><p class="hint" style="margin:0">اختاروا التحدي. بعده رتّبوا الفرق: الأول يفتح ${cnt(th.rank[0], 'cell')}، والثاني ${cnt(th.rank[1], 'cell')}، والباقين ولا شي.</p>
         <div class="pick">${list().map((c, i) => `<button style="--tc:${th.color}" data-ch="pick" data-i="${i}">${esc(c)}</button>`).join('')}</div>
         <div class="row" style="justify-content:flex-start"><button class="btn ghost" data-ch="edit">✏️ تعديل التحديات</button><span style="flex:1"></span><button class="btn ghost" data-close>إغلاق</button></div>`;
       return;
     }
     const k = Math.max(...th.rank.map((r, i) => r ? i : -1)) + 1;   // كم مركز ياخذ خانات
-    d.innerHTML = `<div class="chal">${esc(list()[ch])}</div><div class="ch-time" id="ch-t"></div>
+    d.innerHTML = `<div class="chal">${esc(list()[ch])}</div><div class="ch-time" id="ch-t">${tt}</div>
       <div class="row">${[0, 30, 60, 90].map(s => `<button class="chip" data-ch="time" data-s="${s}">${s ? `⏱ ${ar(s)} ث` : 'بدون وقت'}</button>`).join('')}</div>
       <b>اضغطوا الفرق بترتيب الفوز:</b>
-      <div class="rank">${G.teams.map((t, i) => { const r = order.indexOf(i); return `<button style="--tc:${t.c}" class="${r >= 0 ? 'on' : ''}" data-ch="rank" data-i="${i}">${r >= 0 ? `<i>${ar(r + 1)}</i>` : ''}${esc(t.n)}${r >= 0 && th.rank[r] ? ` · ${ar(th.rank[r])} خانة` : ''}</button>`; }).join('')}</div>
+      <div class="rank">${G.teams.map((t, i) => { const r = order.indexOf(i); return `<button style="--tc:${t.c}" class="${r >= 0 ? 'on' : ''}" data-ch="rank" data-i="${i}">${r >= 0 ? `<i>${ar(r + 1)}</i>` : ''}${esc(t.n)}${r >= 0 && th.rank[r] ? ` · ${cnt(th.rank[r], 'cell')}` : ''}</button>`; }).join('')}</div>
       <div class="row"><button class="btn ghost" data-ch="list">→ تحدي ثاني</button><button class="btn acc big" data-ch="ok" ${order.length ? '' : 'disabled'}>✓ اعتمد الترتيب</button></div>
-      <p class="hint" style="margin:0">يكفي ترتّبون أول ${ar(k)}.</p>`;
+      <p class="hint" style="margin:0">${k === 2 ? 'يكفي ترتّبون الأول والثاني.' : `يكفي ترتّبون أول ${ar(k)}.`}</p>`;
   };
   paint();
   d.addEventListener('click', e => {
     const b = e.target.closest('[data-ch]'); if (!b) return; const a = b.dataset.ch;
-    if (a === 'pick') { ch = +b.dataset.i; order = []; }
+    if (a === 'pick') { ch = +b.dataset.i; order = []; tt = ''; }
     else if (a === 'list') { ch = null; clearInterval(chTimer); }
     else if (a === 'edit') edit = true;
     else if (a === 'back') edit = false;
@@ -2063,8 +2101,8 @@ function challenge() {
     else if (a === 'save') { const l = $('#ch-txt', d).value.split('\n').map(s => s.trim()).filter(Boolean); if (!l.length) return toast('اكتب تحدي واحد على الأقل'); Store.set(CH_KEY, l); edit = false; }
     else if (a === 'rank') { const i = +b.dataset.i, r = order.indexOf(i); r >= 0 ? order.splice(r, 1) : order.push(i); Snd.pop(); }
     else if (a === 'time') {
-      clearInterval(chTimer); let s = +b.dataset.s; const out = $('#ch-t', d); if (!s) { out.textContent = ''; return; }
-      out.textContent = ar(s); chTimer = setInterval(() => { s--; if (!d.isConnected) return clearInterval(chTimer); out.textContent = s > 0 ? ar(s) : '⏰ انتهى الوقت!'; if (s <= 5 && s > 0) Snd.pop(); if (s <= 0) { clearInterval(chTimer); Snd.bad(); } }, 1000);
+      clearInterval(chTimer); let s = +b.dataset.s; const put = x => { tt = x; const o = $('#ch-t', d); if (o) o.textContent = x; }; if (!s) { put(''); return; }
+      put(ar(s)); chTimer = setInterval(() => { s--; if (!d.isConnected) return clearInterval(chTimer); put(s > 0 ? ar(s) : '⏰ انتهى الوقت!'); if (s <= 5 && s > 0) Snd.pop(); if (s <= 0) { clearInterval(chTimer); Snd.bad(); } }, 1000);
       return;
     }
     else if (a === 'ok') {
@@ -2072,7 +2110,7 @@ function challenge() {
       clearInterval(chTimer); closeOverlay();
       if (!q.length) return toast('ما أحد ياخذ خانات بهالترتيب');
       snap(); bank(); G.dbl = null; G.turn = q.shift(); G.queue = q; saveGame(); renderTeams(); renderBar(); Snd.good();
-      return toast(`🏆 ${G.teams[G.turn].n} يبدأ ويفتح ${ar(th.rank[0])} خانة`);
+      return toast(`🏆 ${G.teams[G.turn].n} يبدأ ويفتح ${cnt(q.filter(x => x === G.turn).length + 1, 'cell')}`);
     }
     paint();
   });
@@ -2084,14 +2122,14 @@ function challenge() {
 function helpHTML() {
   return `<h3>❓ طريقة اللعب</h3>
   <div class="steps">
-    <div class="step"><div class="si">🙋</div><b>١. جاوبوا صح</b><small>من أي مسابقة أو سؤال من المقدّم</small></div>
-    <div class="step"><div class="si">🔢</div><b>٢. اختاروا خانة</b><small>المقدّم يضغطها أو يكتب رقمها ثم Enter</small></div>
-    <div class="step"><div class="si">🥁</div><b>٣. المفاجأة!</b><small>زيادة، خصم، ضربة لفريق، سرقة، حماية، تحدي…</small></div>
-    <div class="step"><div class="si">🍯</div><b>٤. كمّل أو اكتفِ</b><small>تجمعون في الجرة… والخصم يطيّرها</small></div>
-    <div class="step"><div class="si">🃏</div><b>٥. بطاقات القوى</b><small>🛡️ درع · 🔄 عكس · ❄️ تجميد</small></div>
+    <div class="step"><div class="si">🙋</div><b>1. جاوبوا صح</b><small>من أي مسابقة أو سؤال من المقدّم</small></div>
+    <div class="step"><div class="si">🔢</div><b>2. اختاروا خانة</b><small>المقدّم يضغطها أو يكتب رقمها ثم Enter</small></div>
+    <div class="step"><div class="si">🥁</div><b>3. المفاجأة!</b><small>زيادة، خصم، ضربة لفريق، سرقة، حماية، تحدي…</small></div>
+    <div class="step"><div class="si">🍯</div><b>4. كمّل أو اكتفِ</b><small>تجمعون في الجرة… والخصم يطيّرها</small></div>
+    <div class="step"><div class="si">🃏</div><b>5. بطاقات القوى</b><small>🛡️ درع · 🔄 عكس · ❄️ تجميد</small></div>
   </div>
   <ul class="help-list">
-    <li><b>🔥 السلسلة:</b> ٣ خانات زينة ورا بعض لنفس الفريق = بونص. <b>🎯 فرصة المتأخر:</b> الأخير (لو بعيد) يفتح خانتين ويختار وحدة. <b>✨ اللوحة الذهبية:</b> جولة أخيرة بقيم ×٢ وفيها «قلب الطاولة».</li>
+    <li><b>🔥 السلسلة:</b> 3 خانات زينة ورا بعض لنفس الفريق = بونص. <b>🎯 فرصة المتأخر:</b> الأخير (لو بعيد) يفتح خانتين ويختار وحدة. <b>✨ اللوحة الذهبية:</b> جولة أخيرة بقيم ×2 وفيها «قلب الطاولة».</li>
     <li>كل الإضافات تنطفي وتشتغل من شاشة الإعداد. الدرع والعكس يطلعون لحالهم لما ينضرب الفريق، والتجميد تضغطه من بطاقة الفريق فوق.</li>
     <li>اضغط على أي فريق فوق عشان تعطيه الدور، وزر + و − جنب النقاط للتعديل اليدوي. <kbd>N</kbd> الدور التالي · <kbd>U</kbd> تراجع · <kbd>F</kbd> ملء الشاشة · <kbd>M</kbd> الصوت.</li>
     <li>في «كراديس» كل فريق يصمّم لوحته قبل اللعب، والفريق اللي عليه الدور يفتح من لوحة فريق ثاني. في «إيموجي» زر «🏆 تحدي»: الأول يفتح خانتين والثاني خانة. وفي «رايح جاي» ترتّب الفرق في المسارين كل جولة.</li>
@@ -2104,12 +2142,12 @@ function helpHTML() {
    ========================================================================== */
 const applySound = () => $$('.snd-btn').forEach(b => { b.textContent = prefs.sound ? '🔊' : '🔇'; b.classList.toggle('off', !prefs.sound); });
 const toggleFS = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => { }); };
-function nextTurn() { if (!G || TH().lanes || busy) return; bank(); G.run = null; G.ownPending = false; G.queue = null; advanceTurn(); syncView(); perkCheck(); saveGame(); Snd.pop(); TH().perTeam ? showGame() : (renderTeams(), renderBoard(), renderBar()); }
+function nextTurn() { if (!G || TH().lanes || busy) return; snap(); bank(); G.run = null; G.ownPending = false; const q = !!G.queue; if (q && nextQ()) { /* الطابور ماشي */ } else if (q && G.goldRound) { saveGame(); return finish(); } else advanceTurn(); syncView(); perkCheck(); saveGame(); Snd.pop(); TH().perTeam ? showGame() : (renderTeams(), renderBoard(), renderBar()); }
 
 const ACT = {
   'to-home'() { renderHome(); },
   home() { closeOverlay(); renderHome(); },
-  resume() { const s = Store.get(GAME_KEY, null); if (!s) return; G = fixG(s); hist.length = 0; shown = G.teams.map(t => t.score); showGame(); Snd.pop(); if (G.run && G.run.pot > 0) runPrompt(); },
+  resume() { const s = Store.get(GAME_KEY, null); if (!s) return; G = fixG(s); held = false; hist.length = 0; shown = G.teams.map(t => t.score); if (G.over) return finish(); showGame(); Snd.pop(); if (G.run && G.run.pot > 0) runPrompt(); else if (!TH().lanes) checkEnd(); },
   help() { overlay(helpHTML(), 'dlg'); },
   sound() { prefs.sound = !prefs.sound; savePrefs(); applySound(); Snd.pop(); },
   fs: toggleFS,
@@ -2130,12 +2168,12 @@ const ACT = {
   'kd-set'(el) { const k = el.dataset.k; KD[k] = k === 'mode' ? el.dataset.v : +el.dataset.v; saveKD(); renderSetup(); Snd.pop(); },
   'kd-edit'() { kdDesign(G.view ?? G.turn, true); },
   challenge() { challenge(); },
-  gold() { goldDialog(); },
+  gold() { goldDialog(false); },
   'gold-go': startGold,
   'perk-keep'(el) { perkKeep(+el.dataset.i); },
   'perk-skip'() { cur().perkAt = G.picks + G.teams.length; G.dbl = null; saveGame(); renderTeams(); renderBoard(); renderBar(); },
   adj(el) { snap(); const i = +el.dataset.i, st = TH().step || 1; addTo(i, +el.dataset.d * st); updateRanks(); saveGame(); renderTeams(); Snd.pop(); },
-  undo() { if (!hist.length) return toast('ما فيه شي نتراجع عنه'); if (busy) return; closeOverlay(); PEND = null; G = hist.pop(); G.over = false; saveGame(); showGame(); toast('تم التراجع'); if (G.run && G.run.pot > 0) runPrompt(); },
+  undo() { if (!hist.length) return toast('ما فيه شي نتراجع عنه'); if (busy) return; closeOverlay(); PEND = null; G = hist.pop(); G.over = false; held = false; saveGame(); showGame(); toast('تم التراجع'); if (G.run && G.run.pot > 0) runPrompt(); },
   'next-turn': nextTurn,
   finish() { overlay(`<h3>نخلّص اللعبة؟</h3><p>تظهر النتيجة النهائية ومن ياخذ التاج.</p><div class="row"><button class="btn acc" data-act="finish-ok">نعم، النتيجة</button><button class="btn ghost" data-close>لا، كمّل</button></div>`, 'dlg'); },
   'finish-ok'() { finish(); },
@@ -2168,7 +2206,7 @@ addEventListener('keydown', e => {
   }
   if (scr === 'setup' && e.key === 'Enter') { e.preventDefault(); return ACT.start(); }
   if (scr !== 'game' || !G) return;
-  if (TH().lanes) { if (e.key === 'Enter') { e.preventDefault(); laneOk(); } return; }
+  if (TH().lanes) { if (e.code === 'KeyU') return ACT.undo(); if (e.key === 'Enter') { e.preventDefault(); laneOk(); } return; }
   if (e.code === 'KeyU') return ACT.undo();
   if (e.code === 'KeyN') return nextTurn();
   const m = /^(?:Digit|Numpad)(\d)$/.exec(e.code);
@@ -2195,7 +2233,7 @@ function tileHTML(c, i, label) {
     const v = c.v * (c.mul || 1), neg = c.t === 'sub' || c.t === 'hit', tag = v && c.t !== 'none' ? `${c.t === 'add' ? '+' : neg ? '−' : ''}${ar(v)}` : '';
     return `<button class="tile open cat-${catOf(c)}" style="--oc:${oc}" data-act="tile" data-i="${i}" aria-label="${esc(c.n)}" title="${esc(c.n)}${c.by != null && G.teams[c.by] ? ' — ' + esc(G.teams[c.by].n) : ''}"><span class="ph">${faceHTML(c)}</span>${tag ? `<span class="tag ${neg ? 'neg' : ''}">${tag}</span>` : ''}</button>`;
   }
-  if (G.dbl && G.dbl.first === i) return `<button class="tile open peek cat-${catOf(c)}" style="--oc:#7c4dff" data-act="tile" data-i="${i}"><span class="ph">${faceHTML(c)}</span><span class="tag" style="--tgc:#7c4dff">١</span></button>`;
+  if (G.dbl && G.dbl.first === i) return `<button class="tile open peek cat-${catOf(c)}" style="--oc:#7c4dff" data-act="tile" data-i="${i}"><span class="ph">${faceHTML(c)}</span><span class="tag" style="--tgc:#7c4dff">1</span></button>`;
   return `<button class="tile" style="--k:${i}" data-act="tile" data-i="${i}" aria-label="خانة ${label}"><span class="num">${label}</span></button>`;
 }
 
@@ -2204,7 +2242,7 @@ const wordmark = (cls = 'wm') => `<h1 class="${cls}" aria-label="${esc(BRAND.nam
 function renderHome() {
   G = null; setTheme(SOLO); applyBrand();
   const th = THEMES[SOLO], orbs = (BRAND.orbs || []).slice(0, 4), pos = [['2%', '6%', '21%'], ['77%', '4%', '19%'], ['-1%', '69%', '19%'], ['80%', '72%', '22%']];
-  const facts = th.lanes ? ['🏁 جولات سريعة', '👥 ٢–٦ فرق', '🙋 المقدّم يدير اللعب'] : th.design ? [`🎨 ${ar(KD.cells)} خانة يصمّمها كل فريق`, '👥 ٢–٦ فرق', '🙋 المقدّم يسأل'] : [`🔢 ${ar(Math.round(Math.min(80, itemsOf(SOLO).reduce((s, x) => s + (+x.c || 0), 0))))} خانة`, '👥 ٢–٦ فرق', '🙋 المقدّم يسأل'];
+  const facts = th.lanes ? ['🏁 جولات سريعة', '👥 2–6 فرق', '🙋 المقدّم يدير اللعب'] : th.design ? [`🎨 ${ar(KD.cells)} خانة يصمّمها كل فريق`, '👥 2–6 فرق', '🙋 المقدّم يسأل'] : [`🔢 ${ar(Math.round(Math.min(80, itemsOf(SOLO).reduce((s, x) => s + (+x.c || 0), 0))))} خانة`, '👥 2–6 فرق', '🙋 المقدّم يسأل'];
   const s = Store.get(GAME_KEY, null), canResume = s && !s.over && s.theme === SOLO;
   $('#home').innerHTML = `<div class="h-corner"><button class="ib snd-btn" data-act="sound" title="الصوت (M)" aria-label="الصوت">🔊</button><button class="ib" data-act="fs" title="ملء الشاشة (F)" aria-label="ملء الشاشة">⛶</button></div>
     <a class="h-store" href="../متجر الألعاب.html">🏪 كل الألعاب</a>
@@ -2244,11 +2282,11 @@ function applyBrand() {
 
 /* --- طريقة اللعب: خاصة بهذي اللعبة فقط --- */
 const lanesHow = () => {
-  const th = THEMES.lanes, s = artSrc;
+  const s = artSrc, nt = G ? G.teams.length : prefs.teamCount;
   return `<div class="ln-how">
-    <div><img src="${s('roadmark') || ''}" alt=""><b>١. كل فريق ينقسم نصفين</b>نصف الفريق في طريق الزيادة ونصفه في طريق النقصان، فكل فريق موجود في الطريقين.</div>
-    <div><img src="${s('finish') || ''}" alt=""><b>٢. سباق في الطريقين معاً</b>المقدّم يطلق التحدي: سؤال أو مهمة. أسرع مجموعة تنهي توصل أول. يصلح في الفصل أو قروبات الواتساب.</div>
-    <div><img src="${s('plus') || ''}" alt=""><b>٣. الترتيب يحدد النقاط</b>في الأخضر: الأول +${ar(th.plus[0])} والثاني +${ar(th.plus[1])} والثالث +${ar(th.plus[2])}. في الأحمر: الأول لا يخسر، والأخير يخسر ${ar(-th.minus[3])}.</div>
+    <div><img src="${s('roadmark') || ''}" alt=""><b>1. كل فريق ينقسم نصفين</b>نصف الفريق في طريق الزيادة ونصفه في طريق النقصان، فكل فريق موجود في الطريقين.</div>
+    <div><img src="${s('finish') || ''}" alt=""><b>2. سباق في الطريقين معاً</b>المقدّم يطلق التحدي: سؤال أو مهمة. أسرع مجموعة تنهي توصل أول. يصلح في الفصل أو قروبات الواتساب.</div>
+    <div><img src="${s('plus') || ''}" alt=""><b>3. الترتيب يحدد النقاط</b>مع ${cnt(nt, 'team')}، في الأخضر: الأول +${ar(nt)} وكل مركز بعده أقل بنقطة. في الأحمر: الأول ما يخسر، والأخير يخسر ${cnt(nt - 1, 'pt')}.</div>
   </div>`;
 };
 function helpHTML() {
@@ -2257,14 +2295,14 @@ function helpHTML() {
   const pot = th.pot ? th.pot[0] : 'الجرة', potI = artSrc(BRAND.pot);
   return `<h3>❓ طريقة اللعب: ${th.name}</h3>
   <div class="steps">
-    <div class="step"><div class="si">🙋</div><b>١. جاوبوا صح</b><small>سؤال من المقدّم أو من أي مسابقة ثانية</small></div>
-    <div class="step"><div class="si">🔢</div><b>٢. اختاروا خانة</b><small>المقدّم يضغطها أو يكتب رقمها ثم Enter</small></div>
-    <div class="step"><div class="si">🥁</div><b>٣. المفاجأة!</b><small>زيادة، خصم، ضربة لفريق، سرقة، حماية…</small></div>
-    ${th.design ? `<div class="step"><div class="si">🎨</div><b>٤. صمّم لوحتك</b><small>كل فريق يخبّي نقاطه وفخاخه لغيره</small></div>` : `<div class="step"><div class="si">${potI ? `<img src="${potI}" alt="" style="height:2.8rem">` : '🎲'}</div><b>٤. كمّل أو اكتفِ</b><small>تجمعون في ${esc(pot)}… والخصم يطيّرها</small></div>`}
-    <div class="step"><div class="si">🃏</div><b>٥. بطاقات القوى</b><small>🛡️ درع · 🔄 عكس · ❄️ تجميد</small></div>
+    <div class="step"><div class="si">🙋</div><b>1. جاوبوا صح</b><small>سؤال من المقدّم أو من أي مسابقة ثانية</small></div>
+    <div class="step"><div class="si">🔢</div><b>2. اختاروا خانة</b><small>المقدّم يضغطها أو يكتب رقمها ثم Enter</small></div>
+    <div class="step"><div class="si">🥁</div><b>3. المفاجأة!</b><small>زيادة، خصم، ضربة لفريق، سرقة، حماية…</small></div>
+    ${th.design ? `<div class="step"><div class="si">🎨</div><b>4. صمّم لوحتك</b><small>كل فريق يخبّي نقاطه وفخاخه لغيره</small></div>` : `<div class="step"><div class="si">${potI ? `<img src="${potI}" alt="" style="height:2.8rem">` : '🎲'}</div><b>4. كمّل أو اكتفِ</b><small>تجمعون في ${esc(pot)}… والخصم يطيّرها</small></div>`}
+    <div class="step"><div class="si">🃏</div><b>5. بطاقات القوى</b><small>🛡️ درع · 🔄 عكس · ❄️ تجميد</small></div>
   </div>
   <ul class="help-list">
-    <li><b>🔥 السلسلة:</b> ٣ خانات زينة ورا بعض لنفس الفريق = بونص. <b>🎯 فرصة المتأخر:</b> الأخير (لو بعيد) يفتح خانتين ويختار وحدة. <b>✨ اللوحة الذهبية:</b> جولة أخيرة بقيم ×٢ وفيها «قلب الطاولة».</li>
+    <li><b>🔥 السلسلة:</b> 3 خانات زينة ورا بعض لنفس الفريق = بونص. <b>🎯 فرصة المتأخر:</b> الأخير (لو بعيد) يفتح خانتين ويختار وحدة. <b>✨ اللوحة الذهبية:</b> جولة أخيرة بقيم ×2 وفيها «قلب الطاولة».</li>
     <li>كل الإضافات تنطفي وتشتغل من شاشة الإعداد. الدرع والعكس يطلعون لحالهم لما ينضرب الفريق، والتجميد تضغطه من بطاقة الفريق فوق.</li>
     <li>اضغط على أي فريق فوق عشان تعطيه الدور، وزر + و − جنب النقاط للتعديل اليدوي. <kbd>N</kbd> الدور التالي · <kbd>U</kbd> تراجع · <kbd>F</kbd> ملء الشاشة · <kbd>M</kbd> الصوت.</li>
     ${th.design ? '<li>كل فريق يصمّم لوحته قبل اللعب، والفريق اللي عليه الدور يفتح من لوحة فريق ثاني.</li>' : ''}${th.challenges ? '<li>زر «🏆 تحدي» بين الصناديق: الأول يفتح خانتين والثاني خانة.</li>' : ''}
@@ -2285,7 +2323,7 @@ function renderLanes() {
   const road = (k, pts, title, sub, sign) => {
     const val = r => (k === 'plus' ? (pts[r] ?? 0) : (pts[r] ?? pts[pts.length - 1])) * mul;
     const left = G.teams.map((t, i) => [t, i]).filter(([, i]) => !cu[k].includes(i));
-    return `<section class="road ${k}"><header><img src="${artSrc(sign)}" alt=""><div><b>${title}${mul > 1 ? ' ×٢' : ''}</b><small>${sub}</small></div></header>
+    return `<section class="road ${k}"><header><img src="${artSrc(sign)}" alt=""><div><b>${title}${mul > 1 ? ' ×2' : ''}</b><small>${sub}</small></div></header>
       <div class="cap">🏁 خط النهاية: كل مركز وقيمته</div>
       <div class="ln-slots" style="--n:${n}">${Array.from({ length: n }, (_, r) => { const v = val(r), i = cu[k][r], t = i != null ? G.teams[i] : null, cls = v > 0 ? 'up' : v < 0 ? 'down' : 'zero';
         return t ? `<button class="slot filled ${cls}" style="--tc:${t.c}" data-act="lane" data-k="${k}" data-i="${i}" title="اضغط لترجيعه"><span class="rk">${ORD[r] || ar(r + 1)}</span><img src="${carSrc(t.c)}" alt=""><span class="pts">${fmt(v)}</span><span class="who">${esc(t.n)}</span></button>`
@@ -2296,7 +2334,7 @@ function renderLanes() {
   };
   $('#board-wrap').innerHTML = `<div class="ln-wrap">
     <div class="ln-idea"><span><b>الجولة ${ar(G.rounds.length + 1)}</b>كل فريق نصفين: نصف في الأخضر ونصف في الأحمر، والمقدّم يطلق التحدي في الطريقين معاً</span></div>
-    <div class="ln-roads">${road('plus', th.plus, 'طريق الزيادة', 'كل ما وصلتوا أول كسبتوا أكثر', 'plus')}${road('minus', th.minus, 'طريق النقصان', 'الأول ينجو، والأخير يخسر أكثر', 'minus')}</div>
+    <div class="ln-roads">${road('plus', laneP(n), 'طريق الزيادة', 'كل ما وصلتوا أول كسبتوا أكثر', 'plus')}${road('minus', laneM(n), 'طريق النقصان', 'الأول ينجو، والأخير يخسر أكثر', 'minus')}</div>
     ${G.rounds.length ? `<div class="ln-hist">${G.rounds.slice(-4).map((r, k) => `<span class="r"><i>جولة ${ar(G.rounds.length - Math.min(4, G.rounds.length) + k + 1)}</i>${r.map((d, i) => `<b style="color:${G.teams[i].c}">${fmt(d)}</b>`).join('')}</span>`).join('')}</div>` : ''}
   </div>`;
   $('#bar').innerHTML = `<button class="btn acc big" data-act="lane-ok">✓ اعتمد الجولة<kbd>Enter</kbd></button><button class="btn ghost" data-act="lane-clear">مسح الترتيب</button>${mod('gold') && !(G.goldMul > 1) ? '<button class="btn gold" data-act="gold">✨ الجولات الذهبية</button>' : ''}<button class="btn ghost" data-act="finish">🏁 إنهاء</button>`;
@@ -2313,7 +2351,7 @@ applySound(); renderHome();
    - الخطوات إما HTML يُعاد رسمه (html) أو عناصر ثابتة تنبني مرة وحدة (build). */
 window.WZK = (() => {
   const TIER = { 3: 'يغيّر اللعبة كلها', 2: 'يغيّر الإيقاع', 1: 'لمسات وتفاصيل' };
-  const AR = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+  const AR = n => String(n);
   const dots = n => `<i class="wzk-dots">${[1, 2, 3].map(k => `<i class="${k <= n ? 'on' : ''}"></i>`).join('')}</i>`;
   const band = (n, t) => `<span class="wzk-band b${n}">${dots(n)}${t || TIER[n]}</span>`;
   const card = (tier, title, body, o = {}) => `<section class="wzk-card t${tier} ${o.cls || ''}" ${o.attr || ''}>${band(tier, o.band)}<header class="wzk-ch"><h3 class="wzk-h t${tier}">${title}</h3>${o.side ? `<span class="sp"></span>${o.side}` : ''}</header>${o.hint ? `<p class="wzk-hint">${o.hint}</p>` : ''}${body}</section>`;
@@ -2467,8 +2505,8 @@ window.WZK = (() => {
   return { mount, render, go, reset, band, card, dots, AR, embPop, closePop, openAdmin, closeAdmin, embStyleFor, setEmb, get step() { return step; }, get atLast() { return !C || step >= last(); }, get on() { return !!C; } };
 })();
 
-/* لوحات المفاجآت (٨ لوحات، محرك واحد) — الإعداد على خطوات (ui-wizard v1، 2026-11-25).
-   renderSetup الأصلي يبني كل شيء في #setup-body (مخفي)، وبعده نوزّع قطعه على ٣ خطوات. ولا منطق تغيّر. */
+/* لوحات المفاجآت (8 لوحات، محرك واحد) — الإعداد على خطوات (ui-wizard v1، 2026-11-25).
+   renderSetup الأصلي يبني كل شيء في #setup-body (مخفي)، وبعده نوزّع قطعه على 3 خطوات. ولا منطق تغيّر. */
 (() => {
   const q = (s, r = document) => r.querySelector(s);
   const mk = (tier, title, hint, nodes, cls = '') => { const w = document.createElement('div'); w.innerHTML = WZK.card(tier, title, '<div class="bd-in"></div>', { hint, cls }); const c = w.firstElementChild, b = c.querySelector('.bd-in'); nodes.filter(Boolean).forEach(n => b.append(n)); return c; };
@@ -2476,10 +2514,14 @@ window.WZK = (() => {
   let sum, go, back, adminHTML = '', mounted = false;
   const pane = i => q(`#setup .wzk-pane[data-wzk="${i}"]`);
   const th = () => THEMES[prefs.theme] || {};
-  const STEPS = [
+  const LN = !!THEMES[SOLO].lanes;   // رايح جاي ما فيها خانات: خطوتين تكفي
+  const STEPS = LN ? [
+    { name: 'اللعبة', sub: () => prefs.mods.gold ? 'مع الجولات الذهبية' : 'سباق الطريقين' },
+    { name: 'الفرق', sub: () => cnt(prefs.teamCount, 'team') },
+  ] : [
     { name: 'اللعبة', sub: () => { const m = PLAY_MODES.find(x => x[0] === prefs.mode); return `${m ? m[2] : 'مخصص'}${th().lanes ? '' : ' · ' + ((SIZES.find(x => x[0] === sizeKey(prefs.theme)) || [0, ''])[1] || '')}`; } },
-    { name: th().lanes ? 'الإضافات' : 'الخانات والإضافات', sub: () => `${MODS.filter(([m]) => modOK(prefs.theme, m) && prefs.mods[m]).length} إضافات` },
-    { name: 'الفرق', sub: () => `${prefs.teamCount} فرق` },
+    { name: th().lanes ? 'الإضافات' : 'الخانات والإضافات', sub: () => cnt(MODS.filter(([m]) => modOK(prefs.theme, m) && prefs.mods[m]).length, 'extra') },
+    { name: 'الفرق', sub: () => cnt(prefs.teamCount, 'team') },
   ];
   function mount() {
     const S = q('#setup');
@@ -2495,23 +2537,23 @@ window.WZK = (() => {
     const cards = [...B.children].filter(n => n.classList.contains('card') && n.tagName !== 'DETAILS');
     const [modes, teams, size] = cards, more = q('details[data-more="1"] .more-in', B), adm = q('details[data-more="2"] .more-in', B);
     q('#setup .bd-brand').replaceChildren(...[q('.plate', B)].filter(Boolean));
-    // ١) اللعبة
+    // 1) اللعبة
     const p0 = pane(0); p0.replaceChildren();
-    p0.append(mk(3, 'نمط اللعب', 'كل نمط يشغّل مجموعة إضافات جاهزة؛ تقدرون تغيّرونها في الخطوة الثانية.', kids(modes)));
+    if (!LN) p0.append(mk(3, 'نمط اللعب', 'كل نمط يشغّل مجموعة إضافات جاهزة؛ تقدرون تغيّرونها في الخطوة الثانية.', kids(modes)));
     if (size) { const sk = kids(size), hr = size.children[0] && size.children[0].querySelector('.row'); if (hr && hr.querySelector('button')) sk.unshift(hr);
       p0.append(mk(3, th().lanes ? 'الفكرة' : 'حجم اللعبة', th().lanes ? '' : th().design ? 'عدد خانات لوحة كل فريق.' : 'عدد الخانات على اللوحة يحدد طول اللعبة.', sk, 'bd-size')); }
-    // ٢) الخانات والإضافات
-    const p1 = pane(1); p1.replaceChildren();
+    // 2) الخانات والإضافات
+    const p1 = LN ? p0 : pane(1); if (!LN) p1.replaceChildren();
     const parts = more ? [...more.children] : [];
     const pct = parts.find(n => n.querySelector && n.querySelector('.pgrid')), mods = parts.find(n => n.querySelector && n.querySelector('.mods'));
     const rest = parts.filter(n => n !== pct && n !== mods);
     if (pct) p1.append(mk(2, 'ما وراء الخانات', 'كل خانة تنسحب بالحظ حسب نسبتها، والجائزة الكبرى مضمونة.', [...pct.children].slice(1)));
     const row = document.createElement('div'); row.className = 'wzk-row'; row.style.setProperty('--cols', rest.length ? 'minmax(0,2.3fr) minmax(0,1fr)' : '1fr');
-    if (mods) row.append(mk(2, 'الإضافات', 'النمط يشغّلها لك، وتقدر تغيّرها.', [...mods.children].slice(1)));
+    if (mods) row.append(mk(2, LN ? 'إضافة للختام' : 'الإضافات', LN ? '' : 'النمط يشغّلها لك، وتقدر تغيّرها.', [...mods.children].slice(1)));
     if (rest.length) row.append(mk(1, 'تفاصيل اللعب', '', rest, 'bd-rest'));
     p1.append(row);
-    // ٣) الفرق
-    const p2 = pane(2); p2.replaceChildren();
+    // 3) الفرق
+    const p2 = pane(LN ? 1 : 2); p2.replaceChildren();
     if (teams) { const head = teams.children[0], step = head && head.querySelector('.row'); const c = mk(3, 'الفرق', 'اضغطوا الشعار لاختيار شعار ولون كل فريق، واكتبوا الاسم.', kids(teams), 'bd-teams'); if (step) c.querySelector('.wzk-ch').append(Object.assign(document.createElement('span'), { className: 'sp' }), step); p2.append(c); }
     adminHTML = adm ? '<h2>للمشرف</h2>' + adm.innerHTML : '';
     const s = q('.startbar .sum', B); sum.textContent = s ? s.textContent : '';
@@ -2928,9 +2970,11 @@ body.sk .reveal .art::before{background-image:url("${SKA.rays}")!important}`;
   Element.prototype.animate = function (k, o) { const a = _animate.call(this, k, o); const l = AN.get(this); if (l) l.push(a); else AN.set(this, [a]); return a; };
   // نبضة النقاط بدون قراءة offsetWidth (كانت تجبر حساب الصفحة كلها وسط فتح الخانة)
   // قياس اللوحة فقط إذا تغيّر حجمها أو شكلها (القياس يجبر حساب الصفحة)
-  const _fit = fitBoard; let fitKey = '';
-  const fk = () => { const bd = $('#bd'); return [G.theme, boardOf().length, layoutOf(), innerWidth, innerHeight, G.teams.length, bd && bd.style.getPropertyValue('--ts') ? 1 : 0].join('|'); };
-  fitBoard = function () { if (!G) return _fit(); if (fk() === fitKey) return; _fit(); fitKey = fk(); };
+  const _fit = fitBoard; let fitKey = '', wrapH = 0;
+  const fk = () => { const bd = $('#bd'); return [G.theme, boardOf().length, layoutOf(), innerWidth, innerHeight, G.teams.length, wrapH, bd && bd.style.getPropertyValue('--ts') ? 1 : 0].join('|'); };
+  fitBoard = function () { if (!G || TH().lanes) return _fit(); if (fk() === fitKey) return; _fit(); fitKey = fk(); };
+  // إذا تغيّر ارتفاع مكان اللوحة (شريط الأزرار أو بطاقات الفرق كبرت) نقيس من جديد، بدون إجبار حساب الصفحة
+  if (window.ResizeObserver) new ResizeObserver(es => { const h = Math.round(es[es.length - 1].contentRect.height); if (h === wrapH) return; wrapH = h; if (G && h && !TH().lanes) fitBoard(); }).observe($('#board-wrap'));
   if (typeof floatNum === 'function') { const _fn = floatNum; floatNum = (i, d) => requestAnimationFrame(() => _fn(i, d)); }
   bump = function (i, bad) { const el = $(`.tm[data-i="${i}"]`); if (!el) return; el.classList.remove('bump', 'hurt'); requestAnimationFrame(() => el.classList.add(bad ? 'hurt' : 'bump')); };
   const D = Object.getOwnPropertyDescriptor(Element.prototype, 'innerHTML');
@@ -3103,9 +3147,9 @@ body.sk .reveal .art::before{background-image:url("${SKA.rays}")!important}`;
     if (B.classList.contains('sk-tiles')) ['--tile', '--tile2', '--tile3', '--tile4'].forEach(v => st.removeProperty(v)); // صور الخانات القديمة (مو مستخدمة) تثقّل كل عنصر
     const th = THEMES[SOLO];
     const n = th.lanes ? 0 : Math.round(Math.min(80, (itemsOf(SOLO) || []).reduce((s, x) => s + (+x.c || 0), 0)));
-    const facts = th.lanes ? [['flag', 'جولات سريعة'], ['users', '٢–٦ فرق'], ['mic', 'المقدّم يدير اللعب']]
-      : th.design ? [['pencil', `${ar(KD.cells)} خانة يصمّمها كل فريق`], ['users', '٢–٦ فرق'], ['mic', 'المقدّم يسأل']]
-      : [['hash', `${ar(n)} خانة`], ['users', '٢–٦ فرق'], ['mic', 'المقدّم يسأل']];
+    const facts = th.lanes ? [['flag', 'جولات سريعة'], ['users', 'من 2 إلى 6 فرق'], ['mic', 'المقدّم يدير اللعب']]
+      : th.design ? [['pencil', `${ar(KD.cells)} خانة يصمّمها كل فريق`], ['users', 'من 2 إلى 6 فرق'], ['mic', 'المقدّم يسأل']]
+      : [['hash', cnt(n, 'cell')], ['users', 'من 2 إلى 6 فرق'], ['mic', 'المقدّم يسأل']];
     const s = Store.get(GAME_KEY, null), canResume = s && !s.over && s.theme === SOLO;
     const orbs = (SKA.orbs || []).filter(k => SVGA.items[k]).slice(0, 4);
     $('#home').innerHTML = `<div class="sk-topbar"><button class="ib snd-btn" data-act="sound" title="الصوت (M)" aria-label="الصوت">🔊</button><button class="ib" data-act="fs" title="ملء الشاشة (F)" aria-label="ملء الشاشة">⛶</button>${SKmotBtn()}<span class="sp"></span><a class="sk-pill" href="../متجر الألعاب.html"><i class="ic ic-grid"></i>كل الألعاب</a></div>
@@ -3114,12 +3158,14 @@ body.sk .reveal .art::before{background-image:url("${SKA.rays}")!important}`;
           <h1 class="sk-title"><img src="${SKA.title}" alt="${esc(BRAND.name)}"></h1>
           <p class="sk-tag">${esc(BRAND.tagline)}</p>
           <div class="sk-facts">${facts.map(([i, t]) => `<span><i class="ic ic-${i}"></i>${t}</span>`).join('')}</div>
-          <div class="sk-acts">${canResume ? `<button class="btn sk-gold big" data-act="resume"><i class="ic ic-play"></i>كمّل اللعبة</button><button class="btn sk-glass big" data-act="to-setup">لعبة جديدة</button>` : `<button class="btn sk-gold big sk-play" data-act="to-setup">يلا نلعب<kbd>Enter</kbd></button>`}<button class="btn sk-glass" data-act="help"><i class="ic ic-help"></i>طريقة اللعب</button></div>
+          <div class="sk-acts">${canResume ? `<button class="btn sk-gold big" data-act="resume"><i class="ic ic-play"></i>كمّل اللعبة</button><button class="btn sk-glass big" data-act="to-setup">لعبة جديدة</button>` : `<button class="btn sk-gold big sk-play" data-act="to-setup">يلا نلعب<kbd>Enter</kbd></button>${s && s.over && s.theme === SOLO ? '<button class="btn sk-glass" data-act="resume"><i class="ic ic-trophy"></i>آخر نتيجة</button>' : ''}`}<button class="btn sk-glass" data-act="help"><i class="ic ic-help"></i>طريقة اللعب</button></div>
         </div>
         <div class="sk-art"><div class="sk-halo"></div><img class="sk-hero" src="${SKA.hero}" alt="" draggable="false">${orbs.map((k, i) => `<img class="sk-orb o${i}" src="${SVGA.items[k]}" alt="" draggable="false">`).join('')}</div>
       </div>`;
     applySound(); show('home');
   };
+  // «جناح محروق»: صورة الجناح نفسها مسودّة وفوقها دخان
+  if (SVGA.items.wing) SVGA.items.burnt = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><defs><filter id="b"><feColorMatrix values=".2 .16 .08 0 .02 .12 .13 .06 0 .01 .08 .08 .07 0 .02 0 0 0 1 0"/></filter></defs><g fill="none" stroke="#8d8791" stroke-width="13" stroke-linecap="round" opacity=".85"><path d="M78 74c-16-18 14-26 0-48"/><path d="M122 62c-18-20 16-30 0-54"/><path d="M166 74c-16-18 14-26 0-48"/></g><image href="${SVGA.items.wing}" x="20" y="48" width="200" height="186" filter="url(#b)"/><g fill="#ff7a1a"><circle cx="86" cy="150" r="6"/><circle cx="136" cy="126" r="5"/><circle cx="152" cy="172" r="7"/><circle cx="108" cy="188" r="4"/></g></svg>`);
   // أيقونات أزرار شاشة اللعب الثابتة
   document.querySelectorAll('#game .top .ib').forEach(b => iconize(b));
   // الكائنات الطايرة في الخلفية انرسمت قبل الصور الجديدة: نعيد بناءها
@@ -3266,7 +3312,7 @@ body.sk .reveal .art::before{background-image:url("${SKA.rays}")!important}`;
 /* ردّات الفعل المشتركة v1 (2026-11-10) — سجل التعديلات اللاحقة، بند 4:
    - صح: نجوم من مكان الضغطة + توهّج ذهبي/أخضر على أطراف الشاشة · خطأ: اهتزاز خفيف للزر المضغوط + طرف أحمر
    - فوز: توهّج ذهبي أطول · عملات/مكافأة: لمعة صغيرة
-   - الدور ينتقل: بطاقة الفريق تكبر وتلمع · النقاط تتغير: رقم (+٣ / −٥) يطير فوق البطاقة
+   - الدور ينتقل: بطاقة الفريق تكبر وتلمع · النقاط تتغير: رقم (+3 / −5) يطير فوق البطاقة
    - الأزرار: ضغطة ترتد + صوت نقرة خفيف موحّد · الشاشات: تظهر بنعومة بدل القفز
    نلتقط الأحداث من أصوات اللعبة نفسها (Snd/SND… بالمعنى) ومن تغيّر بطاقات الفرق — بدون لمس محرك كل لعبة. */
 (() => {
@@ -3393,5 +3439,39 @@ body.sk .reveal .art::before{background-image:url("${SKA.rays}")!important}`;
 
 </script>
 <!-- /skin-2.5d v1 -->
+<style id="fix-2026-12-28">
+/* الخطوة الثانية في الإعداد بدون تمرير على شاشات 768 و720 */
+@media (min-width:761px) and (max-height:900px){
+  #setup .wzk-main{padding:1.35em 1.6em .5em}
+  #setup .wzk-main .wzk-pane{gap:1.2em}
+  #setup .wzk-row{gap:1.1em}
+  #setup .wzk-card{padding:.85em 1.1em .7em}
+  #setup .wzk-hint{margin:0 0 .4em}
+  #setup .wzk-frame .pgrid{grid-template-columns:repeat(6,minmax(0,1fr));gap:.4em}
+  #setup .wzk-frame .pgrid .pr{padding:.3em .5em;gap:.15em .4em}
+  #setup .wzk-frame .pgrid .pr input{min-height:1.6rem;padding:.1em .3em}
+  #setup .wzk-frame .mod{padding:.4em .6em;align-items:center}
+  #setup .wzk-frame .mod small{line-height:1.25}
+  #setup .bd-rest .bd-in>.row{gap:.35em;margin-bottom:.25em}
+}
+@media (min-width:761px) and (max-width:1100px) and (max-height:900px){
+  #setup .wzk-frame .pgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+/* أسماء الفرق الطويلة: سطرين بدل القص */
+.tm .nm{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.15;overflow-wrap:normal;word-break:normal}
+.slot .who{-webkit-line-clamp:2}
+.ln-car span{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.1;text-align:center}
+/* 5 أو 6 فرق على شاشة ضيقة: الشعار والنقاط أصغر عشان يبان الاسم كامل */
+@media (min-width:761px) and (max-width:1300px){
+  .teams:has(.tm:nth-child(5)){gap:.4rem;padding-inline:.5rem}
+  .teams:has(.tm:nth-child(5)) .tm{gap:.25rem;padding:.3rem .35rem}
+  .teams:has(.tm:nth-child(5)) .tm .emb{width:2rem}
+  .teams:has(.tm:nth-child(5)) .tm .nm{font-size:.78rem}
+  .teams:has(.tm:nth-child(5)) .tm .sc{font-size:1.45rem;min-width:1.5ch}
+  .teams:has(.tm:nth-child(5)) .pc{width:1.3rem;height:1.6rem}
+  .ln-start:has(.ln-car:nth-child(5)) .ln-car,.ln-slots:has(.slot:nth-child(5)) .slot .who{font-size:.68rem}
+  .ln-start:has(.ln-car:nth-child(5)) .ln-car span,.ln-slots:has(.slot:nth-child(5)) .slot .who{-webkit-line-clamp:3}
+}
+</style>
 </body>
 </html>

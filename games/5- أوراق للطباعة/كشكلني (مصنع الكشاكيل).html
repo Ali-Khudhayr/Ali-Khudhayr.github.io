@@ -878,7 +878,7 @@ label.f{display:flex;flex-direction:column;gap:.25rem;font-weight:800;font-size:
 <body>
 <div class="app" id="app">
   <header class="top">
-    <div class="brand"><div class="logo"><i>ك</i><i>ش</i><i>ك</i><i>ل</i></div><div><h1>كشكل<span>ني</span></h1><small>مصنع الكشاكيل: ركّب ورقتك من ٩ ألعاب</small></div></div>
+    <div class="brand"><div class="logo"><i>ك</i><i>ش</i><i>ك</i><i>ل</i></div><div><h1>كشكل<span>ني</span></h1><small>مصنع الكشاكيل: ركّب ورقتك من 9 ألعاب</small></div></div>
     <nav class="views" id="views">
       <button data-v="student">📄 ورقة الطالب</button><button data-v="key">🔑 مفتاح الحل</button><button data-v="both">📑 الاثنين</button>
     </nav>
@@ -917,7 +917,7 @@ label.f{display:flex;flex-direction:column;gap:.25rem;font-weight:800;font-size:
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const ar = n => String(n);
 const Store = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } } };
 function RNG(seed) { let a = (seed >>> 0) || 1; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const shuf = (a, r) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = r() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -1119,8 +1119,8 @@ const GAMES = {
     form: [
       { k: 'items', type: 'list', label: '📝 الكلمات', cols: [{ k: 'a', ph: 'اكتب كلمة…' }], add: 'كلمة', paste: 'كل كلمة في سطر' },
       { k: 'dirs', type: 'seg', label: '🧭 الاتجاهات', opts: [['easy', 'سهل', '← ↓'], ['mid', 'متوسط', '+ المقلوب'], ['hard', 'صعب', '+ القطري']] },
-      { k: 'size', type: 'seg', label: '📏 المقاس', opts: [[0, 'تلقائي'], [8, '٨×٨'], [10, '١٠×١٠'], [12, '١٢×١٢'], [14, '١٤×١٤']] },
-      { k: 'blocks', type: 'seg', label: '✕ المربعات المخفية (لما تشارك في كلمة السر)', opts: [[0, 'بدون'], [6, 'حتى ٦'], [12, 'حتى ١٢'], [99, 'أي عدد']] },
+      { k: 'size', type: 'seg', label: '📏 المقاس', opts: [[0, 'تلقائي'], [8, '8×8'], [10, '10×10'], [12, '12×12'], [14, '14×14']] },
+      { k: 'blocks', type: 'seg', label: '✕ المربعات المخفية (لما تشارك في كلمة السر)', opts: [[0, 'بدون'], [6, 'حتى 6'], [12, 'حتى 12'], [99, 'أي عدد']] },
       { k: 'order', type: 'seg', label: '🔒 ترتيب حروف كلمة السر في الشبكة', opts: Object.entries(GORDER).map(([k, o]) => [k, o.ic + ' ' + o.btn]) },
       { k: 'hint', type: 'toggle', label: 'اكتب للطالب طريقة قراءة الحروف', sub: 'بدونها يكتشفها بنفسه' },
     ],
@@ -1129,7 +1129,7 @@ const GAMES = {
       for (const it of d.items) {
         const w = clean(it.a); if (!w) continue;
         if (w.length < 2) { warn.push(`«${it.a}» قصيرة`); continue; }
-        if (w.length > 15) { warn.push(`«${it.a}» أطول من ١٥ حرف`); continue; }
+        if (w.length > 15) { warn.push(`«${it.a}» أطول من 15 حرف`); continue; }
         if (seen.has(w)) { warn.push(`«${it.a}» مكررة`); continue; }
         seen.add(w); words.push({ label: it.a.trim(), w, idx: words.length });
       }
@@ -1197,7 +1197,7 @@ const GAMES = {
     def: () => ({ items: [['سورة تُسمّى «عمّ»', 'النبأ'], ['أقصر سورة في القرآن', 'الكوثر'], ['سورة تعدل ثلث القرآن', 'الإخلاص'], ['سورة فيها قصة أصحاب الفيل', 'الفيل'], ['السورة التي أولها «عبس وتولّى»', 'عبس'], ['سورة أقسم الله فيها بالتين والزيتون', 'التين'], ['سورة فيها «إنّ مع العسر يسرا»', 'الشرح']].map(([b, a]) => ({ b, a })), len: 1, noal: 0 }),
     form: [
       { k: 'items', type: 'list', label: '📝 الأسئلة والأجوبة', cols: [{ k: 'b', ph: 'السؤال / التلميح', w: '1.7fr' }, { k: 'a', ph: 'الجواب', w: '1fr' }], add: 'سؤال', paste: 'كل سطر: السؤال = الجواب', enc: true },
-      { k: 'len', type: 'toggle', label: 'اكتب عدد حروف الجواب', sub: 'مثل: (٥)' },
+      { k: 'len', type: 'toggle', label: 'اكتب عدد حروف الجواب', sub: 'مثل: (5)' },
       { k: 'noal', type: 'toggle', label: 'احذف «ال» من أول الأجوبة', sub: 'النبأ ← نبأ' },
     ],
     prepare(d, rng) {
@@ -1244,7 +1244,7 @@ const GAMES = {
     desc: 'كل كلمة حروفها مخلوطة والطالب يرتّبها. تقدر تكتب تلميح جنب كل كلمة.',
     title: 'رتّب الحروف',
     autoInst: () => 'حروف كل كلمة مبعثرة: رتّبها واكتب الكلمة الصحيحة في المربعات.',
-    def: () => ({ items: [['الفجر', 'سورة رقمها ٨٩'], ['البلد', 'سورة رقمها ٩٠'], ['الشمس', 'سورة رقمها ٩١'], ['الليل', 'سورة رقمها ٩٢'], ['الضحى', 'سورة رقمها ٩٣']].map(([a, b]) => ({ a, b })) }),
+    def: () => ({ items: [['الفجر', 'سورة رقمها 89'], ['البلد', 'سورة رقمها 90'], ['الشمس', 'سورة رقمها 91'], ['الليل', 'سورة رقمها 92'], ['الضحى', 'سورة رقمها 93']].map(([a, b]) => ({ a, b })) }),
     form: [
       { k: 'items', type: 'list', label: '📝 الكلمات والتلميحات', cols: [{ k: 'a', ph: 'الكلمة', w: '1fr' }, { k: 'b', ph: 'تلميح (اختياري)', w: '1.4fr' }], add: 'كلمة', paste: 'كل سطر: الكلمة = التلميح', enc: true },
     ],
@@ -1253,7 +1253,7 @@ const GAMES = {
       for (const it of d.items) {
         const w = clean(it.a); if (!w) continue;
         if (w.length < 2) { warn.push(`«${it.a}» قصيرة`); continue; }
-        if (w.length > 13) { warn.push(`«${it.a}» طويلة (أكثر من ١٣ حرف)`); continue; }
+        if (w.length > 13) { warn.push(`«${it.a}» طويلة (أكثر من 13 حرف)`); continue; }
         const L = [...w]; let sc = L;
         for (let t = 0; t < 30; t++) { sc = shuf(L, rng); const s = sc.join(''); if (s !== w && (L.length < 3 || s !== [...L].reverse().join(''))) break; }
         items.push({ w: L, sc, hint: String(it.b || '').trim() });
@@ -1287,8 +1287,8 @@ const GAMES = {
     def: () => ({ text: 'إنّ مع العسر يسرا', sym: 'shapes', missing: 0, unify: 1 }),
     form: [
       { k: 'text', type: 'area', label: '✉️ الجملة أو الآية', ph: 'اكتب الجملة اللي تبي تشفّرها' },
-      { k: 'sym', type: 'seg', label: '🔣 نوع الرموز', opts: [['shapes', '★ أشكال'], ['nums', '١٢ أرقام'], ['emoji', '🍎 إيموجي', 'ملوّنة']] },
-      { k: 'missing', type: 'seg', label: '❓ حروف ناقصة من الجدول', opts: [[0, 'بدون'], [2, '٢'], [4, '٤'], [6, '٦']] },
+      { k: 'sym', type: 'seg', label: '🔣 نوع الرموز', opts: [['shapes', '★ أشكال'], ['nums', '12 أرقام'], ['emoji', '🍎 إيموجي', 'ملوّنة']] },
+      { k: 'missing', type: 'seg', label: '❓ حروف ناقصة من الجدول', opts: [[0, 'بدون'], [2, '2'], [4, '4'], [6, '6']] },
       { k: 'unify', type: 'toggle', label: 'وحّد الهمزات (أ إ آ ← ا) والياء (ى ← ي)', sub: 'يصغّر الجدول ويسهّل الحل' },
     ],
     prepare(d, rng) {
@@ -1330,13 +1330,13 @@ const GAMES = {
     autoInst: d => `ابدأ من «${d.start || 'البداية'}» ووصل لين «${d.end || 'النهاية'}» بدون ما تقطع أي خط.`,
     def: () => ({ diff: 'mid', start: 'البيت', end: 'المسجد', decoy: 1 }),
     form: [
-      { k: 'diff', type: 'seg', label: '🎚️ الصعوبة', opts: [['easy', 'سهلة', '٨ أعمدة'], ['mid', 'متوسطة', '١٢'], ['hard', 'صعبة', '١٦'], ['xhard', 'خارقة', '٢٢']] },
+      { k: 'diff', type: 'seg', label: '🎚️ الصعوبة', opts: [['easy', 'سهلة', '8 أعمدة'], ['mid', 'متوسطة', '12'], ['hard', 'صعبة', '16'], ['xhard', 'خارقة', '22']] },
       { k: 'start', type: 'input', label: '🚩 البداية', ph: 'مثل: البيت' },
       { k: 'end', type: 'input', label: '🏁 النهاية', ph: 'مثل: المسجد' },
       { k: 'decoy', type: 'toggle', label: 'حروف تمويه في الطرق المسدودة', sub: 'لما تشارك في كلمة السر' },
     ],
     prepare: d => ({ cols: { easy: 8, mid: 12, hard: 16, xhard: 22 }[d.diff] || 12 }),
-    cap: () => ({ kind: 'free', min: 1, max: 10, label: 'من حرف إلى ١٠ حروف' }),
+    cap: () => ({ kind: 'free', min: 1, max: 10, label: 'من حرف إلى 10 حروف' }),
     mark: () => ({}),
     pts: () => 3,
     minArea: m => Math.max(48, m.cols * 3.4),
@@ -1386,7 +1386,7 @@ const GAMES = {
     prepare(d, rng) {
       const items = d.items.map(x => ({ a: String(x.a || '').trim(), b: String(x.b || '').trim() })).filter(x => x.a && x.b);
       if (items.length < 2) return { err: 'اكتب زوجين على الأقل' };
-      const warn = items.length > 10 ? ['الأزواج أكثر من ١٠: الورقة بتزدحم'] : [];
+      const warn = items.length > 10 ? ['الأزواج أكثر من 10: الورقة بتزدحم'] : [];
       let perm;
       for (let t = 0; t < 30; t++) { perm = shuf(range(0, items.length - 1), rng); if (items.length < 3 || perm.filter((p, i) => p === i).length <= 1) break; }
       return { items, perm, warn };
@@ -1410,21 +1410,21 @@ const GAMES = {
     name: 'الترتيب', icon: '🔢', color: '#ca8a04',
     desc: 'تكتب العناصر بترتيبها الصحيح وتنخلط للطالب (سور، أحداث السيرة، خطوات الوضوء). ولو شاركت: كل عنصر معه حرف.',
     title: 'رتّب',
-    autoInst: () => 'رتّب العبارات بالترتيب الصحيح: اكتب ١ عند الأول، و٢ عند اللي بعده، وهكذا.',
+    autoInst: () => 'رتّب العبارات بالترتيب الصحيح: اكتب 1 عند الأول، و2 عند اللي بعده، وهكذا.',
     def: () => ({ items: ['غسل الكفين', 'المضمضة والاستنشاق', 'غسل الوجه', 'غسل اليدين إلى المرفقين', 'مسح الرأس', 'غسل الرجلين إلى الكعبين'].map(a => ({ a })) }),
     form: [
       { k: 'items', type: 'list', label: '📝 العناصر بترتيبها الصحيح', cols: [{ k: 'a', ph: 'اكتب العنصر…' }], add: 'عنصر', paste: 'كل عنصر في سطر، بالترتيب الصحيح' },
     ],
     prepare(d, rng) {
       const items = d.items.map(x => String(x.a || '').trim()).filter(Boolean);
-      if (items.length < 3) return { err: 'اكتب ٣ عناصر على الأقل' };
+      if (items.length < 3) return { err: 'اكتب 3 عناصر على الأقل' };
       let perm; for (let t = 0; t < 30; t++) { perm = shuf(range(0, items.length - 1), rng); if (perm.filter((p, i) => p === i).length <= 1) break; }
-      return { items, perm, warn: items.length > 12 ? ['العناصر أكثر من ١٢'] : [] };
+      return { items, perm, warn: items.length > 12 ? ['العناصر أكثر من 12'] : [] };
     },
     cap: m => ({ kind: 'exact', n: m.items.length, label: `بالضبط ${harf(m.items.length)} (حرف لكل عنصر)` }),
     mark: () => ({}),
     pts: m => m.items ? m.items.length : 0,
-    note: () => '🔒 رتّب الحروف اللي جنب العبارات حسب أرقامك (١ ثم ٢…)، وتطلع لك خانات كلمة السر.',
+    note: () => '🔒 رتّب الحروف اللي جنب العبارات حسب أرقامك (1 ثم 2…)، وتطلع لك خانات كلمة السر.',
     render(m, mk, ctx) {
       const chunk = ctx.chunk && ctx.chunk.length ? ctx.chunk : null;
       const two = !chunk && m.items.length > 6 && Math.max(...m.items.map(s => s.length)) < 26;
@@ -1483,7 +1483,7 @@ const GAMES = {
     autoInst: () => 'جواب كل سؤال يبدأ بالحرف اللي جنبه (بدون «ال»). اكتبه على الخط.',
     def: () => ({ count: 15, order: 'abjad', pick: 'rand', fixed: '', skip: '', src: 'easy', items: [{ b: '', a: '' }] }),
     form: [
-      { k: 'count', type: 'seg', label: '🔢 عدد الأسئلة', opts: [[8, '٨'], [10, '١٠'], [12, '١٢'], [15, '١٥'], [20, '٢٠'], [28, 'كل الحروف']] },
+      { k: 'count', type: 'seg', label: '🔢 عدد الأسئلة', opts: [[8, '8'], [10, '10'], [12, '12'], [15, '15'], [20, '20'], [28, 'كل الحروف']] },
       { k: 'order', type: 'seg', label: '↕️ ترتيب الحروف في الورقة', opts: [['abjad', 'أبجدي', 'أبجد هوز'], ['alpha', 'ألفبائي', 'أ ب ت ث'], ['rand', 'عشوائي', 'مخلوطة']] },
       { k: 'pick', type: 'seg', label: '🎲 الحروف المتغيرة', opts: [['rand', 'عشوائية', 'تتغير مع 🎲 والنماذج'], ['first', 'من أول الترتيب', 'أ ب ج د…']] },
       { k: 'fixed', type: 'input', label: '📌 حروف ثابتة (تطلع دايم)', ph: 'مثل: أ ب ت' },
@@ -1555,9 +1555,9 @@ let saveT = 0; const save = () => { clearTimeout(saveT); saveT = setTimeout(() =
    القوالب الجاهزة
    ========================================================================== */
 const TEMPLATES = [
-  { id: 'huruf', em: '⭐', name: 'كشكول الحروف', sub: '١٥ سؤال سهل، كل حرف له سؤال، بالترتيب الأبجدي', make: () => ({ sheet: { ...blankSheet(), title: 'كشكول الحروف', sub: 'سؤال لكل حرف', logo: '⭐' }, blocks: [mkBlock('letters')] }) },
+  { id: 'huruf', em: '⭐', name: 'كشكول الحروف', sub: '15 سؤال سهل، كل حرف له سؤال، بالترتيب الأبجدي', make: () => ({ sheet: { ...blankSheet(), title: 'كشكول الحروف', sub: 'سؤال لكل حرف', logo: '⭐' }, blocks: [mkBlock('letters')] }) },
   { id: 'w2', em: '⚽', name: 'اختر تشكيلتك', sub: 'كشكول الأسبوع الثاني: شبكة كلمات كروية وكلمة سر', make: () => ({ sheet: { ...blankSheet(), title: 'مسابقة كشاكيل', sub: 'فقرة صافرة البداية — المرحلة المتوسطة', logo: '⚽', pw: 'اختر تشكيلتك' }, blocks: [mkBlock('grid', { items: ['كرة', 'هدف', 'لاعب', 'فريق', 'مرمى', 'استحواذ', 'مهاجم', 'مدافع', 'تسديدة', 'مراوغة'].map(a => ({ a })), dirs: 'hard', blocks: 12, size: 0, order: 'rtl', hint: 0 }), Object.assign(mkBlock('maze', { diff: 'mid', start: 'الملعب', end: 'المرمى', decoy: 1 }), { pw: 0, title: 'طريق الهدف' })] }) },
-  { id: 'amma', em: '📖', name: 'كشكول جزء عمّ', sub: 'متقاطعة سور، ورتّب السور، ووصّل كل سورة بعدد آياتها، وآية مشفّرة', make: () => ({ sheet: { ...blankSheet(), title: 'كشكول جزء عمّ', sub: 'حلقات التحفيظ', logo: '📖', pw: 'أهل القرآن' }, blocks: [mkBlock('cross'), Object.assign(mkBlock('order', { items: ['النبأ', 'النازعات', 'عبس', 'التكوير', 'الانفطار', 'المطففين'].map(a => ({ a })) }), { title: 'رتّب السور حسب المصحف', half: 1 }), Object.assign(mkBlock('match', { items: [['الكوثر', '٣'], ['الإخلاص', '٤'], ['الفلق', '٥'], ['الناس', '٦'], ['الفاتحة', '٧'], ['التين', '٨']].map(([a, b]) => ({ a, b })), mode: 'line' }), { title: 'كم آية في السورة؟', half: 1, pw: 0 }), Object.assign(mkBlock('cipher'), { title: 'آية مشفّرة' })] }) },
+  { id: 'amma', em: '📖', name: 'كشكول جزء عمّ', sub: 'متقاطعة سور، ورتّب السور، ووصّل كل سورة بعدد آياتها، وآية مشفّرة', make: () => ({ sheet: { ...blankSheet(), title: 'كشكول جزء عمّ', sub: 'حلقات التحفيظ', logo: '📖', pw: 'أهل القرآن' }, blocks: [mkBlock('cross'), Object.assign(mkBlock('order', { items: ['النبأ', 'النازعات', 'عبس', 'التكوير', 'الانفطار', 'المطففين'].map(a => ({ a })) }), { title: 'رتّب السور حسب المصحف', half: 1 }), Object.assign(mkBlock('match', { items: [['الكوثر', '3'], ['الإخلاص', '4'], ['الفلق', '5'], ['الناس', '6'], ['الفاتحة', '7'], ['التين', '8']].map(([a, b]) => ({ a, b })), mode: 'line' }), { title: 'كم آية في السورة؟', half: 1, pw: 0 }), Object.assign(mkBlock('cipher'), { title: 'آية مشفّرة' })] }) },
   { id: 'salah', em: '🕌', name: 'كشكول الصلاة', sub: 'أكمل الفراغ، وخطوات الوضوء، ومتاهة للمسجد، وصفحة ثانية للتوصيل وأسماء الصلوات', make: () => ({ sheet: { ...blankSheet(), title: 'كشكول الصلاة', sub: 'أرحنا بها يا بلال', logo: '🕌', pw: 'الصلاة نور' }, blocks: [mkBlock('fill'), Object.assign(mkBlock('order'), { title: 'رتّب خطوات الوضوء', half: 1 }), Object.assign(mkBlock('maze'), { half: 1, title: 'طريقك للمسجد' }), Object.assign(mkBlock('match'), { pw: 0, newPage: 1, title: 'وصّل المصطلح بمعناه' }), Object.assign(mkBlock('scramble', { items: [['الفجر', 'ركعتان قبل طلوع الشمس'], ['الظهر', 'أول صلاة بعد زوال الشمس'], ['المغرب', 'ثلاث ركعات بعد غروب الشمس'], ['العشاء', 'آخر الصلوات المفروضة في اليوم']].map(([a, b]) => ({ a, b })) }), { pw: 0, title: 'رتّب أسماء الصلوات' })] }) },
   { id: 'mix', em: '🧠', name: 'منوّع سريع', sub: 'حروف مبعثرة ومتاهة كنز وحديث مشفّر بالإيموجي، في ورقة وحدة', make: () => ({ sheet: { ...blankSheet(), title: 'تحدي الأذكياء', sub: 'كشكول منوّع', logo: '🧠', pw: 'الفائز' }, blocks: [Object.assign(mkBlock('scramble'), { half: 1 }), Object.assign(mkBlock('maze', { diff: 'hard', start: 'ابدأ', end: 'الكنز', decoy: 1 }), { half: 1 }), Object.assign(mkBlock('cipher', { text: 'خيركم من تعلم القرآن وعلمه', sym: 'emoji', missing: 2, unify: 1 }), { pw: 0, title: 'حديث مشفّر' })] }) },
 ];
@@ -1825,7 +1825,7 @@ function renderSheetPanel() {
     <div class="logos">${LOGOS.map(l => `<button data-logo="${l}" class="${sh.logo === l ? 'on' : ''}">${l}</button>`).join('')}</div>
     <label class="f">العنوان<input class="fld" data-sh="title" maxlength="40" value="${esc(sh.title)}"></label>
     <label class="f">سطر تحت العنوان<input class="fld" data-sh="sub" maxlength="70" value="${esc(sh.sub)}"></label>
-    <label class="f">مدة الحل (اختياري)<input class="fld" data-sh="time" maxlength="20" placeholder="مثل: ١٥ دقيقة" value="${esc(sh.time)}"></label>
+    <label class="f">مدة الحل (اختياري)<input class="fld" data-sh="time" maxlength="20" placeholder="مثل: 15 دقيقة" value="${esc(sh.time)}"></label>
     <div class="switches">${sw('name', 'خانة الاسم', '', sh.name)}${sw('cls', 'خانة الفصل', '', sh.cls)}${sw('score', 'الدرجات', 'لكل قطعة ومجموع', sh.score)}${sw('tint', 'ألوان خفيفة', 'وإلا أبيض وأسود', sh.tint)}</div>
   </section>
   <section class="card"><h2>🧱 القطع <span class="pill" id="bcount"></span></h2>
@@ -2039,7 +2039,7 @@ function openLib() {
       <div class="ladd"><button class="btn sm" id="libExp">⬇️ صدّره كملف</button><button class="btn sm" id="libImp">⬆️ افتح ملف كشكول</button><button class="btn sm" id="libNew">📄 ورقة فاضية جديدة</button></div>
       <p class="hint-txt">الحفظ هنا داخل هذا المتصفح. عشان تنقله لجهاز ثاني صدّره كملف وافتحه هناك.</p></div>
     <div class="sect">🗂️ المحفوظة (${ar(names.length)})</div>
-    <div class="lib">${names.length ? names.map(n => `<div class="libr"><b>${esc(n)}</b><small>${new Date(lib[n].at).toLocaleDateString('ar-SA')} · ${ar(lib[n].st.blocks.length)} قطع</small><button class="btn sm pri" data-open="${esc(n)}">افتح</button><button class="btn sm danger" data-del="${esc(n)}">🗑️</button></div>`).join('') : '<p class="hint-txt">ما حفظت شي للحين.</p>'}</div>
+    <div class="lib">${names.length ? names.map(n => `<div class="libr"><b>${esc(n)}</b><small>${new Date(lib[n].at).toLocaleDateString('ar-SA-u-nu-latn')} · ${ar(lib[n].st.blocks.length)} قطع</small><button class="btn sm pri" data-open="${esc(n)}">افتح</button><button class="btn sm danger" data-del="${esc(n)}">🗑️</button></div>`).join('') : '<p class="hint-txt">ما حفظت شي للحين.</p>'}</div>
     <div class="sect">✨ قوالب جاهزة</div>
     <div class="tpls">${TEMPLATES.map(t => tplCard(t)).join('')}</div>`);
   $('#libSave').onclick = () => { const n = $('#libName').value.trim(); if (!n || !S) return; lib[n] = { at: Date.now(), st: S }; if (!Store.set(LIB, lib)) return alert('ما قدرت أحفظ (المساحة ممتلئة)'); closeModal(); status('ok', `💾 انحفظ «${esc(n)}»`); };
@@ -2053,7 +2053,7 @@ function openLib() {
 function tplCard(t) { const st = t.make(); return `<button class="tpl" data-tpl="${t.id}"><span class="em">${t.em}</span><b>${t.name}</b><small>${t.sub}</small><span class="chips">${st.blocks.map(b => `<i>${GAMES[b.type].icon} ${GAMES[b.type].name}</i>`).join('')}</span></button>`; }
 function bindTpls(root) { $$('[data-tpl]', root).forEach(el => el.onclick = () => { const t = TEMPLATES.find(x => x.id === el.dataset.tpl); closeModal(); loadState({ v: 1, ...t.make() }, `✨ قالب «${t.name}» جاهز: عدّل عليه زي ما تبي`); }); }
 function welcomeHTML() {
-  return `<div class="welcome"><h2 class="big">وش نكشكل <span>اليوم؟</span></h2><p>ركّب ورقة كشكول من ٩ ألعاب: سؤال لكل حرف، شبكة كلمات، متقاطعة، حروف مبعثرة، شفرة، متاهة، توصيل، ترتيب، وأكمل الفراغ.<br>وتقدر تخبّي كلمة سر تتجمّع حروفها من كل الألعاب.</p>
+  return `<div class="welcome"><h2 class="big">وش نكشكل <span>اليوم؟</span></h2><p>ركّب ورقة كشكول من 9 ألعاب: سؤال لكل حرف، شبكة كلمات، متقاطعة، حروف مبعثرة، شفرة، متاهة، توصيل، ترتيب، وأكمل الفراغ.<br>وتقدر تخبّي كلمة سر تتجمّع حروفها من كل الألعاب.</p>
   <div class="tpls"><button class="tpl blank" id="wBlank"><span class="em">➕</span><b>ابدأ من الصفر</b><small>ورقة فاضية، وتضيف الألعاب اللي تبيها</small></button>${TEMPLATES.map(tplCard).join('')}</div></div>`;
 }
 function bindWelcome() { const b = $('#wBlank'); if (b) b.onclick = () => { if (!S) S = { v: 1, sheet: blankSheet(), blocks: [] }; renderSheetPanel(); openGallery(); }; bindTpls($('#pages')); }
@@ -2397,7 +2397,7 @@ function topHTML() {
   const back = scr === 'st' || scr === 'vault' ? `<button class="kp-ib" data-act="map" title="الخريطة">${ic('back')}</button>` : !SOLO ? `<button class="kp-ib" data-act="exit" title="رجوع للمصنع">${ic('x')}</button>` : '';
   const live = scr !== 'intro';
   return `<header class="kp-top">${back}<div class="kp-tt"><span class="lg">${esc(sh.logo || '🧩')}</span><div style="min-width:0"><b>${esc(sh.title || 'كشكول')}</b><small>${esc(RUN.R.name || sh.sub || '')}</small></div></div>
-    <div class="kp-stats">${live ? `<span class="kp-chip t" id="kpTimeC" title="${lim ? 'الوقت الباقي' : 'الوقت'}">${ic('timer')}<b id="kpTime">${fmtTime(lim ? lim * 60000 : 0)}</b></span><span class="kp-chip s" title="النقاط">${ic('star')}<b id="kpScore">٠</b></span>${+RUN.opts.helps > 0 ? `<span class="kp-chip h" title="بطاقات المساعدة">${ic('life')}<b id="kpHelps">${ar(RUN.R.helps)}</b></span>` : ''}` : ''}<button class="kp-ib" data-act="snd" title="الصوت">${ic(SFX.on ? 'snd' : 'mute')}</button></div></header>`;
+    <div class="kp-stats">${live ? `<span class="kp-chip t" id="kpTimeC" title="${lim ? 'الوقت الباقي' : 'الوقت'}">${ic('timer')}<b id="kpTime">${fmtTime(lim ? lim * 60000 : 0)}</b></span><span class="kp-chip s" title="النقاط">${ic('star')}<b id="kpScore">0</b></span>${+RUN.opts.helps > 0 ? `<span class="kp-chip h" title="بطاقات المساعدة">${ic('life')}<b id="kpHelps">${ar(RUN.R.helps)}</b></span>` : ''}` : ''}<button class="kp-ib" data-act="snd" title="الصوت">${ic(SFX.on ? 'snd' : 'mute')}</button></div></header>`;
 }
 function tick() {
   if (!RUN) return;
@@ -2660,7 +2660,7 @@ function renderResult() {
   const mistakes = R.st.reduce((a, s) => a + Object.values(s.k).reduce((x, y) => x + y, 0), 0);
   const rows = RUN.items.map((it, i) => `<tr style="--gc:${it.G.color}"><td><span class="ti">${gic(it.b.type)}</span>${esc(stTitle(it))}</td><td>${fmtPts(stScore(i))} / ${fmtPts(it.pts)}</td></tr>`).join('')
     + (RUN.pwOn ? `<tr style="--gc:#d97706"><td><span class="ti">${ic('lock')}</span>كلمة السر${R.vault.open ? ` «${esc(RUN.P.pw.words.join(' '))}»` : ''}</td><td>${fmtPts(R.vault.pts)} / ${ar(VAULT_PTS)}${R.vault.bonus ? ` (+${ar(R.vault.bonus)})` : ''}</td></tr>` : '');
-  let when = ''; try { when = new Date(R.tEnd || Date.now()).toLocaleString('ar-SA', { dateStyle: 'medium', timeStyle: 'short' }); } catch (e) { }
+  let when = ''; try { when = new Date(R.tEnd || Date.now()).toLocaleString('ar-SA-u-nu-latn', { dateStyle: 'medium', timeStyle: 'short' }); } catch (e) { }
   main.innerHTML = `<section class="kp-res"><div class="kp-cert"><span class="rib">بطاقة النتيجة</span><h2>${esc(S.sheet.title || 'كشكول')}</h2><p class="kp-who">${esc(R.name)}</p>
     <div class="kp-ring" style="--p:${pct.toFixed(1)}"><div><b>${fmtPts(sc)}</b><small>من ${fmtPts(mx)}</small></div></div>
     <div class="kp-stars">${[0, 1, 2].map(k => ic('star', k < stars ? 'on' : '')).join('')}</div><div class="kp-rank">${rank}</div>
@@ -2852,7 +2852,7 @@ PG.cross = {
   lives: 3,
   units: it => it.m.placed.length,
   inst: () => 'اضغط على مربع أو على سؤال، واكتب الجواب بالكيبورد اللي يطلع لك. الأفقي من اليمين لليسار، والعمودي من فوق لتحت.',
-  rule: () => 'كل جواب له ٣ محاولات، وبعدها تروح نقطته',
+  rule: () => 'كل جواب له 3 محاولات، وبعدها تروح نقطته',
   view(c) {
     const { m } = c.it, s = c.s;
     const li = ([p, u]) => `<li data-u="${u}" class="${s.sol[u] ? 'ok' : ''}"><b>${ar(p.num)}</b><span>${esc(p.clue || '؟')} <em>(${ar(p.w.length)})</em></span></li>`;
@@ -2920,7 +2920,7 @@ PG.scramble = {
   lives: 3,
   units: it => it.m.items.length,
   inst: () => 'اضغط الحروف بالترتيب الصحيح عشان تركّب الكلمة. تبي ترجّع حرف؟ اضغط عليه في المربعات.',
-  rule: () => 'كل كلمة لها ٣ محاولات، وبعدها تروح نقطتها',
+  rule: () => 'كل كلمة لها 3 محاولات، وبعدها تروح نقطتها',
   view(c) {
     const { m, mk } = c.it, s = c.s;
     return `<div class="pg-scr">${m.items.map((x, u) => { const mm = mk.marks && mk.marks.get(u); return `<div class="sr${s.sol[u] ? ' ok' : ''}" data-u="${u}"><span class="sn">${ar(u + 1)}</span><div class="sb">${x.hint ? `<p class="sh">${ic('bulb')} ${esc(x.hint)}</p>` : ''}<div class="stiles">${x.sc.map((ch, t) => `<button class="st" data-t="${t}">${esc(ch)}</button>`).join('')}</div><div class="sbox">${x.w.map((_, b) => `<span class="bx" data-b="${b}"><b></b>${mm && mm.pos === b ? markEm(mm.g) : ''}</span>`).join('')}</div><div class="srow2"><span class="hearts"></span><span class="srx"></span></div></div></div>`; }).join('')}</div>`;
@@ -3215,7 +3215,7 @@ PG.fill = {
   lives: 3,
   units: it => it.m.all.length,
   inst: it => it.b.data.bank ? 'اضغط على الفراغ، وبعدين اختر كلمته من بنك الكلمات (أو اختر الكلمة أول ثم الفراغ).' : 'اضغط على الفراغ واكتب الكلمة الناقصة بالكيبورد.',
-  rule: () => 'كل فراغ له ٣ محاولات، وبعدها تروح نقطته',
+  rule: () => 'كل فراغ له 3 محاولات، وبعدها تروح نقطته',
   view(c) {
     const { m, mk } = c.it, d = c.it.b.data, s = c.s, used = s.x.used || {};
     const bank = d.bank ? `<div class="fbank"><b>بنك الكلمات</b><div>${m.bank.map((w, k) => `<button class="fbk${used[k] != null ? ' used' : ''}${c.selK === k ? ' sel' : ''}" data-k="${k}">${esc(w)}</button>`).join('')}</div></div>` : '';
@@ -3272,7 +3272,7 @@ PG.letters = {
   lives: () => RUN.opts.lmode === 'type' ? 3 : 1,
   units: it => it.m.rows.length,
   inst: () => RUN.opts.lmode === 'type' ? 'جواب كل سؤال يبدأ بالحرف اللي جنبه (بدون «ال»). اضغط «اكتب الجواب» واكتبه، والغلطة الإملائية البسيطة تنقبل.' : 'جواب كل سؤال يبدأ بالحرف اللي جنبه. اختر الجواب الصح من الأربعة.',
-  rule: () => RUN.opts.lmode === 'type' ? 'كل سؤال له ٣ محاولات' : 'محاولة وحدة لكل سؤال، ركّز!',
+  rule: () => RUN.opts.lmode === 'type' ? 'كل سؤال له 3 محاولات' : 'محاولة وحدة لكل سؤال، ركّز!',
   view(c) { return `<div class="pg-let"><div class="ldots">${c.it.m.rows.map((r, u) => `<button class="ld" data-u="${u}">${esc(dispL(r.L))}</button>`).join('')}</div><div class="lcard"></div></div>`; },
   mount(c) {
     const rows = c.it.m.rows, s = c.s, mcq = RUN.opts.lmode !== 'type', card = $('.lcard', c.body);
@@ -3376,9 +3376,9 @@ function launcher() {
     <div class="kl">
       <div class="kl-prev">${okItems.map(it => `<span style="--gc:${it.G.color}">${it.G.icon} ${esc((it.b.title || '').trim() || it.G.name)}</span>`).join('')}${P.pw.letters.length && !P.pwErr ? '<span style="--gc:#d97706">🔒 خزنة كلمة السر</span>' : ''}</div>
       ${nv > 1 ? seg('ver', '📑 النموذج', [['rand', 'عشوائي لكل طالب'], ...Array.from({ length: nv }, (_, k) => [k, 'نموذج ' + VL[k]])]) : ''}
-      ${seg('time', '⏱️ وقت الحل', [[0, 'مفتوح'], [5, '٥ دقايق'], [10, '١٠'], [15, '١٥'], [20, '٢٠'], [30, '٣٠'], [45, '٤٥']])}
-      ${seg('helps', '🛟 بطاقات المساعدة لكل طالب', [[0, 'بدون'], [1, '١'], [2, '٢'], [3, '٣'], [5, '٥']])}
-      ${hasL ? seg('lmode', 'أب أسئلة الحروف', [['mcq', 'اختيارات (٤)'], ['type', 'يكتب الجواب']]) : ''}
+      ${seg('time', '⏱️ وقت الحل', [[0, 'مفتوح'], [5, '5 دقايق'], [10, '10'], [15, '15'], [20, '20'], [30, '30'], [45, '45']])}
+      ${seg('helps', '🛟 بطاقات المساعدة لكل طالب', [[0, 'بدون'], [1, '1'], [2, '2'], [3, '3'], [5, '5']])}
+      ${hasL ? seg('lmode', 'أب أسئلة الحروف', [['mcq', 'اختيارات (4)'], ['type', 'يكتب الجواب']]) : ''}
       ${warns.length ? `<div class="kl-warn">⚠ ${warns.join('<br>⚠ ')}</div>` : ''}
       <div class="kl-acts"><button class="btn pri" id="klPlay">▶ جرّبها الحين</button><button class="btn dark" id="klExp">⬇️ نزّل ملف اللعبة للطلاب</button></div>
       <p class="hint-txt">ملف اللعبة يشتغل على الجوال والكمبيوتر بدون إنترنت، وترسله للطلاب بالواتساب. كل طالب يكتب اسمه ويحل، وفي الأخير تطلع له بطاقة نتيجة فيها نقاطه ووقته ورمز تحقق.</p>

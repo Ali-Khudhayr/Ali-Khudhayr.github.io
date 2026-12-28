@@ -541,7 +541,7 @@ const BANK = {"built":"2026-11-07","types":{"s":"سؤال مباشر","m":"اخ�
   $('#gCsv').onclick = () => downloadCSV(genAll(), 'مسابقة');
   $('#gMark').onclick = () => { genAll().forEach((x) => used.add(x.id)); saveUsed(); $('#gMark').textContent = '✓ تم التعليم'; };
   function printSheet(withAns) {
-    const date = new Date().toLocaleDateString('ar-SA-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' });
+    const date = new Date().toLocaleDateString('ar-SA-u-ca-islamic-umalqura-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' });
     $('#print').innerHTML = `<h1>${withAns ? 'ورقة المقدّم' : 'ورقة المسابقة'}</h1><div class="sub">${date}${withAns ? '' : ' · الاسم / الفريق: ..............................'}</div>` +
       ROUNDS.map((r) => `<h2>${esc(r.title)}</h2><ol>${r.items.map((x) => {
         const qtext = x.type === 'w' ? 'من أنا؟ ' + clues(x).slice(1).join(' • ') : x.q;
