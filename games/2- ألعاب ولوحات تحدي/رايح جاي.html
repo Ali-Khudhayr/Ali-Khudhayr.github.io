@@ -1044,6 +1044,14 @@ const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { cons
 const rnd = a => a[Math.random() * a.length | 0];
 const ar = n => String(n).replace(/-/g, '−');   // أرقام واضحة على البروجكتر (الصفر العربي يبان نقطة)
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// العدد مع اسمه بالصياغة الصحيحة: خانة وحدة · خانتين · 3 خانات · 11 خانة
+const NN = {
+  cell: ['خانة وحدة', 'خانتين', 'خانات', 'خانة'], pt: ['نقطة', 'نقطتين', 'نقاط', 'نقطة'], cal: ['سعرة', 'سعرتين', 'سعرات', 'سعرة'],
+  team: ['فريق واحد', 'فريقين', 'فرق', 'فريقًا'], min: ['دقيقة', 'دقيقتين', 'دقائق', 'دقيقة'], place: ['مركز واحد', 'مركزين', 'مراكز', 'مركزًا'],
+  extra: ['إضافة وحدة', 'إضافتين', 'إضافات', 'إضافة'], trap: ['فخ واحد', 'فخّين', 'فخاخ', 'فخًا'],
+};
+const few = n => { const m = Math.abs(n) % 100; return m >= 3 && m <= 10; };
+const cnt = (n, k) => n === 1 ? NN[k][0] : n === 2 ? NN[k][1] : n === 0 ? 'بدون ' + NN[k][2] : ar(n) + ' ' + (few(n) ? NN[k][2] : NN[k][3]);
 const clone = o => JSON.parse(JSON.stringify(o));
 const wait = ms => new Promise(r => setTimeout(r, RM || window.__fast ? 0 : ms));
 // حركة بالـ Web Animations مع حد أقصى للوقت (عشان ما تعلّق على الأجهزة البطيئة)
@@ -1105,7 +1113,7 @@ const THEMES = {
     ] },
   // من العرض الأصلي: تحديات بين الفرق، والأول يفتح خانتين والثاني خانة والباقين ولا شي
   emoji: { name: 'إيموجي', sub: 'صناديق المفاجآت', icon: '😄', hero: 'emo_hero', color: '#1fa3ff', unit: 'نقطة', step: 5, layout: 'grid', cols: 5, pot: ['الصندوق', '🎁'], combo: 5, gap: 10,
-    rank: [2, 1, 0, 0, 0, 0], challenges: ['١٠ أعلام دول', '٧ فيسات في دقيقة', 'وزّع الفيسات المناسبة على الطلاب'],
+    rank: [2, 1, 0, 0, 0, 0], challenges: ['10 أعلام دول', '7 فيسات في دقيقة', 'وزّع الفيسات المناسبة على الطلاب'],
     items: [
       { e: '😄', n: 'إضافة', t: 'add', v: 5, c: 16.6, art: 'emo_add', txt: 'زيادة لفريقكم' },
       { e: '😭', n: 'خصم', t: 'sub', v: 5, c: 1.8, art: 'emo_sub', txt: 'انخصم من فريقكم' },
@@ -1169,7 +1177,7 @@ const FRAME_OF = { hive: 'hex', kardees: 'shield', hunt: 'shield', lanes: 'shiel
 const MODS = [
   ['push', '🎲', 'كمّل أو اكتفِ', 'بعد الخانة يقرر الفريق: يكمّل ويجمع أكثر، أو يكتفي ويحفظ. الفخ (خصم) يطيّر المجموع.'],
   ['cards', '🃏', 'بطاقات القوى', 'كل فريق معه: 🛡️ درع يصد ضربة · 🔄 عكس الضربة · ❄️ تجميد فريق دور. كل بطاقة مرة وحدة.'],
-  ['combo', '🔥', 'السلسلة', '٣ خانات زينة ورا بعض = بونص فوقها.'],
+  ['combo', '🔥', 'السلسلة', '3 خانات زينة ورا بعض = بونص فوقها.'],
   ['catchup', '🎯', 'فرصة المتأخر', 'الفريق الأخير (لو بعيد) يفتح خانتين ويختار وحدة.'],
   ['gold', '✨', 'اللوحة الذهبية', 'جولة أخيرة: قيم مضاعفة و«قلب الطاولة»، الأخير يبدأ.'],
 ];
@@ -1281,7 +1289,8 @@ function overlay(html, cls = 'reveal', closable = true) {
   if (closable) ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('[data-close]')) closeOverlay(); });
   document.body.append(ov); ovEl = ov; return ov.firstElementChild;
 }
-function closeOverlay() { if (ovEl) { ovEl.remove(); ovEl = null; } }
+let ovShut = -1e9;            // لحظة إغلاق آخر نافذة
+function closeOverlay() { if (ovEl) { ovEl.remove(); ovEl = null; ovShut = performance.now(); } }
 
 /* ==========================================================================
    6) حالة اللعبة
@@ -1290,7 +1299,8 @@ let G = null;                 // اللعبة الجارية
 const hist = [];              // للتراجع
 let busy = false;             // أثناء حركة كشف الخانة
 let shown = [];               // النقاط المعروضة (للعدّ التصاعدي)
-const saveGame = () => { if (G) Store.set(GAME_KEY, G); };
+let held = false;             // خانة مفتوحة وما انطبقت مفاجأتها: ما نحفظ لين تخلص، فالتحديث يرجّعها مقفلة بدون ما تضيع
+const saveGame = () => { if (G && !held) Store.set(GAME_KEY, G); };
 const snap = () => { hist.push(clone(G)); if (hist.length > 40) hist.shift(); };
 const TH = () => THEMES[G.theme];
 const mod = m => !!(G && G.mods && G.mods[m]);
@@ -1299,7 +1309,7 @@ const SIZES = [['s', 'صغير', .6], ['m', 'متوسط', 1], ['l', 'كبير', 
 const baseN = k => Math.max(1, Math.min(80, itemsOf(k).reduce((s, x) => s + (+x.c || 0), 0)));
 const sizeKey = k => (prefs.size && prefs.size[k]) || 'm';
 const sizeN = (k, s) => { const f = (SIZES.find(x => x[0] === s) || SIZES[1])[2]; let n = Math.max(8, Math.min(80, Math.round(baseN(k) * f))); if (THEMES[k].layout === 'regions') n = Math.max(8, Math.min(80, Math.round(n / 4) * 4)); return n; };
-const estMin = n => Math.max(5, Math.round(n * 40 / 300) * 5);   // تقريباً ٤٠ ثانية لكل خانة مع سؤالها
+const estMin = n => Math.max(5, Math.round(n * 40 / 300) * 5);   // تقريباً 40 ثانية لكل خانة مع سؤالها
 const defPct = k => { const it = itemsOf(k), t = it.reduce((s, x) => s + (+x.c || 0), 0) || 1; return it.map(x => Math.round((+x.c || 0) / t * 1000) / 10); };
 const pctOf = k => { const p = prefs.pct && prefs.pct[k], d = defPct(k); return Array.isArray(p) && p.length === d.length ? p : d; };
 // «مستوى الحظ»: هادئ/متوسط/مجنون — يعيد توزيع النسب: الضار كله يصير T من المجموع، والنافع الباقي، وكل خانة تحافظ على وزنها داخل صنفها
@@ -1318,7 +1328,7 @@ function luckOf(k) {
 function luckHTML(k, N) {
   if (!itemsOf(k).some(x => HARM.includes(x.t))) return '';
   const cur = luckOf(k), { h, n } = harmCount(k, N);
-  return `<div class="row luckrow" style="justify-content:space-between;flex-wrap:wrap;gap:.4rem;margin-top:.7rem"><b>مستوى الحظ <span class="hint">· الخانات الضارة ${ar(h)} من ${ar(n)} (${ar(Math.round(h * 100 / (n || 1)))}٪)${cur ? '' : ' — نسب مخصّصة'}</span></b><div class="row">${LUCK.map(([id, e, nm, T]) => `<button class="chip ${cur === id ? 'on' : ''}" data-act="luck" data-v="${id}" aria-pressed="${cur === id}" title="${T ? 'الخانات الضارة تقريباً ' + ar(Math.round(T * 100)) + '٪' : 'الافتراضي: الخانات الضارة بين ١٥ و٢٠٪'}">${e} ${nm}</button>`).join('')}</div></div>`;
+  return `<div class="row luckrow" style="justify-content:space-between;flex-wrap:wrap;gap:.4rem;margin-top:.7rem"><b>مستوى الحظ <span class="hint">· الخانات الضارة ${ar(h)} من ${ar(n)} (${ar(Math.round(h * 100 / (n || 1)))}٪)${cur ? '' : ' — نسب مخصّصة'}</span></b><div class="row">${LUCK.map(([id, e, nm, T]) => `<button class="chip ${cur === id ? 'on' : ''}" data-act="luck" data-v="${id}" aria-pressed="${cur === id}" title="${T ? 'الخانات الضارة تقريباً ' + ar(Math.round(T * 100)) + '٪' : 'الافتراضي: الخانات الضارة بين 15 و20٪'}">${e} ${nm}</button>`).join('')}</div></div>`;
 }
 const HARM = ['sub', 'hit', 'top', 'steal'];
 // عدد ثابت لكل خانة (الباقي الأكبر): نفس الأرقام اللي يعرضها الإعداد، فالنسبة المعروضة = الفعلية
@@ -1358,7 +1368,7 @@ function newGame(theme) {
   else if (th.design) { G.kmode = KD.mode; G.boards = T.map((_, ti) => Array.from({ length: KD.cells }, (_, j) => kdCell(kdParse((KD.boards[ti] || [])[j] || '', T)))); G.view = null; syncView(); }
   else if (th.perTeam) G.boards = T.map(() => deck(theme).map(x => ({ ...x, open: false, by: null })));
   else G.board = deck(theme).map(x => ({ ...x, open: false, by: null }));
-  hist.length = 0; shown = G.teams.map(() => 0); saveGame(); showGame(); Snd.whoosh();
+  hist.length = 0; held = false; shown = G.teams.map(() => 0); saveGame(); showGame(); Snd.whoosh();
 }
 // اللوحة المعروضة: في كراديس ممكن تكون لوحة فريق ثاني (G.view)، وإلا لوحة صاحب الدور
 const boardOf = () => TH().perTeam ? G.boards[G.view ?? G.turn] : G.board;
@@ -1381,7 +1391,7 @@ function advanceTurn() {
   G.turn = (k + 1) % n;
 }
 
-/* --- كراديس: رموز الخانات مثل العرض الأصلي: ٥٠ نقاط · غ٢٥ غرامة · ب بيدق · ح امنعك تلعب · ح٢ امنع الفريق ٢ · ف افتح من عندك · فاضي فراغ --- */
+/* --- كراديس: رموز الخانات مثل العرض الأصلي: 50 نقاط · غ25 غرامة · ب بيدق · ح امنعك تلعب · ح2 امنع الفريق 2 · ف افتح من عندك · فاضي فراغ --- */
 const toLat = s => String(s).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
 function kdParse(raw, T) {
   const s = toLat(raw).replace(/[\s\/\-ـ]+/g, ''); let m;
@@ -1435,7 +1445,7 @@ function renderSetup() {
   setTheme(k); fixMode();
   const md = prefs.mode, sz = sizeKey(k), N = th.lanes ? 0 : th.design ? KD.cells : sizeN(k, sz);
   const items = th.lanes || th.design ? '' : itemsOf(k).map(it => { const s = artSrc(artFor(k, it)); return `<span class="chip" title="${esc(it.txt)}" style="cursor:default;display:inline-flex;align-items:center;gap:.35em">${s ? `<img src="${s}" alt="" style="width:1.7em;height:1.7em;border-radius:.4em;object-fit:cover">` : `<span style="filter:${it.hue || 'none'}">${esc(it.e)}</span>`} ${esc(it.n)} ${valTxt(it)}</span>`; }).join(' ');
-  // ١) الأساسي: النمط، الفرق، الحجم
+  // 1) الأساسي: النمط، الفرق، الحجم
   const modes = `<div class="card"><div class="row" style="justify-content:space-between"><b>نمط اللعب</b>${md === 'custom' ? '<span class="tagc">مخصص</span>' : ''}</div>
     <div class="pmodes">${PLAY_MODES.map(([id, ic, nm, ds]) => `<button class="pm ${md === id ? 'on' : ''}" data-act="pmode" data-m="${id}" aria-pressed="${md === id}"><span class="pi">${ic}</span><b>${nm}</b><small>${ds}</small></button>`).join('')}</div></div>`;
   const teams = `<div class="card"><div class="row" style="justify-content:space-between"><b>الفرق <span class="hint">· اضغط الشعار عشان تختار شعار ولون</span></b><div class="row"><button class="ib" data-act="team-n" data-d="-1" ${n <= 2 ? 'disabled' : ''} aria-label="فريق أقل">−</button><b style="font-size:1.3rem">${ar(n)}</b><button class="ib" data-act="team-n" data-d="1" ${n >= 6 ? 'disabled' : ''} aria-label="فريق أكثر">+</button></div></div>
@@ -1443,20 +1453,20 @@ function renderSetup() {
   const size = th.lanes ? `<div class="card"><b>الفكرة</b><div style="margin-top:.6rem">${lanesHow()}</div></div>`
     : th.design ? `<div class="card"><div class="row" style="justify-content:space-between"><b>حجم اللعبة <span class="hint">· خانات كل فريق</span></b><div class="row">${[12, 16, 20, 25].map(v => `<button class="chip ${KD.cells === v ? 'on' : ''}" data-act="kd-set" data-k="cells" data-v="${v}">${ar(v)}</button>`).join('')}</div></div>
         <p class="hint" style="margin:.5rem 0 0;line-height:1.8">قبل اللعب، كل فريق يوزّع نقاطه على خاناته بنفسه: أرقام، فراغات، غرامات، بيدق، «امنعك تلعب»، أو «افتح مربع من عندك».</p></div>`
-    : `<div class="card"><div class="row" style="justify-content:space-between"><b>حجم اللعبة</b><span class="hint">اختر حسب وقتك</span></div><div class="sizes">${SIZES.map(([id, nm]) => { const c = sizeN(k, id); return `<button class="sz ${sz === id ? 'on' : ''}" data-act="size" data-v="${id}" aria-pressed="${sz === id}"><b>${nm}</b><span>${ar(c)} خانة</span><small>≈ ${ar(estMin(c))} دقيقة</small></button>`; }).join('')}</div>${luckHTML(k, sizeN(k, sz))}</div>`;
-  // ٢) إعدادات إضافية
+    : `<div class="card"><div class="row" style="justify-content:space-between"><b>حجم اللعبة</b><span class="hint">اختر حسب وقتك</span></div><div class="sizes">${SIZES.map(([id, nm]) => { const c = sizeN(k, id); return `<button class="sz ${sz === id ? 'on' : ''}" data-act="size" data-v="${id}" aria-pressed="${sz === id}"><b>${nm}</b><span>${cnt(c, 'cell')}</span><small>≈ ${cnt(estMin(c), 'min')}</small></button>`; }).join('')}</div>${luckHTML(k, sizeN(k, sz))}</div>`;
+  // 2) إعدادات إضافية
   const kdMore = th.design ? `<div class="row" style="justify-content:space-between"><b>نقاط كل فريق يوزّعها</b><div class="row">${[[0, 'بدون حد'], [1000, ar(1000)], [1150, ar(1150)], [1500, ar(1500)]].map(([v, l]) => `<button class="chip ${KD.budget === v ? 'on' : ''}" data-act="kd-set" data-k="budget" data-v="${v}">${l}</button>`).join('')}</div></div>
         <div class="row" style="justify-content:space-between"><b>مين يفتح لوحة الفريق؟</b><div class="row"><button class="chip ${KD.mode === 'others' ? 'on' : ''}" data-act="kd-set" data-k="mode" data-v="others">الفرق الثانية</button><button class="chip ${KD.mode === 'own' ? 'on' : ''}" data-act="kd-set" data-k="mode" data-v="own">الفريق نفسه</button></div></div>
         <p class="hint" style="margin:0">${KD.mode === 'others' ? 'الفريق اللي عليه الدور يختار لوحة فريق ثاني ويفتح منها، وياخذ اللي فيها (أو تنطبق عليه الغرامة والمنع). عشان كذا كل فريق يحط فخاخ لغيره.' : 'كل فريق يفتح من لوحته هو، وياخذ اللي فيها.'}</p>` : '';
-  const mods = `<div><div class="row" style="justify-content:space-between"><b>✨ الإضافات</b><span class="hint">النمط يشغّلها لك، وتقدر تغيّرها</span></div><div class="mods">${MODS.map(([m, ic, nm, ds]) => { const ok = modOK(k, m); return `<button class="mod ${ok && prefs.mods[m] ? 'on' : ''} ${ok ? '' : 'na'}" ${ok ? `data-act="mod" data-m="${m}"` : 'disabled'}><span class="mi">${ic}</span><span><b>${nm}</b><small>${ok ? ds : 'ما تنطبق على هاللوحة'}</small></span><span class="sw"></span></button>`; }).join('')}</div></div>`;
+  const mods = `<div><div class="row" style="justify-content:space-between"><b>✨ الإضافات</b><span class="hint">النمط يشغّلها لك، وتقدر تغيّرها</span></div><div class="mods">${MODS.filter(([m]) => !th.lanes || modOK(k, m)).map(([m, ic, nm, d0]) => { const ok = modOK(k, m), ds = th.lanes ? 'زر في شاشة اللعب يضاعف نقاط كل الجولات اللي بعده. خلّوه للختام.' : d0; return `<button class="mod ${ok && prefs.mods[m] ? 'on' : ''} ${ok ? '' : 'na'}" ${ok ? `data-act="mod" data-m="${m}"` : 'disabled'}><span class="mi">${ic}</span><span><b>${th.lanes ? 'الجولات الذهبية' : nm}</b><small>${ok ? ds : 'ما تنطبق على هاللوحة'}</small></span><span class="sw"></span></button>`; }).join('')}</div></div>`;
   const turn = th.lanes ? '' : `<div class="row" style="justify-content:space-between"><b>الدور</b><div class="row"><button class="chip ${prefs.autoTurn ? 'on' : ''}" data-act="auto" data-v="1">ينتقل تلقائياً بعد كل خانة</button><button class="chip ${!prefs.autoTurn ? 'on' : ''}" data-act="auto" data-v="0">المشرف يختار الفريق</button></div></div>`;
   const more = `<details class="more card" data-more="1" ${prefs.open1 ? 'open' : ''}><summary><b>⚙️ إعدادات إضافية</b><span class="hint">${th.lanes ? 'الإضافات' : th.design ? 'النقاط · الإضافات · الدور' : 'نسب الظهور · الإضافات · الدور'}</span></summary><div class="more-in">${th.lanes || th.design ? '' : pctHTML(k, N)}${kdMore}${mods}${turn}</div></details>`;
-  // ٣) للمشرف
+  // 3) للمشرف
   const admin = th.lanes || th.design ? '' : `<details class="more card" data-more="2" ${prefs.open2 ? 'open' : ''}><summary><b>🛠️ للمشرف</b><span class="hint">تعديل ما وراء الخانات${th.challenges ? ' والتحديات' : ''}</span></summary><div class="more-in">
       <div class="row" style="justify-content:space-between"><span class="hint">العناصر الحالية وقيمها</span><button class="btn ghost" data-act="edit-items">✏️ تعديل الخانات</button></div><div class="row" style="justify-content:flex-start">${items}</div>
-      ${th.challenges ? `<p class="hint" style="margin:0;line-height:1.8">🏆 التحديات: بين الصناديق تلعبون تحدي (${th.challenges.map(esc).join('، ')}…)، والأول يفتح ${ar(th.rank[0])} خانة والثاني ${ar(th.rank[1])}. زر «🏆 تحدي» تحت اللوحة، وتقدر تعدّل التحديات منه.</p>` : ''}</div></details>`;
+      ${th.challenges ? `<p class="hint" style="margin:0;line-height:1.8">🏆 التحديات: بين الصناديق تلعبون تحدي (${th.challenges.map(esc).join('، ')}…)، والأول يفتح ${cnt(th.rank[0], 'cell')} والثاني ${cnt(th.rank[1], 'cell')}. زر «🏆 تحدي» تحت اللوحة، وتقدر تعدّل التحديات منه.</p>` : ''}</div></details>`;
   const mName = md === 'custom' ? 'مخصص' : PLAY_MODES.find(x => x[0] === md)[2];
-  const sum = [mName, `${ar(n)} فرق`, N ? `${ar(N)} خانة${th.design ? ' لكل فريق' : ''}` : '', N && !th.design ? `≈ ${ar(estMin(N))} دقيقة` : ''].filter(Boolean).join(' · ');
+  const sum = [th.lanes ? '' : mName, cnt(n, 'team'), N ? `${cnt(N, 'cell')}${th.design ? ' لكل فريق' : ''}` : '', N && !th.design ? `≈ ${cnt(estMin(N), 'min')}` : ''].filter(Boolean).join(' · ');
   $('#setup-body').innerHTML = `<h2 class="plate">${heroHTML(k).startsWith('<img') ? heroHTML(k) : th.icon} ${th.name}</h2>
     ${modes}${teams}${size}${more}${admin}
     <div class="startbar"><span class="sum">${sum}</span><button class="btn ghost" data-act="to-home">→ رجوع</button><button class="btn acc big" data-act="start">▶ ابدأ اللعبة<kbd>Enter</kbd></button></div>`;
@@ -1527,9 +1537,9 @@ function showGame() {
   const th = TH(); setTheme(G.theme);
   const vw = G.view ?? G.turn, hs = artSrc(th.hero);
   $('#g-title').innerHTML = `${hs ? `<img src="${hs}" alt="">` : `<span style="font-size:2rem">${th.icon}</span>`}<div><b>${th.name}</b><small>${th.perTeam ? `لوحة ${esc(G.teams[vw].n)}${vw !== G.turn ? ` · يفتح منها ${esc(G.teams[G.turn].n)}` : ''}` : esc(th.sub)}</small></div>`;
-  $('#g-gold').innerHTML = G.goldRound || G.goldMul > 1 ? '<span class="goldtag">✨ الذهبية ×٢</span>' : '';
+  $('#g-gold').innerHTML = G.goldRound || G.goldMul > 1 ? '<span class="goldtag">✨ الذهبية ×2</span>' : '';
   show('game'); renderTeams();
-  if (th.lanes) renderLanes(); else { renderBoard(); renderBar(); const bd = $('#bd'); if (bd) bd.classList.add('enter'); }   // حركة ظهور الخانات أول مرة بس
+  if (th.lanes) renderLanes(); else { renderBar(); renderBoard(); const bd = $('#bd'); if (bd) bd.classList.add('enter'); }   // حركة ظهور الخانات أول مرة بس
 }
 
 const layoutOf = () => G.goldRound ? 'gold' : TH().layout;
@@ -1539,7 +1549,7 @@ function tileHTML(c, i, label) {
     const v = c.v * (c.mul || 1), tag = v && c.t !== 'none' ? `${c.t === 'add' ? '+' : c.t === 'sub' || c.t === 'hit' ? '−' : ''}${ar(v)}` : '';
     return `<button class="tile open" style="--oc:${oc}" data-act="tile" data-i="${i}" aria-label="${esc(c.n)}" title="${esc(c.n)}${c.by != null && G.teams[c.by] ? ' — ' + esc(G.teams[c.by].n) : ''}"><span class="ph">${faceHTML(c)}</span>${tag ? `<span class="tag">${tag}</span>` : ''}</button>`;
   }
-  if (G.dbl && G.dbl.first === i) return `<button class="tile open peek" style="--oc:#7c4dff" data-act="tile" data-i="${i}"><span class="ph">${faceHTML(c)}</span><span class="tag">١</span></button>`;
+  if (G.dbl && G.dbl.first === i) return `<button class="tile open peek" style="--oc:#7c4dff" data-act="tile" data-i="${i}"><span class="ph">${faceHTML(c)}</span><span class="tag">1</span></button>`;
   return `<button class="tile" style="--k:${i}" data-act="tile" data-i="${i}" aria-label="خانة ${label}"><span class="num">${label}</span></button>`;
 }
 function renderBoard() {
@@ -1579,7 +1589,7 @@ function renderBar() {
   // اختيارات التحدي/الذهبية الباقية (اللي عليه الدور + اللي في الطابور)
   const q = G.queue ? G.teams.map((t, i) => { const k = (G.queue || []).filter(x => x === i).length + (i === G.turn ? 1 : 0); return k ? `${esc(t.n)}×${ar(k)}` : ''; }).filter(Boolean).join(' · ') : '';
   const perk = G.dbl ? `<span class="banner">🎯 فرصة المتأخر: ${esc(G.teams[G.dbl.team].n)} ${G.dbl.first == null ? 'يختارون خانتين ويحتفظون بوحدة' : 'اختاروا الخانة الثانية'}<button data-act="perk-skip">تجاهل</button></span>` : '';
-  $('#bar').innerHTML = `${perk}${tabs}<span class="info">${ar(left)} خانة مقفلة من ${ar(B.length)}${q ? ` · ${G.goldRound ? '✨' : '🏆'} ${q}` : ''}</span><span id="numbuf"></span>
+  $('#bar').innerHTML = `${perk}${tabs}<span class="info">${left ? `باقي ${cnt(left, 'cell')} من ${ar(B.length)}` : 'انفتحت كل الخانات'}${q ? ` · ${G.goldRound ? '✨' : '🏆'} ${q}` : ''}</span><span id="numbuf"></span>
     ${th.challenges && !G.goldRound ? '<button class="btn acc" data-act="challenge">🏆 تحدي</button>' : ''}${th.design ? '<button class="btn ghost" data-act="kd-edit">✏️ عدّل اللوحات</button>' : ''}
     ${mod('gold') && !G.goldRound && !(G.goldMul > 1) ? '<button class="btn gold" data-act="gold">✨ اللوحة الذهبية</button>' : ''}
     <button class="btn ghost" data-act="next-turn">⏭ الدور التالي<kbd>N</kbd></button>
@@ -1600,9 +1610,9 @@ function addTo(i, d) { const t = G.teams[i]; t.score += d; if (d > 0) t.st.bestG
 function updateRanks() { G.teams.forEach(t => { const r = 1 + G.teams.filter(o => o.score > t.score).length; t.st.worst = Math.max(t.st.worst || 1, r); }); }
 
 async function openTile(i, quick) {
-  const B = boardOf(), c = B[i]; if (!c || c.open || ovEl || busy || G.over) return;
+  const B = boardOf(), c = B[i]; if (!c || c.open || ovEl || busy || G.over || (!quick && !window.__fast && performance.now() - ovShut < 350)) return;
   if (G.dbl && !quick) return perkPick(i);
-  snap(); busy = true;
+  snap(); busy = true; held = true;
   c.open = true; c.by = G.turn; c.mul = G.goldMul || 1; G.last = i; G.picks++; saveGame();
   const el = $(`.tile[data-i="${i}"]`);
   try {
@@ -1620,7 +1630,9 @@ function others() { return G.teams.map((t, i) => i).filter(i => i !== G.turn); }
 const pickHTML = (list, act) => `<div class="pick">${list.map(i => `<button style="--tc:${G.teams[i].c}" data-act="${act}" data-i="${i}">${embHTML(G.teams[i], G.theme, '')} ${esc(G.teams[i].n)}</button>`).join('')}</div>`;
 const doneBtn = (txt = 'تمام') => `<button class="btn acc big" data-act="r-done" data-primary>${txt}<kbd>Enter</kbd></button>`;
 const artBox = (c, rc) => `<div class="art cat-${catOf(c)}" style="--rc:${rc}">${faceHTML(c)}</div>`;
-const unit = () => esc(TH().unit || 'نقطة');
+// نقاط اللعبة بوحدتها وصياغتها: +5 نقاط · +نقطتين · +20 نقطة
+const pts = (v, s = '') => { const u = TH().unit || 'نقطة', w = u === 'نقطة' ? NN.pt : u === 'سعرة' ? NN.cal : null;
+  return s + (!w ? ar(v) + ' ' + esc(u) : v === 2 ? w[1] : ar(v) + ' ' + (few(v) ? w[2] : w[3])); };
 
 // بطاقات القوى اللي يقدر الفريق يرد فيها على ضربة
 const canReact = i => mod('cards') && G.teams[i].cards && (G.teams[i].cards.shield || G.teams[i].cards.reflect);
@@ -1632,9 +1644,9 @@ function reactHTML(tg) {
 // يطبّق الضرر فعلياً ويرجع وصف النتيجة
 function applyHarm(tg, amt, kind, by) {
   const t = G.teams[tg], a = G.teams[by];
-  if (kind === 'sub') { addTo(tg, -amt); Snd.bad(); return `<div class="eff bad">−${ar(amt)} ${unit()} من ${esc(t.n)}</div>`; }
-  if (kind === 'hit') { addTo(tg, -amt); a.st.dealt += amt; Snd.bad(); return `<div class="eff bad">−${ar(amt)} ${unit()} من ${esc(t.n)}</div>`; }
-  if (kind === 'steal') { const x = Math.min(amt, Math.max(0, t.score)); addTo(tg, -x); addTo(by, x); a.st.dealt += x; Snd.good(); return `<div class="eff acc">${esc(a.n)} أخذوا ${ar(x)} ${unit()} من ${esc(t.n)}</div>`; }
+  if (kind === 'sub') { addTo(tg, -amt); Snd.bad(); return `<div class="eff bad">${pts(amt, '−')} من ${esc(t.n)}</div>`; }
+  if (kind === 'hit') { addTo(tg, -amt); a.st.dealt += amt; Snd.bad(); return `<div class="eff bad">${pts(amt, '−')} من ${esc(t.n)}</div>`; }
+  if (kind === 'steal') { const x = Math.min(amt, Math.max(0, t.score)); if (!x) return '<div class="eff">ما عندهم نقاط تنسرق… حظ أوفر</div>'; addTo(tg, -x); addTo(by, x); a.st.dealt += x; Snd.good(); return `<div class="eff acc">${esc(a.n)} أخذوا ${pts(x)} من ${esc(t.n)}</div>`; }
   if (kind === 'top') {
     if (!t.got.length) return '<div class="eff">ما عندهم قطع… حظ أوفر</div>';
     const k = t.got.reduce((b, x, j) => x.v > t.got[b].v ? j : b, 0), p = t.got.splice(k, 1)[0];
@@ -1671,15 +1683,15 @@ function reveal(c) {
   const th = TH(), me = cur(), name = esc(me.n), mul = c.mul || 1, v = c.v * mul;
   const head = `${artBox(c, me.c)}<h3>${esc(c.n)}</h3>${c.txt ? `<p>${esc(c.txt)}</p>` : ''}`;
   let body = '', after = null;
-  const pushing = mod('push') && !G.stopRun;
+  const pushing = mod('push') && !G.stopRun && !G.goldRound;
   switch (c.t) {
     case 'add': {
       me.streak++; me.st.maxStreak = Math.max(me.st.maxStreak, me.streak);
       if (pushing) {
         G.run = G.run || { pot: 0, n: 0, got: [] }; G.run.pot += v; G.run.n++; G.run.got.push({ e: c.e, n: c.n, v, art: c.art });
-        body = `<div class="eff good">+${ar(v)} ${unit()} في ${th.pot ? th.pot[0] : 'الجرة'}</div>`;
+        body = `<div class="eff good">${pts(v, '+')} في ${th.pot ? th.pot[0] : 'الجرة'}</div>`;
         Snd.coin();
-      } else { addTo(G.turn, v); me.got.push({ e: c.e, n: c.n, v, art: c.art }); body = `<div class="eff good">+${ar(v)} ${unit()} · ${name}</div>`; Snd.good(); }
+      } else { addTo(G.turn, v); me.got.push({ e: c.e, n: c.n, v, art: c.art }); body = `<div class="eff good">${pts(v, '+')} · ${name}</div>`; Snd.good(); }
       if (c.v >= Math.max(...itemsOf(G.theme).map(x => x.t === 'add' ? +x.v : 0))) FX.burst(70);
       if (mod('combo') && me.streak % 3 === 0 && th.combo) {
         const b = th.combo * (G.goldMul || 1) * (G.goldRound ? 2 : 1); addTo(G.turn, b);
@@ -1690,7 +1702,7 @@ function reveal(c) {
     }
     case 'sub': {
       const r = harm(G.turn, v, 'sub');
-      if (r.ask) { body = `<div class="eff bad">−${ar(v)} ${unit()} على ${name}</div><p>تستخدمون بطاقة قوة؟</p>${reactHTML(G.turn)}`; after = 'wait'; Snd.bad(); }
+      if (r.ask) { body = `<div class="eff bad">${pts(v, '−')} على ${name}</div><p>تستخدمون بطاقة قوة؟</p>${reactHTML(G.turn)}`; after = 'wait'; Snd.bad(); }
       else body = r.html + trapAfter(r.landed);
       break;
     }
@@ -1702,8 +1714,8 @@ function reveal(c) {
       if (ok.length) after = 'wait'; Snd.pop(); break;
     }
     case 'shield': me.held.push({ e: c.e, n: c.n, t: 'shield' }); body = `<div class="eff acc">${name} محميين من أول خصم أو هجوم</div>`; Snd.shield(); break;
-    case 'task': body = `<div class="eff acc">إذا نجحوا: +${ar(v)} ${unit()}</div><div class="row"><button class="btn good big" data-act="r-task" data-ok="1">✓ نجحوا</button><button class="btn bad big" data-act="r-task" data-ok="0">✗ ما نجحوا</button></div>`; after = 'wait'; Snd.pop(); break;
-    case 'duel': body = `<div class="eff acc">مين الفائز؟ ياخذ +${ar(v)} ${unit()}</div>${pickHTML(G.teams.map((_, i) => i), 'r-duel')}<button class="btn ghost" data-act="r-duel" data-i="-1">ولا أحد</button>`; after = 'wait'; Snd.pop(); break;
+    case 'task': body = `<div class="eff acc">إذا نجحوا: ${pts(v, '+')}</div><div class="row"><button class="btn good big" data-act="r-task" data-ok="1">✓ نجحوا</button><button class="btn bad big" data-act="r-task" data-ok="0">✗ ما نجحوا</button></div>`; after = 'wait'; Snd.pop(); break;
+    case 'duel': body = `<div class="eff acc">مين الفائز؟ ياخذ ${pts(v, '+')}</div>${pickHTML(G.teams.map((_, i) => i), 'r-duel')}<button class="btn ghost" data-act="r-duel" data-i="-1">ولا أحد</button>`; after = 'wait'; Snd.pop(); break;
     case 'again': body = `<div class="eff good">${name} يفتحون خانة ثانية الحين!</div>`; G.again = true; Snd.good(); break;
     case 'swap': {   // اللوحة الذهبية: قلب الطاولة مع الفريق اللي فوقكم مباشرة
       const above = G.teams.map((t, i) => i).filter(i => G.teams[i].score > me.score).sort((a, b) => G.teams[a].score - G.teams[b].score)[0];
@@ -1729,12 +1741,16 @@ function reveal(c) {
   const r = overlay(head + body + (after ? '' : doneBtn()), 'reveal', false);
   r.style.borderColor = me.c;
 }
+// «كمّل أو اكتفِ»: 4 خانات بالكثير في الدور الواحد، وما فيه «كمّل» إذا ما بقى فخ في اللوحة (عشان ما يكنس فريق واحد اللوحة)
+const RUN_MAX = 4;
+const trapsLeft = () => boardOf().filter(x => !x.open && x.t === 'sub').length;
+const canPush = () => !!G.run && G.run.n < RUN_MAX && trapsLeft() > 0;
 // صندوق «كمّل أو اكتفِ»
 function runBox() {
-  const th = TH(), left = boardOf().filter(x => !x.open).length;
-  return `<div class="runbox"><span class="hint">${th.pot ? th.pot[1] + ' ' + th.pot[0] : 'المجموع'} (${G.run.n === 1 ? 'خانة وحدة' : G.run.n === 2 ? 'خانتين' : ar(G.run.n) + ' خانات'})</span><span class="potv">+${ar(G.run.pot)} ${unit()}</span>
-    <div class="row">${left ? `<button class="btn acc big" data-act="r-more">🎲 كمّل وافتح ثانية</button>` : ''}<button class="btn gold big" data-act="r-bank" data-primary>✋ اكتفِ وخذها<kbd>Enter</kbd></button></div>
-    <small class="hint">لو كمّلتوا وطلع لكم خصم، يطير اللي في ${th.pot ? th.pot[0] : 'الجرة'}!${left ? ` الباقي: ${ar(boardOf().filter(x => !x.open && HARM.includes(x.t)).length)} خانات ضارة من ${ar(left)}.` : ''}</small></div>`;
+  const th = TH(), left = boardOf().filter(x => !x.open).length, go = canPush(), tr = trapsLeft();
+  return `<div class="runbox"><span class="hint">${th.pot ? th.pot[1] + ' ' + th.pot[0] : 'المجموع'} (${cnt(G.run.n, 'cell')})</span><span class="potv">${pts(G.run.pot, '+')}</span>
+    <div class="row">${go ? `<button class="btn acc big" data-act="r-more">🎲 كمّل وافتح ثانية</button>` : ''}<button class="btn gold big" data-act="r-bank" data-primary>✋ اكتفِ وخذها<kbd>Enter</kbd></button></div>
+    <small class="hint">${go ? `لو كمّلتوا وطلع لكم خصم، يطير اللي في ${th.pot ? th.pot[0] : 'الجرة'}! باقي ${cnt(tr, 'trap')} في ${cnt(left, 'cell')}.` : G.run.n >= RUN_MAX ? `وصلتوا الحد: ${cnt(RUN_MAX, 'cell')} في الدور الواحد. خذوها وأنتم كسبانين!` : 'ما بقى فخ في اللوحة، خذوها والدور للي بعدكم.'}</small></div>`;
 }
 function runPrompt() {
   const r = overlay(`${artSrc(BRAND.pot) ? `<img class="pot-ico" src="${artSrc(BRAND.pot)}" alt="">` : `<div style="font-size:4rem;line-height:1">${TH().pot ? TH().pot[1] : '🎲'}</div>`}<h3>${esc(cur().n)}: كمّل أو اكتفِ؟</h3>${runBox()}`, 'reveal', false);
@@ -1748,10 +1764,20 @@ function bank() {
 function resolve() {
   closeOverlay();
   if (G.again) { G.again = false; return endPick(true); }
-  if (G.run && G.run.pot > 0 && !G.stopRun && boardOf().some(c => !c.open) && !G.forceOwn) return runPrompt();
+  if (canPush() && G.run.pot > 0 && !G.stopRun && !G.forceOwn) return runPrompt();
   bank(); endPick(false);
 }
+// اللي عليه الاختيار بعده في طابور التحدي أو الذهبية (المجمّد يفوته اختياره). ترجع false إذا خلص الطابور
+function nextQ() {
+  while (G.queue && G.queue.length) {
+    const i = G.queue.shift(), t = G.teams[i];
+    if (t.skip > 0) { t.skip--; toast(`❄️ ${t.n} يفوتهم هالاختيار`); continue; }
+    G.turn = i; return true;
+  }
+  G.queue = null; return false;
+}
 function endPick(stay) {
+  held = false;
   G.stopRun = false;
   const prev = G.turn;
   if (G.forceOwn) { G.forceOwn = false; G.ownPending = true; G.view = G.turn; }   // نفس الفريق يفتح من لوحته
@@ -1759,7 +1785,7 @@ function endPick(stay) {
     G.ownPending = false;
     if (!stay) {
       bank();
-      if (G.queue) { if (G.queue.length) G.turn = G.queue.shift(); else { G.queue = null; if (G.goldRound) { saveGame(); return finish(); } toast('🏆 خلصت اختيارات التحدي، جهّزوا التحدي الجاي'); } }
+      if (G.queue) { if (!nextQ()) { if (G.goldRound) { saveGame(); return finish(); } toast('🏆 خلصت اختيارات التحدي، جهّزوا التحدي الجاي'); } }
       else if (prefs.autoTurn) advanceTurn();
     }
     syncView();
@@ -1772,7 +1798,13 @@ function endPick(stay) {
 }
 function checkEnd() {
   const th = TH(); const all = th.perTeam ? G.boards.every(b => b.every(c => c.open)) : G.board.every(c => c.open);
-  if (all) { bank(); return setTimeout(() => finish(), 700); }
+  if (all) {
+    bank(); saveGame(); const g = G;
+    return setTimeout(() => {   // نتأكد إن ما أحد تراجع أو رجع للرئيسية خلال اللحظة
+      if (G !== g || G.over || ovEl || (th.perTeam ? G.boards.some(b => b.some(c => !c.open)) : G.board.some(c => !c.open))) return;
+      if (mod('gold') && !G.goldRound && !(G.goldMul > 1) && !th.design) goldDialog(true); else finish();
+    }, 700);
+  }
   if (th.perTeam && boardOf().every(c => c.open)) {
     if (G.kmode === 'others') { G.ownPending = false; syncView(); }
     else { const nx = G.boards.findIndex(b => b.some(c => !c.open)); if (nx >= 0) G.turn = G.view = nx; }
@@ -1815,7 +1847,7 @@ const R = {
     const html = applyHarm(p.tg, p.amt, p.kind, p.by);
     showResult(html + (self ? trapAfter(true) : ''));
   },
-  're-to'(el) { const i = +el.dataset.i, a = G.reflAmt || 0; G.reflAmt = 0; addTo(i, -a); cur().st.dealt += a; Snd.bad(); showResult(`<div class="eff bad">−${ar(a)} ${unit()} راحت على ${esc(G.teams[i].n)}</div>`); },
+  're-to'(el) { const i = +el.dataset.i, a = G.reflAmt || 0; G.reflAmt = 0; addTo(i, -a); cur().st.dealt += a; Snd.bad(); showResult(`<div class="eff bad">${pts(a, '−')} راحت على ${esc(G.teams[i].n)}</div>`); },
 };
 
 /* --- بطاقة التجميد: تنلعب بأي وقت من بطاقة الفريق --- */
@@ -1828,7 +1860,7 @@ function useCard(i, k) {
     const b = e.target.closest('[data-fz]'); if (!b) return;
     snap(); const j = +b.dataset.fz; t.cards.freeze = 0; G.teams[j].skip = (G.teams[j].skip || 0) + 1;
     closeOverlay(); Snd.freeze(); flash('rgba(160,220,255,.45)'); bigMsg('❄️ تجميد!', '#7fd3ff'); toast(`❄️ ${G.teams[j].n} يفوتهم دورهم الجاي`);
-    if (j === G.turn && !G.run) { advanceTurn(); syncView(); perkCheck(); }
+    if (j === G.turn && !G.run) { if (G.queue) { G.queue.unshift(j); if (!nextQ()) { if (G.goldRound) return finish(); } } else advanceTurn(); syncView(); perkCheck(); }
     saveGame(); TH().perTeam ? showGame() : (renderTeams(), renderBar());
   });
 }
@@ -1857,44 +1889,44 @@ function perkKeep(j) {
 }
 
 /* --- اللوحة الذهبية --- */
-function goldDialog() {
+function goldDialog(end) {   // end: خلصت الخانات، فالختام يجي لحاله
   const th = TH();
-  const how = th.lanes ? 'كل الجولات الجاية نقاطها ×٢.' : th.design ? 'كل الخانات الباقية في اللوحات قيمتها ×٢.' : `لوحة جديدة لمعة بقيم ×٢ وفيها «قلب الطاولة» 🔄 (تبدّلون نقاطكم مع الفريق اللي فوقكم). كل فريق ياخذ خانتين، والأخير يبدأ، وبعدها تنتهي اللعبة.`;
-  overlay(`<div style="font-size:4.5rem;line-height:1">✨</div><h3>اللوحة الذهبية</h3><p>${how}</p><div class="row"><button class="btn gold big" data-act="gold-go" data-primary>✨ يلا!<kbd>Enter</kbd></button><button class="btn ghost" data-close>مو الحين</button></div>`, 'reveal');
+  const how = th.lanes ? 'كل الجولات الجاية نقاطها ×2.' : th.design ? 'كل الخانات الباقية في اللوحات قيمتها ×2.' : `لوحة جديدة لمعة بقيم ×2 وفيها «قلب الطاولة» 🔄 (تبدّلون نقاطكم مع الفريق اللي فوقكم). كل فريق ياخذ خانتين، والأخير يبدأ، وبعدها تنتهي اللعبة.`;
+  overlay(`<div style="font-size:4.5rem;line-height:1">✨</div><h3>اللوحة الذهبية</h3><p>${how}</p><div class="row"><button class="btn gold big" data-act="gold-go" data-primary>✨ يلا!<kbd>Enter</kbd></button>${end ? '<button class="btn ghost" data-act="finish-ok">النتيجة بدونها</button>' : '<button class="btn ghost" data-close>مو الحين</button>'}</div>`, 'reveal', !end);
 }
 function startGold() {
-  closeOverlay(); snap(); bank(); G.dbl = null; const th = TH();
+  closeOverlay(); snap(); held = false; bank(); G.dbl = null; const th = TH();
   if (th.lanes || th.design) G.goldMul = 2;
   else {
     const n = Math.max(12, Math.min(24, G.teams.length * 3 + 4));
     const pool = deck(G.theme, Math.max(n, 24)).slice(0, n - 1).map(x => ({ ...x, v: x.v * 2, open: false, by: null }));
     G.board = shuffle([...pool, { e: '🔄', n: 'قلب الطاولة', t: 'swap', v: 0, txt: 'بدّلوا نقاطكم مع الفريق اللي فوقكم مباشرة!', art: 'swapG', open: false, by: null }]);
     const asc = G.teams.map((t, i) => i).sort((a, b) => G.teams[a].score - G.teams[b].score);
-    const q = [...asc, ...asc]; G.goldRound = true; G.turn = q.shift(); G.queue = q;
+    const q = [...asc, ...asc]; G.goldRound = true; G.queue = q; nextQ();
   }
   saveGame(); Snd.fanfare(); FX.burst(90, '✨', ['#ffd23f', '#fff3a8', '#ffb300', '#fff']); bigMsg('✨ اللوحة الذهبية', '#ffd23f'); showGame();
 }
 
 function finish() {
-  if (!G) return; bank(); G.over = true; saveGame(); closeOverlay(); document.body.classList.remove('gold');
+  if (!G) return; bank(); G.over = true; held = false; saveGame(); closeOverlay(); document.body.classList.remove('gold');
   const T = G.teams, order = T.map((t, i) => i).sort((a, b) => T[b].score - T[a].score), top = T[order[0]].score;
   const tie = order.filter(i => T[i].score === top).length > 1;
   const pod = [order[1], order[0], order[2]].filter(i => i != null);
   // الجوائز
-  const best = (f, min) => { let b = -1, bv = min - 1; T.forEach((t, i) => { const v = f(t, i); if (v > bv) { bv = v; b = i; } }); return b >= 0 && bv >= min ? [b, bv] : null; };
-  const fin = i => order.indexOf(i) + 1;
+  const best = (f, min) => { let b = -1, bv = min - 1; T.forEach((t, i) => { const v = f(t, i); if (v > bv) { bv = v; b = i; } }); if (b < 0 || bv < min) return null; const w = T.filter((t, i) => f(t, i) === bv); return [b, bv, w.length > 2 ? `${cnt(w.length, 'team')} بالتساوي` : w.map(t => esc(t.n)).join(' و')]; };
+  const fin = i => 1 + T.filter(t => t.score > T[i].score).length;   // المتعادلين ياخذون نفس المركز
   const AW = [
-    ['🔥', 'أطول سلسلة', best(t => t.st.maxStreak, 3), v => `${ar(v)} خانات زينة ورا بعض`],
-    ['🎲', 'أجرأ فريق', mod('push') ? best(t => t.st.maxRun, 3) : null, v => `${ar(v)} خانات في جرّة وحدة`],
+    ['🔥', 'أطول سلسلة', best(t => t.st.maxStreak, 3), v => `${cnt(v, 'cell')} زينة ورا بعض`],
+    ['🎲', 'أجرأ فريق', mod('push') ? best(t => t.st.maxRun, 3) : null, v => `${cnt(v, 'cell')} في دور واحد`],
     ['💥', 'أكبر ضربة', best(t => t.st.bestGain, 1), v => `+${ar(v)} مرة وحدة`],
-    ['🔄', 'أكبر قلبة', best((t, i) => (t.st.worst || 1) - fin(i), 1), v => `طلعوا ${ar(v)} مراكز`],
+    ['🔄', 'أكبر قلبة', best((t, i) => (t.st.worst || 1) - fin(i), 1), v => `طلعوا ${cnt(v, 'place')}`],
     ['🦹', 'أخطر فريق', best(t => t.st.dealt, 1), v => `ضربوا الفرق بـ ${ar(v)}`],
   ].filter(a => a[2]);
   const crownSrc = SVGA.items.crown;
   $('#end').innerHTML = `<img class="crown" src="${crownSrc}" alt=""><div class="end-title plate">${tie ? 'تعادل على التاج!' : `التاج لـ ${esc(T[order[0]].n)}`}</div>
-    <div class="podium">${pod.map(i => { const r = order.indexOf(i); return `<div class="pod" style="--tc:${T[i].c}">${embHTML(T[i], G.theme, 'e')}<span class="nm">${esc(T[i].n)}</span><span class="sc">${ar(T[i].score)}</span><div class="blk" style="height:${[8, 5.6, 3.8][r]}rem">${ar(r + 1)}</div></div>`; }).join('')}</div>
-    ${order.length > 3 ? `<div class="info" style="background:rgba(255,255,255,.88);border-radius:99px;padding:.3rem 1rem;font-weight:800">${order.slice(3).map((i, k) => `${ar(k + 4)}. ${esc(T[i].n)} (${ar(T[i].score)})`).join(' · ')}</div>` : ''}
-    ${AW.length ? `<div class="awards">${AW.map(([ic, nm, [i, v], d], k) => `<div class="award" style="--tc:${T[i].c};--i:${k}"><span class="ai">${ic}</span>${embHTML(T[i], G.theme, '')}<div><b>${nm}</b><small>${esc(T[i].n)} · ${d(v)}</small></div></div>`).join('')}</div>` : ''}
+    <div class="podium">${pod.map(i => { const r = fin(i) - 1; return `<div class="pod" style="--tc:${T[i].c}">${embHTML(T[i], G.theme, 'e')}<span class="nm">${esc(T[i].n)}</span><span class="sc">${ar(T[i].score)}</span><div class="blk" style="height:${[8, 5.6, 3.8][r]}rem">${ar(r + 1)}</div></div>`; }).join('')}</div>
+    ${order.length > 3 ? `<div class="info" style="background:rgba(255,255,255,.88);border-radius:99px;padding:.3rem 1rem;font-weight:800">${order.slice(3).map(i => `${ar(fin(i))}. ${esc(T[i].n)} (${ar(T[i].score)})`).join(' · ')}</div>` : ''}
+    ${AW.length ? `<div class="awards">${AW.map(([ic, nm, [i, v, who], d], k) => `<div class="award" style="--tc:${T[i].c};--i:${k}"><span class="ai">${ic}</span>${embHTML(T[i], G.theme, '')}<div><b>${nm}</b><small>${who} · ${d(v)}</small></div></div>`).join('')}</div>` : ''}
     <div class="row"><button class="btn acc big" data-act="again-same">🔁 لعبة جديدة</button><button class="btn ghost" data-act="to-home">🏠 الرئيسية</button><button class="btn ghost" data-act="back-board">↶ رجوع للوحة</button></div>`;
   show('end'); Snd.win(); FX.burst(90, '👑'); setTimeout(() => FX.burst(60), 900);
 }
@@ -1903,9 +1935,11 @@ function finish() {
    9) رايح جاي (مسارين بالترتيب)
    ========================================================================== */
 const ORD = ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس'];
+// النقاط على عدد الفرق: في الزيادة الأول ياخذ بعدد الفرق وكل مركز بعده أقل بنقطة، وفي النقصان الأول ما يخسر وكل مركز بعده يخسر نقطة زيادة
+const laneP = n => Array.from({ length: n }, (_, r) => n - r), laneM = n => Array.from({ length: n }, (_, r) => 0 - r);
 function renderLanes() {
   const th = TH(), cu = G.cur, mul = G.goldMul || 1;
-  const lane = (k, pts, col, title) => `<div class="lane" style="--lc:${col}"><h3>${title}${mul > 1 ? ' ×٢' : ''}</h3><div class="lt">${G.teams.map((t, i) => { const r = cu[k].indexOf(i); return `<button class="${r >= 0 ? 'ranked' : ''}" style="--tc:${t.c}" data-act="lane" data-k="${k}" data-i="${i}">${embHTML(t, G.theme, '')}${esc(t.n)}<span class="rk">${r >= 0 ? `<small>${ORD[r] || ar(r + 1)}</small> <b>${pts[r] != null ? (pts[r] > 0 ? '+' : '') + ar(pts[r] * mul) : ar(0)}</b>` : '—'}</span></button>`; }).join('')}</div></div>`;
+  const lane = (k, pts, col, title) => `<div class="lane" style="--lc:${col}"><h3>${title}${mul > 1 ? ' ×2' : ''}</h3><div class="lt">${G.teams.map((t, i) => { const r = cu[k].indexOf(i); return `<button class="${r >= 0 ? 'ranked' : ''}" style="--tc:${t.c}" data-act="lane" data-k="${k}" data-i="${i}">${embHTML(t, G.theme, '')}${esc(t.n)}<span class="rk">${r >= 0 ? `<small>${ORD[r] || ar(r + 1)}</small> <b>${pts[r] != null ? (pts[r] > 0 ? '+' : '') + ar(pts[r] * mul) : ar(0)}</b>` : '—'}</span></button>`; }).join('')}</div></div>`;
   $('#board-wrap').innerHTML = `<div style="display:flex;flex-direction:column;gap:1rem;align-items:center;width:100%;max-height:100%;overflow:auto">
     <div class="info" style="background:rgba(255,255,255,.9);border-radius:99px;padding:.3rem 1rem;font-weight:800">الجولة ${ar(G.rounds.length + 1)} · اضغط الفرق بترتيب وصولها في كل مسار (الضغطة الثانية تشيل الترتيب)</div>
     <div class="lanes">${lane('plus', th.plus, '#18a85a', '⬆️ مسار الزيادة')}${lane('minus', th.minus, '#e8342b', '⬇️ مسار النقصان')}</div>
@@ -1914,9 +1948,12 @@ function renderLanes() {
 }
 function laneClick(k, i) { const a = G.cur[k], j = a.indexOf(i); if (j >= 0) a.splice(j, 1); else a.push(i); Snd.pop(); saveGame(); renderLanes(); }
 function laneOk() {
-  const th = TH(), cu = G.cur, mul = G.goldMul || 1; if (!cu.plus.length && !cu.minus.length) return toast('رتّب الفرق في مسار واحد على الأقل');
+  const th = TH(), cu = G.cur, mul = G.goldMul || 1; if (!cu.plus.length && !cu.minus.length) return toast('رتّبوا الفرق في طريق واحد على الأقل');
+  const n = G.teams.length, P = laneP(n), M = laneM(n);
+  if (cu.minus.length && cu.minus.length < n - 1) return toast('رتّبوا كل الفرق في طريق النقصان، واللي ما وصل حطّوه آخر واحد');
   snap();
-  const d = G.teams.map((_, i) => { const a = cu.plus.indexOf(i), b = cu.minus.indexOf(i); return ((a >= 0 ? th.plus[a] ?? 0 : 0) + (b >= 0 ? th.minus[b] ?? th.minus[th.minus.length - 1] : 0)) * mul; });
+  if (cu.minus.length === n - 1) cu.minus.push(G.teams.findIndex((_, i) => !cu.minus.includes(i)));   // الباقي لحاله هو الأخير
+  const d = G.teams.map((_, i) => { const a = cu.plus.indexOf(i), b = cu.minus.indexOf(i); return ((a >= 0 ? P[a] : 0) + (b >= 0 ? M[b] : 0)) * mul; });
   d.forEach((x, i) => { if (x) addTo(i, x); });
   G.rounds.push(d); G.cur = { plus: [], minus: [] }; updateRanks(); saveGame(); renderTeams(); renderLanes(); Snd.good();
 }
@@ -1986,7 +2023,7 @@ function kdDesign(ti, inGame) {
     const codes = codesOf(ti);
     d.innerHTML = `<h3>🎨 لوحة ${esc(T[ti].n)} <small class="hint">(${ar(ti + 1)} من ${ar(T.length)})</small></h3>
       <p class="hint" style="margin:0;line-height:1.8">${KD.mode === 'others' ? 'هاللوحة بتفتحها الفرق الثانية، فالفريق يوزّع نقاطه ويحط فخاخه.' : 'هاللوحة يفتحها الفريق نفسه.'} اكتب في كل خانة:</p>
-      <div class="kd-legend"><span><code>٥٠</code> نقاط</span><span><code>غ٢٥</code> غرامة</span><span><code>ب</code> بيدق (ولا شي)</span><span><code>ح</code> امنعك تلعب</span><span><code>ح٢</code> امنع الفريق ٢</span><span><code>ف</code> افتح مربع من عندك</span><span><code>فاضي</code> فراغ</span></div>
+      <div class="kd-legend"><span><code>50</code> نقاط</span><span><code>غ25</code> غرامة</span><span><code>ب</code> بيدق (ولا شي)</span><span><code>ح</code> امنعك تلعب</span><span><code>ح2</code> امنع الفريق 2</span><span><code>ف</code> افتح مربع من عندك</span><span><code>فاضي</code> فراغ</span></div>
       <div class="row" style="justify-content:space-between"><span class="kd-budget" id="kd-b"></span>
         <div class="row"><button class="btn ghost" data-kd="rand">🎲 وزّع عشوائي</button><button class="btn ghost" data-kd="clear">🧹 مسح</button><button class="btn ghost" data-kd="hide">${hide ? '👁 أظهر القيم' : '🙈 أخفِ القيم'}</button></div></div>
       <div class="kd-grid" style="--kc:${n % 4 === 0 && n <= 16 ? 4 : 5}">${codes.map((r, j) => { const p = kdParse(r, T); return `<label class="kd-cell"><span>${ar(j + 1)}</span><input class="fld ${p.k === 'err' ? 'bad' : ''}" ${hide ? 'type="password"' : ''} data-j="${j}" value="${esc(r)}" maxlength="14" ${locked(ti, j) ? 'disabled title="انفتحت"' : ''} aria-label="خانة ${j + 1}"><b>${hide ? '' : kdLabel(p, T)}</b></label>`; }).join('')}</div>
@@ -2030,7 +2067,7 @@ function challenge() {
   const th = TH(), list = () => Store.get(CH_KEY, null) || th.challenges;
   clearInterval(chTimer);
   const d = overlay('', 'dlg');
-  let ch = null, order = [], edit = false;
+  let ch = null, order = [], edit = false, tt = '';   // tt: نص المؤقت الحالي
   const paint = () => {
     if (edit) {
       d.innerHTML = `<h3>✏️ التحديات</h3><p class="hint" style="margin:0">كل تحدي في سطر.</p><textarea class="fld" id="ch-txt" rows="8" style="font-size:1.1rem;line-height:1.8">${esc(list().join('\n'))}</textarea>
@@ -2038,23 +2075,23 @@ function challenge() {
       return;
     }
     if (ch == null) {
-      d.innerHTML = `<h3>🏆 تحدي إيموجي</h3><p class="hint" style="margin:0">اختاروا التحدي. بعده رتّبوا الفرق: الأول يفتح ${ar(th.rank[0])} خانة، والثاني ${ar(th.rank[1])}، والباقين ولا شي.</p>
+      d.innerHTML = `<h3>🏆 تحدي إيموجي</h3><p class="hint" style="margin:0">اختاروا التحدي. بعده رتّبوا الفرق: الأول يفتح ${cnt(th.rank[0], 'cell')}، والثاني ${cnt(th.rank[1], 'cell')}، والباقين ولا شي.</p>
         <div class="pick">${list().map((c, i) => `<button style="--tc:${th.color}" data-ch="pick" data-i="${i}">${esc(c)}</button>`).join('')}</div>
         <div class="row" style="justify-content:flex-start"><button class="btn ghost" data-ch="edit">✏️ تعديل التحديات</button><span style="flex:1"></span><button class="btn ghost" data-close>إغلاق</button></div>`;
       return;
     }
     const k = Math.max(...th.rank.map((r, i) => r ? i : -1)) + 1;   // كم مركز ياخذ خانات
-    d.innerHTML = `<div class="chal">${esc(list()[ch])}</div><div class="ch-time" id="ch-t"></div>
+    d.innerHTML = `<div class="chal">${esc(list()[ch])}</div><div class="ch-time" id="ch-t">${tt}</div>
       <div class="row">${[0, 30, 60, 90].map(s => `<button class="chip" data-ch="time" data-s="${s}">${s ? `⏱ ${ar(s)} ث` : 'بدون وقت'}</button>`).join('')}</div>
       <b>اضغطوا الفرق بترتيب الفوز:</b>
-      <div class="rank">${G.teams.map((t, i) => { const r = order.indexOf(i); return `<button style="--tc:${t.c}" class="${r >= 0 ? 'on' : ''}" data-ch="rank" data-i="${i}">${r >= 0 ? `<i>${ar(r + 1)}</i>` : ''}${esc(t.n)}${r >= 0 && th.rank[r] ? ` · ${ar(th.rank[r])} خانة` : ''}</button>`; }).join('')}</div>
+      <div class="rank">${G.teams.map((t, i) => { const r = order.indexOf(i); return `<button style="--tc:${t.c}" class="${r >= 0 ? 'on' : ''}" data-ch="rank" data-i="${i}">${r >= 0 ? `<i>${ar(r + 1)}</i>` : ''}${esc(t.n)}${r >= 0 && th.rank[r] ? ` · ${cnt(th.rank[r], 'cell')}` : ''}</button>`; }).join('')}</div>
       <div class="row"><button class="btn ghost" data-ch="list">→ تحدي ثاني</button><button class="btn acc big" data-ch="ok" ${order.length ? '' : 'disabled'}>✓ اعتمد الترتيب</button></div>
-      <p class="hint" style="margin:0">يكفي ترتّبون أول ${ar(k)}.</p>`;
+      <p class="hint" style="margin:0">${k === 2 ? 'يكفي ترتّبون الأول والثاني.' : `يكفي ترتّبون أول ${ar(k)}.`}</p>`;
   };
   paint();
   d.addEventListener('click', e => {
     const b = e.target.closest('[data-ch]'); if (!b) return; const a = b.dataset.ch;
-    if (a === 'pick') { ch = +b.dataset.i; order = []; }
+    if (a === 'pick') { ch = +b.dataset.i; order = []; tt = ''; }
     else if (a === 'list') { ch = null; clearInterval(chTimer); }
     else if (a === 'edit') edit = true;
     else if (a === 'back') edit = false;
@@ -2062,8 +2099,8 @@ function challenge() {
     else if (a === 'save') { const l = $('#ch-txt', d).value.split('\n').map(s => s.trim()).filter(Boolean); if (!l.length) return toast('اكتب تحدي واحد على الأقل'); Store.set(CH_KEY, l); edit = false; }
     else if (a === 'rank') { const i = +b.dataset.i, r = order.indexOf(i); r >= 0 ? order.splice(r, 1) : order.push(i); Snd.pop(); }
     else if (a === 'time') {
-      clearInterval(chTimer); let s = +b.dataset.s; const out = $('#ch-t', d); if (!s) { out.textContent = ''; return; }
-      out.textContent = ar(s); chTimer = setInterval(() => { s--; if (!d.isConnected) return clearInterval(chTimer); out.textContent = s > 0 ? ar(s) : '⏰ انتهى الوقت!'; if (s <= 5 && s > 0) Snd.pop(); if (s <= 0) { clearInterval(chTimer); Snd.bad(); } }, 1000);
+      clearInterval(chTimer); let s = +b.dataset.s; const put = x => { tt = x; const o = $('#ch-t', d); if (o) o.textContent = x; }; if (!s) { put(''); return; }
+      put(ar(s)); chTimer = setInterval(() => { s--; if (!d.isConnected) return clearInterval(chTimer); put(s > 0 ? ar(s) : '⏰ انتهى الوقت!'); if (s <= 5 && s > 0) Snd.pop(); if (s <= 0) { clearInterval(chTimer); Snd.bad(); } }, 1000);
       return;
     }
     else if (a === 'ok') {
@@ -2071,7 +2108,7 @@ function challenge() {
       clearInterval(chTimer); closeOverlay();
       if (!q.length) return toast('ما أحد ياخذ خانات بهالترتيب');
       snap(); bank(); G.dbl = null; G.turn = q.shift(); G.queue = q; saveGame(); renderTeams(); renderBar(); Snd.good();
-      return toast(`🏆 ${G.teams[G.turn].n} يبدأ ويفتح ${ar(th.rank[0])} خانة`);
+      return toast(`🏆 ${G.teams[G.turn].n} يبدأ ويفتح ${cnt(q.filter(x => x === G.turn).length + 1, 'cell')}`);
     }
     paint();
   });
@@ -2083,14 +2120,14 @@ function challenge() {
 function helpHTML() {
   return `<h3>❓ طريقة اللعب</h3>
   <div class="steps">
-    <div class="step"><div class="si">🙋</div><b>١. جاوبوا صح</b><small>من أي مسابقة أو سؤال من المقدّم</small></div>
-    <div class="step"><div class="si">🔢</div><b>٢. اختاروا خانة</b><small>المقدّم يضغطها أو يكتب رقمها ثم Enter</small></div>
-    <div class="step"><div class="si">🥁</div><b>٣. المفاجأة!</b><small>زيادة، خصم، ضربة لفريق، سرقة، حماية، تحدي…</small></div>
-    <div class="step"><div class="si">🍯</div><b>٤. كمّل أو اكتفِ</b><small>تجمعون في الجرة… والخصم يطيّرها</small></div>
-    <div class="step"><div class="si">🃏</div><b>٥. بطاقات القوى</b><small>🛡️ درع · 🔄 عكس · ❄️ تجميد</small></div>
+    <div class="step"><div class="si">🙋</div><b>1. جاوبوا صح</b><small>من أي مسابقة أو سؤال من المقدّم</small></div>
+    <div class="step"><div class="si">🔢</div><b>2. اختاروا خانة</b><small>المقدّم يضغطها أو يكتب رقمها ثم Enter</small></div>
+    <div class="step"><div class="si">🥁</div><b>3. المفاجأة!</b><small>زيادة، خصم، ضربة لفريق، سرقة، حماية، تحدي…</small></div>
+    <div class="step"><div class="si">🍯</div><b>4. كمّل أو اكتفِ</b><small>تجمعون في الجرة… والخصم يطيّرها</small></div>
+    <div class="step"><div class="si">🃏</div><b>5. بطاقات القوى</b><small>🛡️ درع · 🔄 عكس · ❄️ تجميد</small></div>
   </div>
   <ul class="help-list">
-    <li><b>🔥 السلسلة:</b> ٣ خانات زينة ورا بعض لنفس الفريق = بونص. <b>🎯 فرصة المتأخر:</b> الأخير (لو بعيد) يفتح خانتين ويختار وحدة. <b>✨ اللوحة الذهبية:</b> جولة أخيرة بقيم ×٢ وفيها «قلب الطاولة».</li>
+    <li><b>🔥 السلسلة:</b> 3 خانات زينة ورا بعض لنفس الفريق = بونص. <b>🎯 فرصة المتأخر:</b> الأخير (لو بعيد) يفتح خانتين ويختار وحدة. <b>✨ اللوحة الذهبية:</b> جولة أخيرة بقيم ×2 وفيها «قلب الطاولة».</li>
     <li>كل الإضافات تنطفي وتشتغل من شاشة الإعداد. الدرع والعكس يطلعون لحالهم لما ينضرب الفريق، والتجميد تضغطه من بطاقة الفريق فوق.</li>
     <li>اضغط على أي فريق فوق عشان تعطيه الدور، وزر + و − جنب النقاط للتعديل اليدوي. <kbd>N</kbd> الدور التالي · <kbd>U</kbd> تراجع · <kbd>F</kbd> ملء الشاشة · <kbd>M</kbd> الصوت.</li>
     <li>في «كراديس» كل فريق يصمّم لوحته قبل اللعب، والفريق اللي عليه الدور يفتح من لوحة فريق ثاني. في «إيموجي» زر «🏆 تحدي»: الأول يفتح خانتين والثاني خانة. وفي «رايح جاي» ترتّب الفرق في المسارين كل جولة.</li>
@@ -2103,12 +2140,12 @@ function helpHTML() {
    ========================================================================== */
 const applySound = () => $$('.snd-btn').forEach(b => { b.textContent = prefs.sound ? '🔊' : '🔇'; b.classList.toggle('off', !prefs.sound); });
 const toggleFS = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => { }); };
-function nextTurn() { if (!G || TH().lanes || busy) return; bank(); G.run = null; G.ownPending = false; G.queue = null; advanceTurn(); syncView(); perkCheck(); saveGame(); Snd.pop(); TH().perTeam ? showGame() : (renderTeams(), renderBoard(), renderBar()); }
+function nextTurn() { if (!G || TH().lanes || busy) return; snap(); bank(); G.run = null; G.ownPending = false; const q = !!G.queue; if (q && nextQ()) { /* الطابور ماشي */ } else if (q && G.goldRound) { saveGame(); return finish(); } else advanceTurn(); syncView(); perkCheck(); saveGame(); Snd.pop(); TH().perTeam ? showGame() : (renderTeams(), renderBoard(), renderBar()); }
 
 const ACT = {
   'to-home'() { renderHome(); },
   home() { closeOverlay(); renderHome(); },
-  resume() { const s = Store.get(GAME_KEY, null); if (!s) return; G = fixG(s); hist.length = 0; shown = G.teams.map(t => t.score); showGame(); Snd.pop(); if (G.run && G.run.pot > 0) runPrompt(); },
+  resume() { const s = Store.get(GAME_KEY, null); if (!s) return; G = fixG(s); held = false; hist.length = 0; shown = G.teams.map(t => t.score); if (G.over) return finish(); showGame(); Snd.pop(); if (G.run && G.run.pot > 0) runPrompt(); else if (!TH().lanes) checkEnd(); },
   help() { overlay(helpHTML(), 'dlg'); },
   sound() { prefs.sound = !prefs.sound; savePrefs(); applySound(); Snd.pop(); },
   fs: toggleFS,
@@ -2129,12 +2166,12 @@ const ACT = {
   'kd-set'(el) { const k = el.dataset.k; KD[k] = k === 'mode' ? el.dataset.v : +el.dataset.v; saveKD(); renderSetup(); Snd.pop(); },
   'kd-edit'() { kdDesign(G.view ?? G.turn, true); },
   challenge() { challenge(); },
-  gold() { goldDialog(); },
+  gold() { goldDialog(false); },
   'gold-go': startGold,
   'perk-keep'(el) { perkKeep(+el.dataset.i); },
   'perk-skip'() { cur().perkAt = G.picks + G.teams.length; G.dbl = null; saveGame(); renderTeams(); renderBoard(); renderBar(); },
   adj(el) { snap(); const i = +el.dataset.i, st = TH().step || 1; addTo(i, +el.dataset.d * st); updateRanks(); saveGame(); renderTeams(); Snd.pop(); },
-  undo() { if (!hist.length) return toast('ما فيه شي نتراجع عنه'); if (busy) return; closeOverlay(); PEND = null; G = hist.pop(); G.over = false; saveGame(); showGame(); toast('تم التراجع'); if (G.run && G.run.pot > 0) runPrompt(); },
+  undo() { if (!hist.length) return toast('ما فيه شي نتراجع عنه'); if (busy) return; closeOverlay(); PEND = null; G = hist.pop(); G.over = false; held = false; saveGame(); showGame(); toast('تم التراجع'); if (G.run && G.run.pot > 0) runPrompt(); },
   'next-turn': nextTurn,
   finish() { overlay(`<h3>نخلّص اللعبة؟</h3><p>تظهر النتيجة النهائية ومن ياخذ التاج.</p><div class="row"><button class="btn acc" data-act="finish-ok">نعم، النتيجة</button><button class="btn ghost" data-close>لا، كمّل</button></div>`, 'dlg'); },
   'finish-ok'() { finish(); },
@@ -2167,7 +2204,7 @@ addEventListener('keydown', e => {
   }
   if (scr === 'setup' && e.key === 'Enter') { e.preventDefault(); return ACT.start(); }
   if (scr !== 'game' || !G) return;
-  if (TH().lanes) { if (e.key === 'Enter') { e.preventDefault(); laneOk(); } return; }
+  if (TH().lanes) { if (e.code === 'KeyU') return ACT.undo(); if (e.key === 'Enter') { e.preventDefault(); laneOk(); } return; }
   if (e.code === 'KeyU') return ACT.undo();
   if (e.code === 'KeyN') return nextTurn();
   const m = /^(?:Digit|Numpad)(\d)$/.exec(e.code);
@@ -2194,7 +2231,7 @@ function tileHTML(c, i, label) {
     const v = c.v * (c.mul || 1), neg = c.t === 'sub' || c.t === 'hit', tag = v && c.t !== 'none' ? `${c.t === 'add' ? '+' : neg ? '−' : ''}${ar(v)}` : '';
     return `<button class="tile open cat-${catOf(c)}" style="--oc:${oc}" data-act="tile" data-i="${i}" aria-label="${esc(c.n)}" title="${esc(c.n)}${c.by != null && G.teams[c.by] ? ' — ' + esc(G.teams[c.by].n) : ''}"><span class="ph">${faceHTML(c)}</span>${tag ? `<span class="tag ${neg ? 'neg' : ''}">${tag}</span>` : ''}</button>`;
   }
-  if (G.dbl && G.dbl.first === i) return `<button class="tile open peek cat-${catOf(c)}" style="--oc:#7c4dff" data-act="tile" data-i="${i}"><span class="ph">${faceHTML(c)}</span><span class="tag" style="--tgc:#7c4dff">١</span></button>`;
+  if (G.dbl && G.dbl.first === i) return `<button class="tile open peek cat-${catOf(c)}" style="--oc:#7c4dff" data-act="tile" data-i="${i}"><span class="ph">${faceHTML(c)}</span><span class="tag" style="--tgc:#7c4dff">1</span></button>`;
   return `<button class="tile" style="--k:${i}" data-act="tile" data-i="${i}" aria-label="خانة ${label}"><span class="num">${label}</span></button>`;
 }
 
@@ -2203,7 +2240,7 @@ const wordmark = (cls = 'wm') => `<h1 class="${cls}" aria-label="${esc(BRAND.nam
 function renderHome() {
   G = null; setTheme(SOLO); applyBrand();
   const th = THEMES[SOLO], orbs = (BRAND.orbs || []).slice(0, 4), pos = [['2%', '6%', '21%'], ['77%', '4%', '19%'], ['-1%', '69%', '19%'], ['80%', '72%', '22%']];
-  const facts = th.lanes ? ['🏁 جولات سريعة', '👥 ٢–٦ فرق', '🙋 المقدّم يدير اللعب'] : th.design ? [`🎨 ${ar(KD.cells)} خانة يصمّمها كل فريق`, '👥 ٢–٦ فرق', '🙋 المقدّم يسأل'] : [`🔢 ${ar(Math.min(80, itemsOf(SOLO).reduce((s, x) => s + (+x.c || 0), 0)))} خانة`, '👥 ٢–٦ فرق', '🙋 المقدّم يسأل'];
+  const facts = th.lanes ? ['🏁 جولات سريعة', '👥 2–6 فرق', '🙋 المقدّم يدير اللعب'] : th.design ? [`🎨 ${ar(KD.cells)} خانة يصمّمها كل فريق`, '👥 2–6 فرق', '🙋 المقدّم يسأل'] : [`🔢 ${ar(Math.min(80, itemsOf(SOLO).reduce((s, x) => s + (+x.c || 0), 0)))} خانة`, '👥 2–6 فرق', '🙋 المقدّم يسأل'];
   const s = Store.get(GAME_KEY, null), canResume = s && !s.over && s.theme === SOLO;
   $('#home').innerHTML = `<div class="h-corner"><button class="ib snd-btn" data-act="sound" title="الصوت (M)" aria-label="الصوت">🔊</button><button class="ib" data-act="fs" title="ملء الشاشة (F)" aria-label="ملء الشاشة">⛶</button></div>
     <a class="h-store" href="../متجر الألعاب.html">🏪 كل الألعاب</a>
@@ -2243,11 +2280,11 @@ function applyBrand() {
 
 /* --- طريقة اللعب: خاصة بهذي اللعبة فقط --- */
 const lanesHow = () => {
-  const th = THEMES.lanes, s = artSrc;
+  const s = artSrc, nt = G ? G.teams.length : prefs.teamCount;
   return `<div class="ln-how">
-    <div><img src="${s('roadmark') || ''}" alt=""><b>١. كل فريق ينقسم نصفين</b>نصف الفريق في طريق الزيادة ونصفه في طريق النقصان، فكل فريق موجود في الطريقين.</div>
-    <div><img src="${s('finish') || ''}" alt=""><b>٢. سباق في الطريقين معاً</b>المقدّم يطلق التحدي: سؤال أو مهمة. أسرع مجموعة تنهي توصل أول. يصلح في الفصل أو قروبات الواتساب.</div>
-    <div><img src="${s('plus') || ''}" alt=""><b>٣. الترتيب يحدد النقاط</b>في الأخضر: الأول +${ar(th.plus[0])} والثاني +${ar(th.plus[1])} والثالث +${ar(th.plus[2])}. في الأحمر: الأول لا يخسر، والأخير يخسر ${ar(-th.minus[3])}.</div>
+    <div><img src="${s('roadmark') || ''}" alt=""><b>1. كل فريق ينقسم نصفين</b>نصف الفريق في طريق الزيادة ونصفه في طريق النقصان، فكل فريق موجود في الطريقين.</div>
+    <div><img src="${s('finish') || ''}" alt=""><b>2. سباق في الطريقين معاً</b>المقدّم يطلق التحدي: سؤال أو مهمة. أسرع مجموعة تنهي توصل أول. يصلح في الفصل أو قروبات الواتساب.</div>
+    <div><img src="${s('plus') || ''}" alt=""><b>3. الترتيب يحدد النقاط</b>مع ${cnt(nt, 'team')}، في الأخضر: الأول +${ar(nt)} وكل مركز بعده أقل بنقطة. في الأحمر: الأول ما يخسر، والأخير يخسر ${cnt(nt - 1, 'pt')}.</div>
   </div>`;
 };
 function helpHTML() {
@@ -2256,14 +2293,14 @@ function helpHTML() {
   const pot = th.pot ? th.pot[0] : 'الجرة', potI = artSrc(BRAND.pot);
   return `<h3>❓ طريقة اللعب: ${th.name}</h3>
   <div class="steps">
-    <div class="step"><div class="si">🙋</div><b>١. جاوبوا صح</b><small>سؤال من المقدّم أو من أي مسابقة ثانية</small></div>
-    <div class="step"><div class="si">🔢</div><b>٢. اختاروا خانة</b><small>المقدّم يضغطها أو يكتب رقمها ثم Enter</small></div>
-    <div class="step"><div class="si">🥁</div><b>٣. المفاجأة!</b><small>زيادة، خصم، ضربة لفريق، سرقة، حماية…</small></div>
-    ${th.design ? `<div class="step"><div class="si">🎨</div><b>٤. صمّم لوحتك</b><small>كل فريق يخبّي نقاطه وفخاخه لغيره</small></div>` : `<div class="step"><div class="si">${potI ? `<img src="${potI}" alt="" style="height:2.8rem">` : '🎲'}</div><b>٤. كمّل أو اكتفِ</b><small>تجمعون في ${esc(pot)}… والخصم يطيّرها</small></div>`}
-    <div class="step"><div class="si">🃏</div><b>٥. بطاقات القوى</b><small>🛡️ درع · 🔄 عكس · ❄️ تجميد</small></div>
+    <div class="step"><div class="si">🙋</div><b>1. جاوبوا صح</b><small>سؤال من المقدّم أو من أي مسابقة ثانية</small></div>
+    <div class="step"><div class="si">🔢</div><b>2. اختاروا خانة</b><small>المقدّم يضغطها أو يكتب رقمها ثم Enter</small></div>
+    <div class="step"><div class="si">🥁</div><b>3. المفاجأة!</b><small>زيادة، خصم، ضربة لفريق، سرقة، حماية…</small></div>
+    ${th.design ? `<div class="step"><div class="si">🎨</div><b>4. صمّم لوحتك</b><small>كل فريق يخبّي نقاطه وفخاخه لغيره</small></div>` : `<div class="step"><div class="si">${potI ? `<img src="${potI}" alt="" style="height:2.8rem">` : '🎲'}</div><b>4. كمّل أو اكتفِ</b><small>تجمعون في ${esc(pot)}… والخصم يطيّرها</small></div>`}
+    <div class="step"><div class="si">🃏</div><b>5. بطاقات القوى</b><small>🛡️ درع · 🔄 عكس · ❄️ تجميد</small></div>
   </div>
   <ul class="help-list">
-    <li><b>🔥 السلسلة:</b> ٣ خانات زينة ورا بعض لنفس الفريق = بونص. <b>🎯 فرصة المتأخر:</b> الأخير (لو بعيد) يفتح خانتين ويختار وحدة. <b>✨ اللوحة الذهبية:</b> جولة أخيرة بقيم ×٢ وفيها «قلب الطاولة».</li>
+    <li><b>🔥 السلسلة:</b> 3 خانات زينة ورا بعض لنفس الفريق = بونص. <b>🎯 فرصة المتأخر:</b> الأخير (لو بعيد) يفتح خانتين ويختار وحدة. <b>✨ اللوحة الذهبية:</b> جولة أخيرة بقيم ×2 وفيها «قلب الطاولة».</li>
     <li>كل الإضافات تنطفي وتشتغل من شاشة الإعداد. الدرع والعكس يطلعون لحالهم لما ينضرب الفريق، والتجميد تضغطه من بطاقة الفريق فوق.</li>
     <li>اضغط على أي فريق فوق عشان تعطيه الدور، وزر + و − جنب النقاط للتعديل اليدوي. <kbd>N</kbd> الدور التالي · <kbd>U</kbd> تراجع · <kbd>F</kbd> ملء الشاشة · <kbd>M</kbd> الصوت.</li>
     ${th.design ? '<li>كل فريق يصمّم لوحته قبل اللعب، والفريق اللي عليه الدور يفتح من لوحة فريق ثاني.</li>' : ''}${th.challenges ? '<li>زر «🏆 تحدي» بين الصناديق: الأول يفتح خانتين والثاني خانة.</li>' : ''}
@@ -2284,7 +2321,7 @@ function renderLanes() {
   const road = (k, pts, title, sub, sign) => {
     const val = r => (k === 'plus' ? (pts[r] ?? 0) : (pts[r] ?? pts[pts.length - 1])) * mul;
     const left = G.teams.map((t, i) => [t, i]).filter(([, i]) => !cu[k].includes(i));
-    return `<section class="road ${k}"><header><img src="${artSrc(sign)}" alt=""><div><b>${title}${mul > 1 ? ' ×٢' : ''}</b><small>${sub}</small></div></header>
+    return `<section class="road ${k}"><header><img src="${artSrc(sign)}" alt=""><div><b>${title}${mul > 1 ? ' ×2' : ''}</b><small>${sub}</small></div></header>
       <div class="cap">🏁 خط النهاية: كل مركز وقيمته</div>
       <div class="ln-slots" style="--n:${n}">${Array.from({ length: n }, (_, r) => { const v = val(r), i = cu[k][r], t = i != null ? G.teams[i] : null, cls = v > 0 ? 'up' : v < 0 ? 'down' : 'zero';
         return t ? `<button class="slot filled ${cls}" style="--tc:${t.c}" data-act="lane" data-k="${k}" data-i="${i}" title="اضغط لترجيعه"><span class="rk">${ORD[r] || ar(r + 1)}</span><img src="${carSrc(t.c)}" alt=""><span class="pts">${fmt(v)}</span><span class="who">${esc(t.n)}</span></button>`
@@ -2295,7 +2332,7 @@ function renderLanes() {
   };
   $('#board-wrap').innerHTML = `<div class="ln-wrap">
     <div class="ln-idea"><span><b>الجولة ${ar(G.rounds.length + 1)}</b>كل فريق نصفين: نصف في الأخضر ونصف في الأحمر، والمقدّم يطلق التحدي في الطريقين معاً</span></div>
-    <div class="ln-roads">${road('plus', th.plus, 'طريق الزيادة', 'كل ما وصلتوا أول كسبتوا أكثر', 'plus')}${road('minus', th.minus, 'طريق النقصان', 'الأول ينجو، والأخير يخسر أكثر', 'minus')}</div>
+    <div class="ln-roads">${road('plus', laneP(n), 'طريق الزيادة', 'كل ما وصلتوا أول كسبتوا أكثر', 'plus')}${road('minus', laneM(n), 'طريق النقصان', 'الأول ينجو، والأخير يخسر أكثر', 'minus')}</div>
     ${G.rounds.length ? `<div class="ln-hist">${G.rounds.slice(-4).map((r, k) => `<span class="r"><i>جولة ${ar(G.rounds.length - Math.min(4, G.rounds.length) + k + 1)}</i>${r.map((d, i) => `<b style="color:${G.teams[i].c}">${fmt(d)}</b>`).join('')}</span>`).join('')}</div>` : ''}
   </div>`;
   $('#bar').innerHTML = `<button class="btn acc big" data-act="lane-ok">✓ اعتمد الجولة<kbd>Enter</kbd></button><button class="btn ghost" data-act="lane-clear">مسح الترتيب</button>${mod('gold') && !(G.goldMul > 1) ? '<button class="btn gold" data-act="gold">✨ الجولات الذهبية</button>' : ''}<button class="btn ghost" data-act="finish">🏁 إنهاء</button>`;
@@ -2312,7 +2349,7 @@ applySound(); renderHome();
    - الخطوات إما HTML يُعاد رسمه (html) أو عناصر ثابتة تنبني مرة وحدة (build). */
 window.WZK = (() => {
   const TIER = { 3: 'يغيّر اللعبة كلها', 2: 'يغيّر الإيقاع', 1: 'لمسات وتفاصيل' };
-  const AR = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+  const AR = n => String(n);
   const dots = n => `<i class="wzk-dots">${[1, 2, 3].map(k => `<i class="${k <= n ? 'on' : ''}"></i>`).join('')}</i>`;
   const band = (n, t) => `<span class="wzk-band b${n}">${dots(n)}${t || TIER[n]}</span>`;
   const card = (tier, title, body, o = {}) => `<section class="wzk-card t${tier} ${o.cls || ''}" ${o.attr || ''}>${band(tier, o.band)}<header class="wzk-ch"><h3 class="wzk-h t${tier}">${title}</h3>${o.side ? `<span class="sp"></span>${o.side}` : ''}</header>${o.hint ? `<p class="wzk-hint">${o.hint}</p>` : ''}${body}</section>`;
@@ -2466,8 +2503,8 @@ window.WZK = (() => {
   return { mount, render, go, reset, band, card, dots, AR, embPop, closePop, openAdmin, closeAdmin, embStyleFor, setEmb, get step() { return step; }, get atLast() { return !C || step >= last(); }, get on() { return !!C; } };
 })();
 
-/* لوحات المفاجآت (٨ لوحات، محرك واحد) — الإعداد على خطوات (ui-wizard v1، 2026-11-25).
-   renderSetup الأصلي يبني كل شيء في #setup-body (مخفي)، وبعده نوزّع قطعه على ٣ خطوات. ولا منطق تغيّر. */
+/* لوحات المفاجآت (8 لوحات، محرك واحد) — الإعداد على خطوات (ui-wizard v1، 2026-11-25).
+   renderSetup الأصلي يبني كل شيء في #setup-body (مخفي)، وبعده نوزّع قطعه على 3 خطوات. ولا منطق تغيّر. */
 (() => {
   const q = (s, r = document) => r.querySelector(s);
   const mk = (tier, title, hint, nodes, cls = '') => { const w = document.createElement('div'); w.innerHTML = WZK.card(tier, title, '<div class="bd-in"></div>', { hint, cls }); const c = w.firstElementChild, b = c.querySelector('.bd-in'); nodes.filter(Boolean).forEach(n => b.append(n)); return c; };
@@ -2475,10 +2512,14 @@ window.WZK = (() => {
   let sum, go, back, adminHTML = '', mounted = false;
   const pane = i => q(`#setup .wzk-pane[data-wzk="${i}"]`);
   const th = () => THEMES[prefs.theme] || {};
-  const STEPS = [
+  const LN = !!THEMES[SOLO].lanes;   // رايح جاي ما فيها خانات: خطوتين تكفي
+  const STEPS = LN ? [
+    { name: 'اللعبة', sub: () => prefs.mods.gold ? 'مع الجولات الذهبية' : 'سباق الطريقين' },
+    { name: 'الفرق', sub: () => cnt(prefs.teamCount, 'team') },
+  ] : [
     { name: 'اللعبة', sub: () => { const m = PLAY_MODES.find(x => x[0] === prefs.mode); return `${m ? m[2] : 'مخصص'}${th().lanes ? '' : ' · ' + ((SIZES.find(x => x[0] === sizeKey(prefs.theme)) || [0, ''])[1] || '')}`; } },
-    { name: th().lanes ? 'الإضافات' : 'الخانات والإضافات', sub: () => `${MODS.filter(([m]) => modOK(prefs.theme, m) && prefs.mods[m]).length} إضافات` },
-    { name: 'الفرق', sub: () => `${prefs.teamCount} فرق` },
+    { name: th().lanes ? 'الإضافات' : 'الخانات والإضافات', sub: () => cnt(MODS.filter(([m]) => modOK(prefs.theme, m) && prefs.mods[m]).length, 'extra') },
+    { name: 'الفرق', sub: () => cnt(prefs.teamCount, 'team') },
   ];
   function mount() {
     const S = q('#setup');
@@ -2494,23 +2535,23 @@ window.WZK = (() => {
     const cards = [...B.children].filter(n => n.classList.contains('card') && n.tagName !== 'DETAILS');
     const [modes, teams, size] = cards, more = q('details[data-more="1"] .more-in', B), adm = q('details[data-more="2"] .more-in', B);
     q('#setup .bd-brand').replaceChildren(...[q('.plate', B)].filter(Boolean));
-    // ١) اللعبة
+    // 1) اللعبة
     const p0 = pane(0); p0.replaceChildren();
-    p0.append(mk(3, 'نمط اللعب', 'كل نمط يشغّل مجموعة إضافات جاهزة؛ تقدرون تغيّرونها في الخطوة الثانية.', kids(modes)));
+    if (!LN) p0.append(mk(3, 'نمط اللعب', 'كل نمط يشغّل مجموعة إضافات جاهزة؛ تقدرون تغيّرونها في الخطوة الثانية.', kids(modes)));
     if (size) { const sk = kids(size), hr = size.children[0] && size.children[0].querySelector('.row'); if (hr && hr.querySelector('button')) sk.unshift(hr);
       p0.append(mk(3, th().lanes ? 'الفكرة' : 'حجم اللعبة', th().lanes ? '' : th().design ? 'عدد خانات لوحة كل فريق.' : 'عدد الخانات على اللوحة يحدد طول اللعبة.', sk, 'bd-size')); }
-    // ٢) الخانات والإضافات
-    const p1 = pane(1); p1.replaceChildren();
+    // 2) الخانات والإضافات
+    const p1 = LN ? p0 : pane(1); if (!LN) p1.replaceChildren();
     const parts = more ? [...more.children] : [];
     const pct = parts.find(n => n.querySelector && n.querySelector('.pgrid')), mods = parts.find(n => n.querySelector && n.querySelector('.mods'));
     const rest = parts.filter(n => n !== pct && n !== mods);
     if (pct) p1.append(mk(2, 'ما وراء الخانات', 'كل خانة تنسحب بالحظ حسب نسبتها، والجائزة الكبرى مضمونة.', [...pct.children].slice(1)));
     const row = document.createElement('div'); row.className = 'wzk-row'; row.style.setProperty('--cols', rest.length ? 'minmax(0,2.3fr) minmax(0,1fr)' : '1fr');
-    if (mods) row.append(mk(2, 'الإضافات', 'النمط يشغّلها لك، وتقدر تغيّرها.', [...mods.children].slice(1)));
+    if (mods) row.append(mk(2, LN ? 'إضافة للختام' : 'الإضافات', LN ? '' : 'النمط يشغّلها لك، وتقدر تغيّرها.', [...mods.children].slice(1)));
     if (rest.length) row.append(mk(1, 'تفاصيل اللعب', '', rest, 'bd-rest'));
     p1.append(row);
-    // ٣) الفرق
-    const p2 = pane(2); p2.replaceChildren();
+    // 3) الفرق
+    const p2 = pane(LN ? 1 : 2); p2.replaceChildren();
     if (teams) { const head = teams.children[0], step = head && head.querySelector('.row'); const c = mk(3, 'الفرق', 'اضغطوا الشعار لاختيار شعار ولون كل فريق، واكتبوا الاسم.', kids(teams), 'bd-teams'); if (step) c.querySelector('.wzk-ch').append(Object.assign(document.createElement('span'), { className: 'sp' }), step); p2.append(c); }
     adminHTML = adm ? '<h2>للمشرف</h2>' + adm.innerHTML : '';
     const s = q('.startbar .sum', B); sum.textContent = s ? s.textContent : '';
@@ -2970,9 +3011,11 @@ body.sk .reveal .art::before{background-image:url("${SKA.rays}")!important}`;
   Element.prototype.animate = function (k, o) { const a = _animate.call(this, k, o); const l = AN.get(this); if (l) l.push(a); else AN.set(this, [a]); return a; };
   // نبضة النقاط بدون قراءة offsetWidth (كانت تجبر حساب الصفحة كلها وسط فتح الخانة)
   // قياس اللوحة فقط إذا تغيّر حجمها أو شكلها (القياس يجبر حساب الصفحة)
-  const _fit = fitBoard; let fitKey = '';
-  const fk = () => { const bd = $('#bd'); return [G.theme, boardOf().length, layoutOf(), innerWidth, innerHeight, G.teams.length, bd && bd.style.getPropertyValue('--ts') ? 1 : 0].join('|'); };
-  fitBoard = function () { if (!G) return _fit(); if (fk() === fitKey) return; _fit(); fitKey = fk(); };
+  const _fit = fitBoard; let fitKey = '', wrapH = 0;
+  const fk = () => { const bd = $('#bd'); return [G.theme, boardOf().length, layoutOf(), innerWidth, innerHeight, G.teams.length, wrapH, bd && bd.style.getPropertyValue('--ts') ? 1 : 0].join('|'); };
+  fitBoard = function () { if (!G || TH().lanes) return _fit(); if (fk() === fitKey) return; _fit(); fitKey = fk(); };
+  // إذا تغيّر ارتفاع مكان اللوحة (شريط الأزرار أو بطاقات الفرق كبرت) نقيس من جديد، بدون إجبار حساب الصفحة
+  if (window.ResizeObserver) new ResizeObserver(es => { const h = Math.round(es[es.length - 1].contentRect.height); if (h === wrapH) return; wrapH = h; if (G && h && !TH().lanes) fitBoard(); }).observe($('#board-wrap'));
   if (typeof floatNum === 'function') { const _fn = floatNum; floatNum = (i, d) => requestAnimationFrame(() => _fn(i, d)); }
   bump = function (i, bad) { const el = $(`.tm[data-i="${i}"]`); if (!el) return; el.classList.remove('bump', 'hurt'); requestAnimationFrame(() => el.classList.add(bad ? 'hurt' : 'bump')); };
   const D = Object.getOwnPropertyDescriptor(Element.prototype, 'innerHTML');
@@ -3145,9 +3188,9 @@ body.sk .reveal .art::before{background-image:url("${SKA.rays}")!important}`;
     if (B.classList.contains('sk-tiles')) ['--tile', '--tile2', '--tile3', '--tile4'].forEach(v => st.removeProperty(v)); // صور الخانات القديمة (مو مستخدمة) تثقّل كل عنصر
     const th = THEMES[SOLO];
     const n = th.lanes ? 0 : Math.min(80, (itemsOf(SOLO) || []).reduce((s, x) => s + (+x.c || 0), 0));
-    const facts = th.lanes ? [['flag', 'جولات سريعة'], ['users', '٢–٦ فرق'], ['mic', 'المقدّم يدير اللعب']]
-      : th.design ? [['pencil', `${ar(KD.cells)} خانة يصمّمها كل فريق`], ['users', '٢–٦ فرق'], ['mic', 'المقدّم يسأل']]
-      : [['hash', `${ar(n)} خانة`], ['users', '٢–٦ فرق'], ['mic', 'المقدّم يسأل']];
+    const facts = th.lanes ? [['flag', 'جولات سريعة'], ['users', 'من 2 إلى 6 فرق'], ['mic', 'المقدّم يدير اللعب']]
+      : th.design ? [['pencil', `${ar(KD.cells)} خانة يصمّمها كل فريق`], ['users', 'من 2 إلى 6 فرق'], ['mic', 'المقدّم يسأل']]
+      : [['hash', cnt(n, 'cell')], ['users', 'من 2 إلى 6 فرق'], ['mic', 'المقدّم يسأل']];
     const s = Store.get(GAME_KEY, null), canResume = s && !s.over && s.theme === SOLO;
     const orbs = (SKA.orbs || []).filter(k => SVGA.items[k]).slice(0, 4);
     $('#home').innerHTML = `<div class="sk-topbar"><button class="ib snd-btn" data-act="sound" title="الصوت (M)" aria-label="الصوت">🔊</button><button class="ib" data-act="fs" title="ملء الشاشة (F)" aria-label="ملء الشاشة">⛶</button>${SKmotBtn()}<span class="sp"></span><a class="sk-pill" href="../متجر الألعاب.html"><i class="ic ic-grid"></i>كل الألعاب</a></div>
@@ -3156,7 +3199,7 @@ body.sk .reveal .art::before{background-image:url("${SKA.rays}")!important}`;
           <h1 class="sk-title"><img src="${SKA.title}" alt="${esc(BRAND.name)}"></h1>
           <p class="sk-tag">${esc(BRAND.tagline)}</p>
           <div class="sk-facts">${facts.map(([i, t]) => `<span><i class="ic ic-${i}"></i>${t}</span>`).join('')}</div>
-          <div class="sk-acts">${canResume ? `<button class="btn sk-gold big" data-act="resume"><i class="ic ic-play"></i>كمّل اللعبة</button><button class="btn sk-glass big" data-act="to-setup">لعبة جديدة</button>` : `<button class="btn sk-gold big sk-play" data-act="to-setup">يلا نلعب<kbd>Enter</kbd></button>`}<button class="btn sk-glass" data-act="help"><i class="ic ic-help"></i>طريقة اللعب</button></div>
+          <div class="sk-acts">${canResume ? `<button class="btn sk-gold big" data-act="resume"><i class="ic ic-play"></i>كمّل اللعبة</button><button class="btn sk-glass big" data-act="to-setup">لعبة جديدة</button>` : `<button class="btn sk-gold big sk-play" data-act="to-setup">يلا نلعب<kbd>Enter</kbd></button>${s && s.over && s.theme === SOLO ? '<button class="btn sk-glass" data-act="resume"><i class="ic ic-trophy"></i>آخر نتيجة</button>' : ''}`}<button class="btn sk-glass" data-act="help"><i class="ic ic-help"></i>طريقة اللعب</button></div>
         </div>
         <div class="sk-art"><div class="sk-halo"></div><img class="sk-hero" src="${SKA.hero}" alt="" draggable="false">${orbs.map((k, i) => `<img class="sk-orb o${i}" src="${SVGA.items[k]}" alt="" draggable="false">`).join('')}</div>
       </div>`;
@@ -3308,7 +3351,7 @@ body.sk .reveal .art::before{background-image:url("${SKA.rays}")!important}`;
 /* ردّات الفعل المشتركة v1 (2026-11-10) — سجل التعديلات اللاحقة، بند 4:
    - صح: نجوم من مكان الضغطة + توهّج ذهبي/أخضر على أطراف الشاشة · خطأ: اهتزاز خفيف للزر المضغوط + طرف أحمر
    - فوز: توهّج ذهبي أطول · عملات/مكافأة: لمعة صغيرة
-   - الدور ينتقل: بطاقة الفريق تكبر وتلمع · النقاط تتغير: رقم (+٣ / −٥) يطير فوق البطاقة
+   - الدور ينتقل: بطاقة الفريق تكبر وتلمع · النقاط تتغير: رقم (+3 / −5) يطير فوق البطاقة
    - الأزرار: ضغطة ترتد + صوت نقرة خفيف موحّد · الشاشات: تظهر بنعومة بدل القفز
    نلتقط الأحداث من أصوات اللعبة نفسها (Snd/SND… بالمعنى) ومن تغيّر بطاقات الفرق — بدون لمس محرك كل لعبة. */
 (() => {
@@ -3493,5 +3536,39 @@ body.sk .reveal .art::before{background-image:url("${SKA.rays}")!important}`;
 
 </script>
 <!-- /skin-2.5d v1 -->
+<style id="fix-2026-12-28">
+/* الخطوة الثانية في الإعداد بدون تمرير على شاشات 768 و720 */
+@media (min-width:761px) and (max-height:900px){
+  #setup .wzk-main{padding:1.35em 1.6em .5em}
+  #setup .wzk-main .wzk-pane{gap:1.2em}
+  #setup .wzk-row{gap:1.1em}
+  #setup .wzk-card{padding:.85em 1.1em .7em}
+  #setup .wzk-hint{margin:0 0 .4em}
+  #setup .wzk-frame .pgrid{grid-template-columns:repeat(6,minmax(0,1fr));gap:.4em}
+  #setup .wzk-frame .pgrid .pr{padding:.3em .5em;gap:.15em .4em}
+  #setup .wzk-frame .pgrid .pr input{min-height:1.6rem;padding:.1em .3em}
+  #setup .wzk-frame .mod{padding:.4em .6em;align-items:center}
+  #setup .wzk-frame .mod small{line-height:1.25}
+  #setup .bd-rest .bd-in>.row{gap:.35em;margin-bottom:.25em}
+}
+@media (min-width:761px) and (max-width:1100px) and (max-height:900px){
+  #setup .wzk-frame .pgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+/* أسماء الفرق الطويلة: سطرين بدل القص */
+.tm .nm{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.15;overflow-wrap:normal;word-break:normal}
+.slot .who{-webkit-line-clamp:2}
+.ln-car span{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.1;text-align:center}
+/* 5 أو 6 فرق على شاشة ضيقة: الشعار والنقاط أصغر عشان يبان الاسم كامل */
+@media (min-width:761px) and (max-width:1300px){
+  .teams:has(.tm:nth-child(5)){gap:.4rem;padding-inline:.5rem}
+  .teams:has(.tm:nth-child(5)) .tm{gap:.25rem;padding:.3rem .35rem}
+  .teams:has(.tm:nth-child(5)) .tm .emb{width:2rem}
+  .teams:has(.tm:nth-child(5)) .tm .nm{font-size:.78rem}
+  .teams:has(.tm:nth-child(5)) .tm .sc{font-size:1.45rem;min-width:1.5ch}
+  .teams:has(.tm:nth-child(5)) .pc{width:1.3rem;height:1.6rem}
+  .ln-start:has(.ln-car:nth-child(5)) .ln-car,.ln-slots:has(.slot:nth-child(5)) .slot .who{font-size:.68rem}
+  .ln-start:has(.ln-car:nth-child(5)) .ln-car span,.ln-slots:has(.slot:nth-child(5)) .slot .who{-webkit-line-clamp:3}
+}
+</style>
 </body>
 </html>

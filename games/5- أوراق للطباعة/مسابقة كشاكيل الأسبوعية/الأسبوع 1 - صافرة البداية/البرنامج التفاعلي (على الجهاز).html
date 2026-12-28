@@ -220,9 +220,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-of
     <p class="kicker">فقرة صافرة البداية — المرحلة المتوسطة</p>
 
     <div class="rules">
-      <div class="rule"><span class="e">🏁</span><b>١. المتاهة</b><small>وصّلوا البطل للشوكولاتة والجائزة</small></div>
-      <div class="rule"><span class="e">🔍</span><b>٢. صيد الكلمات</b><small>طلّعوا 10 كلمات مخبّاة في الشبكة</small></div>
-      <div class="rule"><span class="e">🔐</span><b>٣. كلمة السر</b><small>رتّبوا الحروف الباقية وافتحوا الصندوق</small></div>
+      <div class="rule"><span class="e">🏁</span><b>1. المتاهة</b><small>وصّلوا البطل للشوكولاتة والجائزة</small></div>
+      <div class="rule"><span class="e">🔍</span><b>2. صيد الكلمات</b><small>طلّعوا 10 كلمات مخبّاة في الشبكة</small></div>
+      <div class="rule"><span class="e">🔐</span><b>3. كلمة السر</b><small>رتّبوا الحروف الباقية وافتحوا الصندوق</small></div>
     </div>
     <div class="notes">
       <span class="pill">⏱ الأسرع يفوز</span>
@@ -513,7 +513,7 @@ const Maze = (() => {
     s += `</g><g id="starsG"></g>`;
     const gx = X(M.goal[0]) + C / 2;
     s += `<g transform="translate(${gx - 17},1.5) scale(.95)"><rect x="0" y="0" width="14" height="20" rx="1.5" fill="#6b3a1f" stroke="#14213d" stroke-width="1"/>${[0, 1, 2].map(r => [0, 1].map(c => `<rect x="${1.6 + c * 5.6}" y="${1.6 + r * 4.6}" width="4.6" height="3.6" rx=".6" fill="#8a4e2b"/>`).join('')).join('')}<rect x="-0.6" y="14" width="15.2" height="6.6" rx="1" fill="#2e5bff" stroke="#14213d" stroke-width="1"/><text x="7" y="18.9" font-size="3.6" font-family="Lalezar,Tajawal" text-anchor="middle" fill="#fff">شوكولا</text></g>`;
-    s += `<g transform="translate(${gx + 3.5},6) scale(.85)"><rect x="2.5" y="-2.5" width="26" height="14" rx="1.6" fill="#7fd39a" stroke="#14213d" stroke-width="1"/><rect x="0" y="0" width="26" height="14" rx="1.6" fill="#a8e6b9" stroke="#14213d" stroke-width="1"/><circle cx="13" cy="7" r="3.6" fill="#fff" stroke="#1f7a43" stroke-width=".8"/><text x="13" y="9" font-size="5.4" font-family="Tajawal" font-weight="800" text-anchor="middle" fill="#1f7a43">٥٠</text></g>`;
+    s += `<g transform="translate(${gx + 3.5},6) scale(.85)"><rect x="2.5" y="-2.5" width="26" height="14" rx="1.6" fill="#7fd39a" stroke="#14213d" stroke-width="1"/><rect x="0" y="0" width="26" height="14" rx="1.6" fill="#a8e6b9" stroke="#14213d" stroke-width="1"/><circle cx="13" cy="7" r="3.6" fill="#fff" stroke="#1f7a43" stroke-width=".8"/><text x="13" y="9" font-size="5.4" font-family="Tajawal" font-weight="800" text-anchor="middle" fill="#1f7a43">50</text></g>`;
     s += `<text x="${gx - 34}" y="15" font-family="Lalezar,Tajawal" font-size="9" fill="#fff" text-anchor="middle">الجائزة</text>`;
     s += `<text x="${X(M.start[0]) + C / 2 + 22}" y="${Y(H) + 20}" font-family="Lalezar,Tajawal" font-size="9" fill="#fff" text-anchor="middle">انطلق!</text>`;
     s += `<g id="player"><g transform="translate(-4.9,-5.9) scale(.49)">
@@ -805,5 +805,10 @@ $('#showBoard').onclick = openBoard; $('#finBoard').onclick = openBoard;
 $('#lbClose').onclick = () => $('#ovBoard').classList.remove('on');
 $('#lbClear').onclick = () => { if (confirm('مسح كل النتائج من هذا الجهاز؟')) { store.set('kk-board', []); openBoard(); } };
 </script>
+<script>(() => { let w = 0; const fit = () => { w = 0; if (innerWidth <= 900) return; document.querySelectorAll('#finish').forEach(b => { const p = b.querySelector('.final'); if (!p || !b.clientHeight) return; let z = 1; p.style.zoom = '';
+  while (z > .5 && (b.scrollHeight > b.clientHeight + 1 || p.getBoundingClientRect().height > b.clientHeight)) { z -= .02; p.style.zoom = z.toFixed(2); } }); };
+  const go = () => { if (!w) w = requestAnimationFrame(fit); };
+  new MutationObserver(go).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class'] });
+  addEventListener('resize', go); document.fonts && document.fonts.ready.then(go); })();</script>
 </body>
 </html>

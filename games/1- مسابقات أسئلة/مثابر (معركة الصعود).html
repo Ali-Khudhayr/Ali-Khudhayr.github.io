@@ -719,6 +719,12 @@ kbd{font:600 .62em var(--fn);background:rgba(0,0,0,.25);border:1px solid rgba(25
 .dr-h small{font-size:20px;color:var(--mut)}
 .dr-h .icbtn{width:46px;height:46px}
 .dr-body{flex:1;overflow:auto;padding:14px 18px 30px;display:flex;flex-direction:column;gap:14px;user-select:text}
+.dr-tabs{display:flex;gap:8px;padding:12px 18px 0}
+.dr-tabs button{flex:1;height:46px;border-radius:14px;background:rgba(0,0,0,.25);border:2px solid rgba(140,200,255,.2);color:#fff;font:700 18px var(--f)}
+.dr-tabs button.on{background:linear-gradient(180deg,#ffd15a,#e89b12);border-color:#ffe7a3;color:#3b2000}
+.dr-pages{display:flex;align-items:center;justify-content:center;gap:16px;padding:10px 18px 14px}
+.dr-pages .btn{height:44px;font-size:18px;padding:0 20px}
+.dr-pages b{font-size:22px;color:#ffe17a;direction:ltr}
 .dr-body section{padding:14px 16px;border-radius:16px;background:rgba(0,0,0,.2);border:1px solid rgba(140,200,255,.18)}
 .dr-body h4{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:700 19px var(--f);color:#ffd27a}
 .dr-body h4 .ic{width:22px;height:22px}
@@ -1150,7 +1156,8 @@ function compositionFor(size) {
   if (size === 25) return { q: 14, thief: 4, treasure: ['chest', 'big', 'tools'], challenge: shuffle(['minute', 'detect', 'build']).slice(0, 2), tool: ['shield', pick(['energy', 'time', 'comeback'])] };
   return { q: 20, thief: 6, treasure: ['chest', 'chest', 'big', 'tools'], challenge: ['minute', 'detect', 'build'], tool: ['shield', 'energy', pick(['time', 'comeback'])] };
 }
-const compText = (size) => { const c = compositionFor(size); return `${c.q} سؤالاً · ${c.thief} لصوص · ${c.treasure.length} كنوز · ${c.challenge.length} تحديات · ${c.tool.length} أدوات`; };
+const cntAr = (n, one, two, few, many) => (n === 1 ? one : n === 2 ? two : `${n} ${n < 11 ? few : many}`);
+const compText = (size) => { const c = compositionFor(size); return `${cntAr(c.q, 'سؤال واحد', 'سؤالان', 'أسئلة', 'سؤالًا')} · ${cntAr(c.thief, 'لص واحد', 'لصّان', 'لصوص', 'لصًّا')} · ${cntAr(c.treasure.length, 'كنز واحد', 'كنزان', 'كنوز', 'كنزًا')} · ${cntAr(c.challenge.length, 'تحدٍّ واحد', 'تحدّيان', 'تحديات', 'تحدّيًا')} · ${cntAr(c.tool.length, 'أداة واحدة', 'أداتان', 'أدوات', 'أداة')}`; };
 
 /* ══════════ الجلسة ══════════ */
 let G = null;          // حالة الجلسة (تُحفظ كاملة)
@@ -1384,7 +1391,7 @@ function wzStep1() {
   </section></div>`;
 }
 function wzBind1(b) {
-  b.querySelectorAll('[data-size]').forEach((x) => (x.onclick = () => { Snd.click(); CFG.size = +x.dataset.size; saveCfg(); wzRender(); }));
+  b.querySelectorAll('[data-size]').forEach((x) => (x.onclick = () => { Snd.click(); CFG.size = +x.dataset.size; CFG.minutes = { 16: 30, 25: 45, 36: 60 }[CFG.size]; saveCfg(); wzRender(); }));
   b.querySelectorAll('[data-min]').forEach((x) => (x.onclick = () => { Snd.click(); CFG.minutes = +x.dataset.min; saveCfg(); wzRender(); }));
   b.querySelectorAll('[data-dm]').forEach((x) => (x.onclick = () => { Snd.click(); CFG.diffMode = x.dataset.dm; saveCfg(); wzRender(); }));
 }
@@ -1575,7 +1582,7 @@ function screenArena() {
   v.querySelector('[data-a=snd]').onclick = (e) => { prefs.sound = !prefs.sound; savePrefs(); e.currentTarget.innerHTML = ic(prefs.sound ? 'vol' : 'mute'); };
   v.querySelector('[data-a=fs]').onclick = fullscreen;
   v.querySelector('[data-a=undo]').onclick = undo;
-  v.querySelector('[data-a=final]').onclick = askFinal;
+  v.querySelector('[data-a=final]').onclick = () => askFinal();
   renderBoard(); renderTeams(); renderTurn(); renderClock();
 }
 function renderBoard() {
@@ -2329,6 +2336,30 @@ function drawer(html, cls = '') {
   d.querySelectorAll('[data-close]').forEach((b) => (b.onclick = closeDrawer));
   return d;
 }
+/* أقسام وصفحات بدل التمرير */
+let drTab = 0;
+function drTabs(d, names) {
+  const body = d.querySelector('.dr-body'), nav = el(`<div class="dr-tabs">${names.map((n, i) => `<button data-i="${i}">${n}</button>`).join('')}</div>`);
+  const show = (i) => { drTab = i; body.querySelectorAll('[data-tab]').forEach((s) => (s.style.display = +s.dataset.tab === i ? '' : 'none')); nav.querySelectorAll('button').forEach((b) => b.classList.toggle('on', +b.dataset.i === i)); fitBody(body); };
+  nav.querySelectorAll('button').forEach((b) => (b.onclick = () => { Snd.click(); show(+b.dataset.i); }));
+  body.before(nav); show(drTab);
+}
+function drPages(body, items) {
+  if (!body || !items.length || body.scrollHeight <= body.clientHeight + 1) return;
+  body.style.overflow = 'hidden';
+  const nav = el(`<div class="dr-pages"><button class="btn ghost sm" data-p="-1">السابق</button><b class="num"></b><button class="btn ghost sm" data-p="1">التالي</button></div>`); body.after(nav);
+  const cs = getComputedStyle(body), max = body.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom), pages = [[]];
+  let base = items[0].offsetTop;
+  items.forEach((it) => { if (it.offsetTop + it.offsetHeight - base > max && pages.at(-1).length) { pages.push([]); base = it.offsetTop; } pages.at(-1).push(it); });
+  let p = 0;
+  const show = () => { items.forEach((it) => (it.style.display = pages[p].includes(it) ? '' : 'none')); nav.querySelector('b').textContent = `${p + 1} / ${pages.length}`; nav.querySelector('[data-p="-1"]').disabled = !p; nav.querySelector('[data-p="1"]').disabled = p === pages.length - 1; };
+  nav.querySelectorAll('[data-p]').forEach((b) => (b.onclick = () => { Snd.click(); p = Math.min(pages.length - 1, Math.max(0, p + +b.dataset.p)); show(); }));
+  show();
+}
+/* المحتوى يدخل كاملًا: لو زاد نصغّره بالقدر اللازم فقط */
+function fitBody(b) { b.style.zoom = ''; let z = 1; while (z > .6 && b.scrollHeight > b.clientHeight + 1) { z -= .02; b.style.zoom = z.toFixed(2); } }
+let fitTick = 0;
+new MutationObserver(() => { if (!fitTick) fitTick = requestAnimationFrame(() => { fitTick = 0; $$('.q-body').forEach((b) => { const k = b.innerHTML.length; if (b._k !== k || b.scrollHeight > b.clientHeight + 1) { b._k = k; fitBody(b); } }); $$('.lw').forEach((e) => { let s = parseFloat(getComputedStyle(e).fontSize); while (s > 12 && e.scrollWidth > e.clientWidth + 1) { s -= 1; e.style.fontSize = s + 'px'; } }); }); }).observe(document.documentElement, { childList: true, subtree: true });
 function closeDrawer() { $$('.drawer-wrap').forEach((d) => d.remove()); }
 
 /* ── لوحة الملقي (بدون إجابات) ── */
@@ -2337,16 +2368,16 @@ function openPanel() {
   const cur = G.cur, qs = curQS();
   const d = drawer(`<header class="dr-h"><h3>${ic('gear')} لوحة الملقي</h3><button class="icbtn" data-close>${ic('x')}</button></header>
     <div class="dr-body">
-    <section><h4>${ic('clock')} المؤقتات</h4>
+    <section data-tab="0"><h4>${ic('clock')} المؤقتات</h4>
       <div class="row"><button class="btn ${G.clock.running ? 'ghost' : 'green'} sm" data-a="clk">${G.clock.running ? ic('pause') + ' إيقاف الوقت العام' : ic('play') + ' استئناف الوقت العام'}</button>
         <button class="btn ghost sm" data-a="clk+">+5 د</button><button class="btn ghost sm" data-a="clk-">−5 د</button><span class="num big">${fmtClock(G.clock.left)}</span></div>
       ${qs && !qs.res ? `<div class="row"><button class="btn ghost sm" data-a="qt">${QT.run ? ic('pause') + ' إيقاف مؤقت السؤال' : ic('play') + ' تشغيل مؤقت السؤال'}</button><button class="btn ghost sm" data-a="qt+">+10 ث</button></div>` : ''}
     </section>
-    ${cur || G.phase === 'final' ? `<section><h4>${ic('eye')} السؤال الحالي</h4><div class="row">
+    ${cur || G.phase === 'final' ? `<section data-tab="0"><h4>${ic('eye')} السؤال الحالي</h4><div class="row">
       ${qs && !qs.rev ? `<button class="btn blue sm" data-a="rev">كشف الإجابة</button>` : ''}
       ${qs && !qs.res && G.phase === 'arena' ? `<button class="btn green sm" data-a="ok">${ic('check')} صحيح</button><button class="btn red sm" data-a="no">${ic('x')} خطأ</button><button class="btn ghost sm" data-a="swap">${ic('refresh')} إلغاء واستبدال</button>` : ''}
       ${cur && G.phase === 'arena' ? `<button class="btn ghost sm" data-a="skipcur">${ic('skip')} إغلاق المربع دون نقاط</button>` : ''}</div></section>` : ''}
-    <section><h4>${ic('users')} الفريقان</h4>
+    <section data-tab="1"><h4>${ic('users')} الفريقان</h4>
       ${G.teams.map((T, ti) => `<div class="pteam" style="--tc:${teamColor(ti).color}">
         <input class="pt-name" data-t="${ti}" value="${esc(T.name)}" maxlength="22">
         <div class="row"><b class="num big">${T.score}</b>
@@ -2356,22 +2387,23 @@ function openPanel() {
         ${G.phase === 'arena' ? `<button class="btn ${G.turn === ti ? 'orange' : 'ghost'} sm" data-a="turn" data-t="${ti}" ${G.turn === ti ? 'disabled' : ''}>${G.turn === ti ? 'صاحب الدور' : 'اجعل الدور له'}</button>` : ''}
       </div>`).join('')}
     </section>
-    <section><h4>${ic('flag')} اللعبة</h4><div class="row">
+    <section data-tab="0"><h4>${ic('flag')} اللعبة</h4><div class="row">
       <button class="btn ghost sm" data-a="undo" ${U.length ? '' : 'disabled'}>${ic('undo')} تراجع عن آخر عملية (${U.length})</button>
       ${G.phase === 'arena' ? `<button class="btn orange sm" data-a="final">${ic('trophy')} الانتقال إلى تحدي القمة</button>` : ''}
       <button class="btn ghost sm" data-a="log">${ic('list')} سجل الأحداث</button></div>
       <div class="row"><button class="btn ghost sm" data-a="export">${ic('down')} تصدير الجلسة</button><button class="btn ghost sm" data-a="import">${ic('up')} استيراد جلسة</button>
       <button class="btn red sm" data-a="restart">${ic('refresh')} إعادة تشغيل اللعبة</button></div></section>
-    <section><h4>${ic('monitor')} العرض والصوت</h4>
+    <section data-tab="2"><h4>${ic('monitor')} العرض والصوت</h4>
       <div class="row"><label class="tog"><input type="checkbox" data-p="sound" ${prefs.sound ? 'checked' : ''}><i></i><span>الأصوات</span></label>
         <span class="vol">${ic('vol')}<input type="range" min="0" max="1" step="0.05" value="${prefs.vol}" data-p="vol"></span></div>
       <div class="row seg">${[['auto', 'تلقائي'], ['full', 'حركة كاملة'], ['lite', 'مخففة'], ['min', 'أقل حركة']].map(([k, n]) => `<button class="${prefs.motion === k ? 'on' : ''}" data-motion="${k}">${n}</button>`).join('')}</div>
       <div class="row"><label class="tog"><input type="checkbox" data-p="skip" ${prefs.skip ? 'checked' : ''}><i></i><span>مشاهد قصيرة (تجاوز المشاهد الطويلة)</span></label>
         <button class="btn ghost sm" data-a="fs">${ic('max')} ملء الشاشة</button></div></section>
-    <section><h4>${ic('book')} بنك الأسئلة</h4><p class="warn">${ic('lock')} يحتوي على الإجابات — افتحه بعيدًا عن شاشة الطلاب.</p>
+    <section data-tab="2"><h4>${ic('book')} بنك الأسئلة</h4><p class="warn">${ic('lock')} يحتوي على الإجابات — افتحه بعيدًا عن شاشة الطلاب.</p>
       <button class="btn ghost sm" data-a="bank">${ic('edit')} إدارة بنك الأسئلة</button></section>
-    <p class="keys">اختصارات: <kbd>مسافة</kbd> المؤقت · <kbd>R</kbd> كشف · <kbd>C</kbd> صحيح · <kbd>X</kbd> خطأ · <kbd>N</kbd> التالي · <kbd>Ctrl+Z</kbd> تراجع · <kbd>P</kbd> اللوحة · <kbd>F</kbd> ملء الشاشة · <kbd>M</kbd> كتم · <kbd>Esc</kbd> تخطي/إغلاق</p>
+    <p class="keys" data-tab="2">اختصارات: <kbd>مسافة</kbd> المؤقت · <kbd>R</kbd> كشف · <kbd>C</kbd> صحيح · <kbd>X</kbd> خطأ · <kbd>N</kbd> التالي · <kbd>Ctrl+Z</kbd> تراجع · <kbd>P</kbd> اللوحة · <kbd>F</kbd> ملء الشاشة · <kbd>M</kbd> كتم · <kbd>Esc</kbd> تخطي/إغلاق</p>
     </div>`, 'panel');
+  drTabs(d, ['اللعبة', 'الفريقان', 'العرض والبنك']);
   const on = (a, f) => d.querySelectorAll(`[data-a="${a}"]`).forEach((b) => (b.onclick = f));
   const refresh = () => { openPanel(); };
   on('clk', () => { act(() => { G.clock.running = !G.clock.running; logEv(-1, G.clock.running ? 'استُؤنف الوقت العام' : 'أُوقف الوقت العام'); }); renderClock(); refresh(); });
@@ -2419,6 +2451,7 @@ function openLog() {
   }).join('');
   drawer(`<header class="dr-h"><h3>${ic('list')} سجل الأحداث</h3><button class="icbtn" data-close>${ic('x')}</button></header>
     <div class="dr-body"><ul class="log">${rows || '<li>لا أحداث بعد</li>'}</ul></div>`, 'logd');
+  drPages($('.logd .dr-body'), $$('.logd .log li'));
 }
 
 /* ── تصدير/استيراد الجلسة والنتائج ── */
@@ -2442,7 +2475,7 @@ async function importSession() {
 }
 function exportResults() {
   if (!G) return;
-  const L = ['مُثابر | معركة الصعود — نتائج الجولة', new Date().toLocaleString('ar-SA'), ''];
+  const L = ['مُثابر | معركة الصعود — نتائج الجولة', new Date().toLocaleString('ar-SA-u-nu-latn'), ''];
   G.teams.forEach((T) => L.push(`${T.name}: ${T.score} نقطة · ${T.correct} إجابات صحيحة · ${T.beat} لصوص مهزومون · أعلى سلسلة ${T.best} · ${LV(T.lvl).name}`));
   if (G.winner != null) L.push('', `الفائز: ${G.teams[G.winner].name}`);
   L.push('', '— السجل —', ...G.log.map((e) => `${fmtClock(e.clk)}  ${e.team >= 0 ? G.teams[e.team].name : 'اللعبة'}: ${e.text}${e.delta ? ` (${e.delta > 0 ? '+' : ''}${e.delta})` : ''}`));
@@ -2551,6 +2584,7 @@ function openRulesOverlay() {
       <div><img src="${art('it_trophy')}" alt=""><p><b>القمة:</b> ${CFG.finalN} أسئلة مشتركة × ${CFG.finalPts} · التعادل يُحسم بسؤال فاصل.</p></div>
       <div class="ladder sm">${LEVELS.map((L) => `<span><img src="${art('rank_' + L.n)}" alt=""><b>${L.name}</b><small class="num" dir="ltr">${L.min}+</small></span>`).join('')}</div>
     </div>`, 'rulesd');
+  drPages($('.rulesd .dr-body'), [...$('.rulesd .dr-body').children]);
 }
 
 /* ── اختصارات لوحة المفاتيح ── */

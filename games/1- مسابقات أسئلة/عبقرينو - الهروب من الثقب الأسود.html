@@ -286,6 +286,7 @@ button:focus-visible,.tc:focus-visible{outline:.2rem solid var(--fl);outline-off
 .tl{position:absolute;z-index:2;top:-.9rem;inset-inline-start:-.55rem;width:3.3rem;height:3.3rem;padding:.2rem;border-radius:50%;background:rgba(5,14,20,.95);border:.16rem solid #a98f5d;pointer-events:none}.tl img{width:100%!important;height:100%!important;object-fit:contain;filter:none!important}.tl.on{pointer-events:auto;cursor:pointer;border-color:#FFD68C;animation:tlp 2s ease-in-out infinite}.tl.us{pointer-events:auto;cursor:pointer}.tc:has(.tl) .bd{inset-inline-start:3.1rem;transform:none}.prs{color:#FFD68C}.evn .prs{font-size:1.75rem}.drk{font-style:normal;color:#ffb26b;font-size:1.3rem;align-self:center}@keyframes tlp{50%{box-shadow:0 0 0 .5rem rgba(255,214,140,.28)}}.calm .tl.on{animation:none}
 .tdl{text-align:center}.tdl>img{display:block;margin:0 auto;height:8.5rem;width:auto}.tdl h2{margin:.2rem 0}.tdl p{font-size:1.6rem}.tdl .no{color:#ff9d8a}.tgs{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;margin:1rem 0}.tgs button{min-height:4rem;padding:.3rem 1.6rem;border-radius:1.2rem;border:.2rem solid var(--c);background:rgba(255,255,255,.08);font-size:1.7rem}.tgs button:hover{background:var(--c);color:#0a1216}
 .evn p{text-wrap:balance;font-size:2.1rem;line-height:1.6;margin:.6rem 0 0}.trr{display:flex;flex-wrap:wrap;justify-content:center;gap:.15rem;margin:.2rem 0}.rc .trr img{height:2.3rem;width:2.3rem;object-fit:contain}
+#s-game.done #mid.resm{bottom:8rem;top:5rem}.res2:has(.rc:nth-child(5)){gap:.7rem}.res2:has(.rc:nth-child(5)) .rc{width:20rem;padding:.6rem .7rem}.res2:has(.rc:nth-child(5)) .rc.w{width:22rem}.res2:has(.rc:nth-child(5)) .rc img{height:3.6rem}.res2:has(.rc:nth-child(5)) .rc b{font-size:1.65rem}.res2:has(.rc:nth-child(5)) .rc em{font-size:1.35rem}.res2:has(.rc:nth-child(5)) .rc .trr{margin:0}.res2:has(.rc:nth-child(5)) .rc .trr img{height:1.6rem;width:1.6rem}
 #ask .bx:has(.how){width:min(95vw,86rem)}#ask .how{columns:2;column-gap:2.6rem;font-size:1.36rem;line-height:1.6}#ask .how li{break-inside:avoid;margin-bottom:.35rem}
 @media (max-aspect-ratio:3/2){.many .tc .nm{white-space:normal;text-wrap:balance;font-size:1.6rem;line-height:1.2}}
 a.go{text-decoration:none}
@@ -4314,7 +4315,7 @@ const BANK = [["كم عدد سور القرآن الكريم؟","114 سورة",[
    - الخطوات إما HTML يُعاد رسمه (html) أو عناصر ثابتة تنبني مرة وحدة (build). */
 window.WZK = (() => {
   const TIER = { 3: 'يغيّر اللعبة كلها', 2: 'يغيّر الإيقاع', 1: 'لمسات وتفاصيل' };
-  const AR = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+  const AR = n => String(n);
   const dots = n => `<i class="wzk-dots">${[1, 2, 3].map(k => `<i class="${k <= n ? 'on' : ''}"></i>`).join('')}</i>`;
   const band = (n, t) => `<span class="wzk-band b${n}">${dots(n)}${t || TIER[n]}</span>`;
   const card = (tier, title, body, o = {}) => `<section class="wzk-card t${tier} ${o.cls || ''}" ${o.attr || ''}>${band(tier, o.band)}<header class="wzk-ch"><h3 class="wzk-h t${tier}">${title}</h3>${o.side ? `<span class="sp"></span>${o.side}` : ''}</header>${o.hint ? `<p class="wzk-hint">${o.hint}</p>` : ''}${body}</section>`;
@@ -4505,7 +4506,7 @@ const ST = {
   rings: { n: 'رتّب الحلقات', t: 'تفكير جماعي', how: ['خمس قطع ملخبطة', 'رتّبوها على الورق قبل ما يخلص الوقت', 'كل قطعة في مكانها الصحيح تنحسب لكم'], judge: 'اضغط كل فريق بعدد القطع الصحيحة' },
   scramble: { n: 'الكوكب المقلوب', t: 'سرعة بديهة', how: ['كل شيء مايل، والحروف طاحت', '<b>أول يد</b> ترتفع تقول الكلمة', 'خمس كلمات، وكل وحدة أطول'], judge: 'اضغط الفريق اللي عرف الكلمة' },
   flipq: { n: 'السؤال المقلوب', t: 'سرعة بديهة', how: ['السؤال <b>واقف على رأسه</b>', 'أول يد ترتفع تقرؤه وتجاوب', 'ثلاثة أسئلة'], judge: 'اضغط الفريق اللي جاوب صح' },
-  wind: { n: 'مجلس الريح', t: 'مفاوضات وتخريب', how: ['تفاوضوا: تحالفوا، وعدوا، هددوا', 'ثم كل قائد <b>يأشر على فريق واحد</b>', 'الأكثر إشارات <b>يرجع خطوتين</b>، ولو تعادلوا خطوة لكل واحد. واللي ما أشر عليه أحد <b>يتقدم خطوتين</b>'], judge: 'اضغط كل فريق بعدد اللي أشروا عليه' },
+  wind: { n: 'مجلس الريح', t: 'تشاور وإشارة', how: ['تشاوروا داخل فريقكم بصوت هادي', 'ثم كل قائد <b>يأشر على فريق واحد</b>', 'الأكثر إشارات <b>يرجع خطوتين</b>، ولو تعادلوا خطوة لكل واحد. واللي ما أشر عليه أحد <b>يتقدم خطوتين</b>'], judge: 'اضغط كل فريق بعدد اللي أشروا عليه' },
 };
 const pickN = (a, n) => shuffle([...a]).slice(0, n);
 function shuffle(a) { for (let i = a.length; i > 1;) { const j = Math.floor(Math.random() * i--);[a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -4593,10 +4594,10 @@ const ENG = (() => {
   const PRIZE = { 2: [3], 3: [2, 1], 4: [2, 1], 5: [2, 2, 1], 6: [2, 2, 1] };
   const STOPS = ['mercury', 'venus', 'earth', 'mars', 'belt', 'jupiter', 'saturn', 'uranus', 'neptune', 'pluto'], MAIN = STOPS.filter(s => s !== 'belt' && s !== 'pluto');
   const SIZES = {
-    s: { n: 'صغير', min: 15, stops: ['earth', 'mars', 'jupiter', 'neptune'], parts: 1 },
-    m: { n: 'متوسط', min: 25, stops: MAIN, parts: 1 },
-    l: { n: 'كبير', min: 45, stops: MAIN, parts: 2 },
-    x: { n: 'ضخم', min: 60, stops: STOPS, parts: 2 },
+    s: { n: 'صغير', min: 20, stops: ['earth', 'mars', 'jupiter', 'neptune'], parts: 1 },
+    m: { n: 'متوسط', min: 35, stops: MAIN, parts: 1 },
+    l: { n: 'كبير', min: 65, stops: MAIN, parts: 2 },
+    x: { n: 'ضخم', min: 80, stops: STOPS, parts: 2 },
   };
   const LEVELS = { calm: { n: 'هادئ', k: -.35 }, mid: { n: 'متوسط', k: 0 }, wild: { n: 'شرس', k: .35 } };
   const NEAR = 4, BACK = 2, BONUS = 3, TUNE = { start: 3, ramp: .35,
@@ -4646,11 +4647,11 @@ const ENG = (() => {
   const over = (S, b) => alive(S).filter(t => t.pos >= b.pos).map(t => t.id);
   function boxTick(S) {
     if (!S.opt?.box || isFinal(S)) { S.box = null; return null; } if (S.box && S.box.pos <= S.h + 1) { S.box = null; S.boxAt = S.r; } if (S.box || S.r < S.boxAt) return null;
-    const A = alive(S), p = Math.max(Math.min(...A.map(t => t.pos)) + 4, S.h + nextAdv(S) + 2); if (A.length < 2 || p > S.P.edge - 3) return null; if (!S.bag?.length) S.bag = mix(TOOLS); S.box = { pos: p, tool: S.bag.pop() }; S.box.past = over(S, S.box); return S.box;
+    const A = alive(S), p = Math.max(Math.min(...A.map(t => t.pos)) + 3, S.h + nextAdv(S) + 2); if (A.length < 2 || p > S.P.edge - 3) return null; if (!S.bag?.length) S.bag = mix(TOOLS); S.box = { pos: p, tool: S.bag.pop() }; S.box.past = over(S, S.box); return S.box;
   }
   function boxTake(S) {
     if (!S.box) return null; const N = over(S, S.box).filter(i => !S.box.past.includes(i)), L = N.map(i => S.teams[i]).filter(t => !t.tool), skip = N.filter(i => S.teams[i].tool); S.box.past = over(S, S.box); if (!L.length) return skip.length ? { ids: [], skip, tool: S.box.tool } : null;
-    const m = Math.max(...L.map(t => t.pos)), ids = L.filter(t => t.pos === m).map(t => t.id), tool = S.box.tool; for (const i of ids) S.teams[i].tool = tool; S.box = null; S.boxAt = S.r + 2; return { ids, skip: [], tool, many: L.length > ids.length };
+    const m = Math.min(...L.map(t => t.pos)), ids = L.filter(t => t.pos === m).map(t => t.id), tool = S.box.tool; for (const i of ids) S.teams[i].tool = tool; S.box = null; S.boxAt = S.r + 2; return { ids, skip: [], tool, many: L.length > ids.length };
   }
   // على مين تنفع الأداة؟ null يعني ما تحتاج هدفًا، ومصفوفة فاضية يعني ما تنفع الحين
   function targets(S, i) { const t = S.teams[i], F = alive(S).filter(x => x.id !== i); if (t.tool === 'shield') return null; if (t.tool === 'worm') { const U = F.filter(x => x.pos > t.pos), m = Math.min(...U.map(x => x.pos)); return U.filter(x => x.pos === m).map(x => x.id); } return F.map(x => x.id); }
@@ -5038,7 +5039,7 @@ const STN = (() => {
   }
 
   async function wind() {
-    if (ENG.alive(G).length < 3 || G.teams.length < 3) return storm(); judge('none'); ui.mid(`<div class="q"><h2>تفاوضوا</h2><p>الأكثر إشارات <b class="noc">يرجع 2</b> &nbsp; واللي ما أشر عليه أحد <b class="okc">يتقدم 2</b></p>${bar()}</div>`); SFX.wind(); let nx = .2; const c = clock(40, k => { setBar(k); if (k > nx) { SFX.wind(); nx += .2; } }); await Promise.race([c.p, ui.act('أشّروا الحين')]); c.stop();
+    if (ENG.alive(G).length < 3 || G.teams.length < 3) return storm(); judge('none'); ui.mid(`<div class="q"><h2>تشاوروا</h2><p>الأكثر إشارات <b class="noc">يرجع 2</b> &nbsp; واللي ما أشر عليه أحد <b class="okc">يتقدم 2</b></p>${bar()}</div>`); SFX.wind(); let nx = .2; const c = clock(40, k => { setBar(k); if (k > nx) { SFX.wind(); nx += .2; } }); await Promise.race([c.p, ui.act('أشّروا الحين')]); c.stop();
     for (const s of ['3', '2', '1']) { ui.mid(big(s), 'free'); SFX.beat(); await sleepK(800); } ui.mid(big('أشّروا!'), 'free'); SFX.raise(); judge('score', { max: 9, alive: 1 }); hint(ST.wind.judge); await settle('هبّت الريح'); const A = ENG.alive(G).map(t => t.id), mx = Math.max(...A.map(i => J.score[i] || 0)), d = {}; if (mx === 0) return { wind: {} }; const top = A.filter(i => J.score[i] === mx); top.forEach(i => d[i] = top.length > 1 ? -1 : -2); A.filter(i => !J.score[i]).forEach(i => d[i] = 2); return { wind: d };
   }
   const storm = () => quick(3, false);
@@ -5227,7 +5228,7 @@ async function duel(top) { V.road(false); V.hole(null); V.bg('edge'); V.cab(TM(t
 // أول من يوصل الصندوق ياخذه. لو وصلوا سوا، كل واحد له نسخة
 async function grab() {
   const b = ENG.boxTake(G); if (!b) return; if (!b.ids.length) { say(`${b.skip.map(nm).join(' و')} معه أداة، فالصندوق <b>يبقى للي بعده</b>`); await sleep(1600); return; }
-  say(`${b.ids.map(nm).join(' و')} ${b.ids.length > 1 ? 'وصلوا الصندوق سوا' : b.many ? 'أبعد اللي وصلوا الصندوق' : 'وصل الصندوق'}: <b>${TOOLS[b.tool].n}</b>`); SFX.back(); for (const i of b.ids) V.float(i, TOOLS[b.tool].n, '#FFD68C', 40); const x = V.R.box; if (x) await tween(700, k => x.take = k); V.R.box = null; ui.cards(); await sleep(1500);
+  say(`${b.ids.map(nm).join(' و')} ${b.ids.length > 1 ? 'وصلوا الصندوق سوا' : b.many ? 'أقرب اللي وصلوا للثقب، فالصندوق له' : 'وصل الصندوق'}: <b>${TOOLS[b.tool].n}</b>`); SFX.back(); for (const i of b.ids) V.float(i, TOOLS[b.tool].n, '#FFD68C', 40); const x = V.R.box; if (x) await tween(700, k => x.take = k); V.R.box = null; ui.cards(); await sleep(1500);
 }
 const names = L => L.map(i => TM(i).name).join(' و'), pairText = () => { const L = G.fx.pairs || [], in2 = L.flat(), one = ENG.alive(G).find(t => !in2.includes(t.id)); return L.map(([a, b]) => `${TM(a).name} مع ${TM(b).name}`).join('، ') + (one ? `، وبدون رباط: ${one.name}` : ''); };
 function planHint(why = ENG.isFinal(G) ? '' : ENG.nextAdv(G, 1)) {
@@ -5273,10 +5274,10 @@ const MODES = {
   classic: { n: 'كلاسيكي', i: 'sign_push', d: 'القواعد الأساسية، ثقب متوسط وتشاور مريح', f: ['تشاور 30 ث'], set: { level: 'mid', consult: 30, qt: 40, lvl: 0, late: true, box: false, events: false } },
   hot: { n: 'حماسي', i: 'sign_pull', d: 'الثقب أسرع والتشاور أقصر، فالبلع والرجوع أكثر', f: ['ثقب شرس', 'صندوق وأحداث'], set: { level: 'wild', consult: 20, qt: 30, lvl: 0, late: true, box: true, events: true } },
   adv: { n: 'متقدم', i: 'sign_guard', d: 'أسئلة صعبة وبدون «القريب يشوف»', f: ['صعب', 'كل الإشارات سرية'], set: { level: 'mid', consult: 30, qt: 40, lvl: 3, late: false, box: false, events: false } },
-  champ: { n: 'بطولة', i: 'box', d: 'رحلة كبيرة على فقرتين لكل كوكب ووقت أطول للتفاوض', f: ['حجم كبير', 'صندوق وأحداث'], set: { level: 'mid', consult: 45, qt: 40, lvl: 0, late: true, box: true, events: true, size: 'l' } },
+  champ: { n: 'بطولة', i: 'box', d: 'رحلة كبيرة على فقرتين لكل كوكب ووقت أطول للتشاور', f: ['حجم كبير', 'صندوق وأحداث'], set: { level: 'mid', consult: 45, qt: 40, lvl: 0, late: true, box: true, events: true, size: 'l' } },
 };
 const RULE_KEYS = ['level', 'consult', 'qt', 'lvl', 'late', 'box', 'events'], ORD = { 1: 'فقرة لكل كوكب', 2: 'فقرتان لكل كوكب' };
-const modeName = () => MODES[P.mode]?.n || 'مخصص', roundsOf = k => ENG.SIZES[k].stops.length * ENG.SIZES[k].parts, estMin = k => { const m = (roundsOf(k) * (132 + P.consult) + 240) / 60; return Math.round(m / 5) * 5 || 5; };
+const modeName = () => MODES[P.mode]?.n || 'مخصص', roundsOf = k => ENG.SIZES[k].stops.length * ENG.SIZES[k].parts, estMin = k => { const m = (roundsOf(k) * (205 + P.consult) + 240) / 60; return Math.round(m / 5) * 5 || 5; };
 function setRule(k, v) { P[k] = v; if (RULE_KEYS.includes(k)) { const m = Object.keys(MODES).find(x => RULE_KEYS.every(r => MODES[x].set[r] === P[r]) && !(x === 'champ' && P.size !== 'l')); P.mode = m || 'custom'; } savePrefs(); WZK.render(); sumUp(); }
 const chips = (k, L) => `<div class="wzk-seg">${L.map(([v, l, s]) => `<button type="button" class="wzk-chip ${P[k] === v ? 'on' : ''} ${s ? 'col' : ''}" data-k="${k}" data-v='${JSON.stringify(v)}'>${l}${s ? `<small>${s}</small>` : ''}</button>`).join('')}</div>`;
 const sw = (k, ic, t, d, inv) => `<button type="button" class="wzk-tg ${!!P[k] !== !!inv ? 'on' : ''}" data-tg="${k}" role="switch" aria-checked="${!!P[k] !== !!inv}"><span class="ti">${ic}</span><span class="tx"><b>${t}</b><small>${d}</small></span><span class="sw"></span></button>`;

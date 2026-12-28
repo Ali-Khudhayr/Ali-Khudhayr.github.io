@@ -203,7 +203,10 @@ body.hud-on #hud .hud-top { pointer-events: auto; }
 .rules header { display: flex; align-items: center; gap: 24px; }
 .rules header img { height: 100px; }
 .rules header h2 { flex: 1; font: 700 46px var(--font); color: var(--gold); }
-.rl-grid { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; gap: 20px; }
+.rl-grid { flex: 1; display: grid; min-height: 0; overflow: hidden; grid-template-columns: repeat(2, 1fr); gap: 20px; align-content: center; }
+.rl-grid.p2 { grid-template-columns: repeat(3, 1fr); }
+.rl-grid.p2 .rl-card p { font-size: 27px; }
+.rl-types .pw-ic { grid-row: span 2; align-self: center; }
 .rl-card { padding: 22px 26px; border-radius: 22px; background: var(--panel); border: 1px solid var(--edge); }
 .rl-card h3 { font: 700 30px var(--font); color: var(--gold); margin-bottom: 10px; display: flex; gap: 10px; align-items: center; }
 .rl-card p { font: 400 23px/1.7 var(--font); }
@@ -268,6 +271,9 @@ body.hud-on #hud .hud-top { pointer-events: auto; }
 .lineup img { height: 150px; margin: 0 -4px; }
 .stline { display: flex; height: 60px; align-items: center; }
 .stline img { width: 56px; height: 56px; object-fit: contain; margin: 0 -5px; }
+.trip .lineup, .trip .lineup img { height: 104px; }
+.trip .card-pick b { font-size: 25px; }
+.trip .chips:not(.col) { display: grid; grid-template-columns: 1fr 1fr; }
 .cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .chips { display: flex; gap: 10px; flex-wrap: wrap; }
 .chips.col { flex-direction: column; }
@@ -726,13 +732,14 @@ body.hud-on #hud .hud-top { pointer-events: auto; }
 .cg b { font: 700 28px var(--font); color: var(--gc); filter: brightness(1.25); text-shadow: 0 2px 8px rgba(0, 0, 0, .6); }
 .cg span { font: 500 20px var(--font); text-shadow: 0 2px 6px #000; }
 .clo.g0 .cg:nth-child(1), .clo.g1 .cg:nth-child(2), .clo.g2 .cg:nth-child(3), .clo.g3 .cg:nth-child(4), .clo.g4 .cg:nth-child(5) { opacity: 1; transform: none; }
-.clo-text { position: absolute; top: 300px; right: 560px; left: 100px; text-align: center; text-shadow: 0 2px 10px rgba(0, 0, 0, .75); }
+.clo-text { position: absolute; top: 300px; right: 560px; left: 100px; text-align: center; text-shadow: 0 2px 10px rgba(0, 0, 0, .75); padding: 22px 30px 6px; border-radius: 28px; background: rgba(4, 16, 36, .72); }
 .clo-text p { opacity: 0; transform: translateY(18px); transition: opacity 1.1s, transform 1.1s; margin-bottom: 18px; }
 .clo-text .l1 { font: 500 34px/1.7 var(--font); }
 .clo-text .l2 { font: 500 30px/1.7 var(--font); color: #DDEFFD; }
 .clo-text .l3 { font: 700 38px/1.6 var(--font); color: #FFF4D6; }
 .clo-text .l4 { font: 700 50px/1.4 var(--font); color: #FFE08A; }
 .clo.l1 .l1, .clo.l2 .l2, .clo.l3 .l3, .clo.l4 .l4 { opacity: 1; transform: none; }
+.clo:not(.l1, .l2, .l3, .l4) .clo-text { background: none; }
 .clo-end { position: absolute; bottom: 138px; right: 560px; left: 100px; display: flex; flex-direction: column; align-items: center; gap: 4px; opacity: 0; transition: opacity 1.2s; }
 .clo-end img { width: 190px; }
 .clo-end span { font: 700 28px var(--font); color: var(--gold); text-shadow: 0 2px 8px #000; }
@@ -743,6 +750,9 @@ body.hud-on #hud .hud-top { pointer-events: auto; }
 body.panel-on #panel { transform: none; }
 .pn-head { display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-bottom: 1px solid rgba(255, 255, 255, .12); font: 700 26px var(--font); color: var(--gold); }
 .pn-head .icbtn { margin-inline-start: auto; height: 46px; min-width: 46px; }
+.pn-tabs { display: flex; gap: 8px; padding: 10px 18px 0; }
+.pn-tabs button { flex: 1; height: 46px; border-radius: 14px; background: rgba(255, 255, 255, .06); border: 2px solid rgba(255, 255, 255, .16); color: #fff; font: 700 19px var(--font); }
+.pn-tabs button.on { background: rgba(255, 196, 61, .2); border-color: var(--gold); color: var(--gold); }
 .pn-body { flex: 1; overflow-y: auto; padding: 8px 18px 26px; }
 .pn-body section h4 { font: 700 19px var(--font); color: var(--gold); margin: 14px 0 8px; opacity: .9; }
 .pbtn { width: 100%; display: flex; align-items: center; gap: 12px; padding: 11px 14px; margin-bottom: 8px; border-radius: 12px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .14); color: #fff; font: 600 21px var(--font); text-align: right; }
@@ -1755,6 +1765,15 @@ function togglePanel(force) {
   const on = force != null ? force : !document.body.classList.contains('panel-on');
   document.body.classList.toggle('panel-on', on); prefs.panel = on; store.set(LS.prefs, prefs); if (on) renderPanel(); Snd.click();
 }
+let PTAB = 0;
+/* المحتوى يدخل كاملًا: لو زاد نصغّره بالقدر اللازم فقط */
+function fitIn(b) { b.style.zoom = ''; let z = 1; while (z > .6 && b.scrollHeight > b.clientHeight + 1) { z -= .02; b.style.zoom = z.toFixed(2); } }
+function fitName(e) { e.style.fontSize = ''; let s = parseFloat(getComputedStyle(e).fontSize); while (s > 11 && e.scrollWidth > e.clientWidth + 1) { s -= 1; e.style.fontSize = s + 'px'; } }
+let fitTick = 0;
+new MutationObserver(() => { if (!fitTick) fitTick = requestAnimationFrame(() => { fitTick = 0;
+  document.querySelectorAll('.wz-body, .rl-grid, .qs-card').forEach((b) => { const k = b.innerHTML.length; if (b.clientHeight && (b._k !== k || b.scrollHeight > b.clientHeight + 1)) { b._k = k; fitIn(b); } });
+  document.querySelectorAll('.tc-name, .tm-name, .pteam span, .sp-card span').forEach((e) => { const k = e.textContent; if (e.clientWidth && (e._k !== k || e.scrollWidth > e.clientWidth + 1)) { e._k = k; fitName(e); } });
+}); }).observe(document.documentElement, { childList: true, subtree: true });
 function renderPanel() {
   const p = $('#panel'); if (!p || !document.body.classList.contains('panel-on')) return;
   const inGame = !!G && ['arena', 'world', 'question', 'gain', 'storm', 'final', 'tie', 'crown', 'closing'].includes(G.phase);
@@ -1770,25 +1789,28 @@ function renderPanel() {
     inGame && ['world', 'question'].includes(G.phase) && !G.cur?.qid && { k: 'back', label: 'العودة إلى ساحة النزال', ic: 'home', fn: backToArena },
   ];
   p.innerHTML = `<div class="pn-head">${ic('sliders')}<b>لوحة المعلم</b><button class="icbtn" data-pa="close" title="إخفاء (P)">${ic('x')}</button></div>
+    <div class="pn-tabs">${['الآن', 'المسابقة', 'العرض'].map((n, i) => `<button data-i="${i}">${n}</button>`).join('')}</div>
     <div class="pn-body">
-      ${CTX.actions.length ? `<section><h4>${esc(CTX.title || 'الآن')}</h4>${CTX.actions.map(btn).join('')}</section>` : ''}
-      <section><h4>التحكم</h4>${sys.filter(Boolean).map(btn).join('')}</section>
-      ${G && inGame ? `<section><h4>الفرق</h4>${G.teams.map((T, t) => `<button class="pteam" data-pt="${t}" style="--tc:${teamColor(t)}">${embImg(T.emblem)}<span>${esc(T.name)}</span><b class="num">${total(t)}</b><i>${GEM_ORDER.map((g) => `<em style="--gc:${GEMS[g].color};--f:${clamp(gemPts(t, g) / 100, 0, 1)}"></em>`).join('')}</i></button>`).join('')}</section>` : ''}
-      <section><h4>العرض والصوت</h4>
+      ${CTX.actions.length ? `<section data-tab="0"><h4>${esc(CTX.title || 'الآن')}</h4>${CTX.actions.map(btn).join('')}</section>` : ''}
+      <section data-tab="0"><h4>التحكم</h4>${sys.filter(Boolean).map(btn).join('')}</section>
+      ${G && inGame ? `<section data-tab="1"><h4>الفرق</h4>${G.teams.map((T, t) => `<button class="pteam" data-pt="${t}" style="--tc:${teamColor(t)}">${embImg(T.emblem)}<span>${esc(T.name)}</span><b class="num">${total(t)}</b><i>${GEM_ORDER.map((g) => `<em style="--gc:${GEMS[g].color};--f:${clamp(gemPts(t, g) / 100, 0, 1)}"></em>`).join('')}</i></button>`).join('')}</section>` : ''}
+      <section data-tab="2"><h4>العرض والصوت</h4>
         <div class="prow"><button class="pbtn sm" data-pa="snd">${ic(prefs.sound ? 'vol' : 'mute')}<span>${prefs.sound ? 'كتم' : 'تشغيل الصوت'}</span><kbd>M</kbd></button><input type="range" min="0" max="1" step="0.05" value="${prefs.vol}" data-pa="vol" aria-label="مستوى الصوت"></div>
         <div class="seg" data-seg="fx">${[['high', 'مرتفع'], ['mid', 'متوازن'], ['low', 'مخفّف']].map(([k, n]) => `<button class="${prefs.fx === k ? 'on' : ''}" data-v="${k}">${n}</button>`).join('')}</div>
         <div class="seg" data-seg="cine">${[['full', 'مشاهد كاملة'], ['short', 'مشاهد مختصرة']].map(([k, n]) => `<button class="${prefs.cine === k ? 'on' : ''}" data-v="${k}">${n}</button>`).join('')}</div>
         <button class="pbtn sm" data-pa="fs">${ic('max')}<span>ملء الشاشة</span><kbd>F</kbd></button>
       </section>
-      ${G && inGame ? `<section><h4>المسابقة</h4>
+      ${G && inGame ? `<section data-tab="1"><h4>المسابقة</h4>
         <button class="pbtn sm" data-pa="save">${ic('save')}<span>حفظ الآن</span></button>
         <button class="pbtn sm" data-pa="log">${ic('list')}<span>سجل النقاط</span></button>
         <button class="pbtn sm" data-pa="names">${ic('edit')}<span>تعديل أسماء الفرق</span></button>
         <button class="pbtn sm" data-pa="results">${ic('trophy')}<span>إنهاء المسابقة وعرض النتائج</span></button>
         <button class="pbtn sm dan" data-pa="restart">${ic('refresh')}<span>إعادة بدء المسابقة</span></button>
       </section>` : ''}
-      <p class="pn-keys">مسافة: المؤقت · Enter: متابعة · R: كشف الإجابة · Esc: تخطي · F: ملء الشاشة · M: كتم · P: اللوحة</p>
+      <p class="pn-keys" data-tab="2">مسافة: المؤقت · Enter: متابعة · R: كشف الإجابة · Esc: تخطي · F: ملء الشاشة · M: كتم · P: اللوحة</p>
     </div>`;
+  const tab = (i) => { PTAB = i; p.querySelectorAll('.pn-body [data-tab]').forEach((s) => (s.style.display = +s.dataset.tab === i ? '' : 'none')); p.querySelectorAll('.pn-tabs button').forEach((b) => b.classList.toggle('on', +b.dataset.i === i)); fitIn(p.querySelector('.pn-body')); };
+  p.querySelectorAll('.pn-tabs button').forEach((b) => (b.onclick = () => { Snd.click(); tab(+b.dataset.i); })); tab(PTAB);
   const all = [...CTX.actions, ...sys.filter(Boolean)];
   p.querySelectorAll('[data-pa]').forEach((b) => {
     const k = b.dataset.pa;
@@ -1818,7 +1840,7 @@ function teamDetail(t) {
 }
 function showLog() {
   const rows = G.log.map((e) => `<tr><td>${esc(e.label)}</td><td>${esc(G.teams[e.t].name)}</td><td style="color:${GEMS[e.g].color}">${GEMS[e.g].short}</td><td class="num">${e.p}</td></tr>`).reverse().join('');
-  const aud = G.audit.map((a) => `<li>${new Date(a.at).toLocaleTimeString('ar-SA')} — ${esc(a.what)}: ${esc(a.label || '')} ${esc(a.pts || '')}</li>`).join('');
+  const aud = G.audit.map((a) => `<li>${new Date(a.at).toLocaleTimeString('ar-SA-u-nu-latn')} — ${esc(a.what)}: ${esc(a.label || '')} ${esc(a.pts || '')}</li>`).join('');
   const o = modal(`<h3>سجل النقاط</h3><div class="logwrap"><table class="logt"><thead><tr><th>العملية</th><th>الفريق</th><th>الجوهرة</th><th>النقاط</th></tr></thead><tbody>${rows || '<tr><td colspan="4">لا عمليات بعد</td></tr>'}</tbody></table>
     ${aud ? `<h4>تدخلات المعلم</h4><ul class="aud">${aud}</ul>` : ''}</div><div class="row"><button class="btn ghost" data-x>إغلاق</button></div>`, 'wide');
   o.querySelector('[data-x]').onclick = () => o.close();
@@ -1955,32 +1977,36 @@ async function screenOpening() {
 }
 function savedLabel(s) {
   const ph = { final: 'التحدي الحاسم', tie: 'السؤال الفاصل', crown: 'التتويج', closing: 'الختام', storm: 'عاصفة' }[s.phase];
-  return `${s.teams.length} فرق · ${ph || 'الجولة ' + s.round} · ${new Date(s.saved || s.id).toLocaleString('ar-SA', { hour: 'numeric', minute: '2-digit', day: 'numeric', month: 'short' })}`;
+  return `${s.teams.length === 2 ? 'فريقان' : s.teams.length + ' فرق'} · ${ph || 'الجولة ' + s.round} · ${new Date(s.saved || s.id).toLocaleString('ar-SA-u-nu-latn', { hour: 'numeric', minute: '2-digit', day: 'numeric', month: 'short' })}`;
 }
 
 /* ══════════ طريقة اللعب (شرح مختصر مصوّر للمعلم والطلاب) ══════════ */
 function screenRules() {
   hooks(); setBg('bg_kingdom');
   const v = show('rules', `<div class="rules">
-    <header><img src="${art('title')}" alt=""><h2>طريقة اللعب</h2><button class="btn ghost" data-a="back">${ic('chevR')} رجوع</button></header>
-    <div class="rl-grid">
+    <header><img src="${art('title')}" alt=""><h2>طريقة اللعب</h2><button class="btn gold" data-a="pg"></button><button class="btn ghost" data-a="back">${ic('chevR')} رجوع</button></header>
+    <div class="rl-grid p1">
       <section class="rl-card"><h3>${ic('star')} الهدف</h3><p>تاجٌ لا يكتمل إلا بخمس جواهر. كل جوهرة تحتاج <b class="num">100</b> نقطة، ورصيد التاج هو مجموع الجواهر. الأعلى رصيدًا يُتوَّج.</p>
         <div class="rl-gems">${GEM_ORDER.map((g) => `<span style="--gc:${GEMS[g].color}"><img src="${art('gem_' + g)}" alt="">${GEMS[g].short}<small>${GEMS[g].dom}</small></span>`).join('')}</div></section>
       <section class="rl-card"><h3>${ic('flag')} الجولات والصناديق</h3><p>في كل جولة دور لكل فريق: يختار أي جوهرة لم تكتمل بعد (ويستطيع العودة إليها في جولة لاحقة)، ثم يفتح صندوقًا: <b>برونزي</b> سهل <span class="num">20</span> · <b>فضي</b> متوسط <span class="num">35</span> · <b>ذهبي</b> صعب <span class="num">50</span>. الصندوق المفتوح يبقى مفتوحًا، وتتجدّد كنوز العالم إذا فُتحت كلها.</p></section>
       <section class="rl-card"><h3>${ic('zap')} أشكال الأسئلة</h3><ul class="rl-types">${POOL_TYPES.filter((t) => TYPES[t].art).map((t) => `<li><img src="${typeArt(t)}" alt=""><b>${TYPES[t].name}</b><span>${TYPES[t].desc} · <span class="num">${TYPES[t].time}</span> ث</span></li>`).join('')}</ul></section>
       <section class="rl-card"><h3>${ic('shield')} القدرات الثلاث</h3><ul class="rl-types pw-rules">${POWER_ORDER.map((k) => `<li><i class="pw-ic">${ic(POWERS[k].ic)}</i><b>${POWERS[k].name}</b><span>${POWERS[k].desc}</span></li>`).join('')}</ul><p>لكل فريق كل قدرة مرة واحدة في المسابقة، تُفعَّل قبل كشف الإجابة.</p></section>
+    </div><div class="rl-grid p2">
       <section class="rl-card"><h3>${ic('storm')} عواصف الأخلاق (50 نقطة)</h3><p>تحدٍّ جماعي مفاجئ تجيب عنه كل الفرق كتابيًا في الوقت نفسه. النقاط تُضاف لجوهرة العاصفة: كاملة 50 · جزئية 25.</p><div class="rl-storms">${STORM_ORDER.map((s) => `<span><img src="${art('storm_' + s)}" alt="">${STORMS[s].name}</span>`).join('')}</div></section>
       <section class="rl-card"><h3>${ic('door')} بوابة التاج (250 نقطة)</h3><p>خمسة أسئلة مشتركة — سؤال لكل جوهرة (50 نقطة) — تجيب عنها كل الفرق كتابيًا. ثم التتويج. عند التعادل: سؤال فاصل للمتعادلين فقط دون نقاط جديدة.</p></section>
       <section class="rl-card"><h3>${ic('check')} قواعد العدل</h3><p>لا خصم ولا سرقة نقاط؛ الإجابة الخاطئة لا تمنح نقاطًا ولا تسحب ما سبق. المعلم وحده يعتمد النقاط، ويستطيع التراجع عن آخر تقييم.</p></section>
     </div></div>`);
+  const pg = v.querySelector('[data-a=pg]'); let page = 0;
+  const paint = () => { v.querySelector('.p1').style.display = page ? 'none' : ''; v.querySelector('.p2').style.display = page ? '' : 'none'; pg.innerHTML = page ? `${ic('chevR')} السابق` : `التالي: العواصف والبوابة ${ic('chevL')}`; };
+  pg.onclick = () => { Snd.click(); page ^= 1; paint(); }; paint();
   v.querySelector('[data-a=back]').onclick = () => { Snd.click(); screenOpening(); };
-  hooks({ enter: () => screenOpening() });
+  hooks({ enter: () => { if (page) screenOpening(); else { page = 1; paint(); } } });
 }
 
 /* ══════════ ٣) الإعداد على خطوات (نفس منهج خريطة النفوذ ومُثابر) ══════════ */
 const WZ = { step: 0 };
 const WZ_STEPS = [
-  { name: 'الرحلة', sum: () => `${CFG.nTeams} فرق · ${CFG.storms} عواصف` },
+  { name: 'الرحلة', sum: () => `${CFG.nTeams === 2 ? 'فريقان' : CFG.nTeams + ' فرق'} · ${CFG.storms} عواصف` },
   { name: 'المتنافسون', sum: () => CFG.teams.slice(0, CFG.nTeams).map((t) => t.name.replace('فريق ', '')).join(' · ') },
   { name: 'الإيقاع', sum: () => `${CFG.pace === 'relaxed' ? 'وقت مريح' : 'وقت عادي'} · ${CFG.level === 'ramp' ? 'متدرّج' : 'متنوّع'}` },
   { name: 'العرض والصوت', sum: () => `مؤثرات ${{ high: 'مرتفعة', mid: 'متوازنة', low: 'مخففة' }[prefs.fx]} · ${prefs.sound ? 'بصوت' : 'بلا صوت'}` },
@@ -2019,17 +2045,17 @@ function wzRender() {
   v.querySelector('[data-a=prev]').style.visibility = WZ.step ? 'visible' : 'hidden';
   const nx = v.querySelector('[data-a=next]'); nx.style.display = last ? 'none' : ''; nx.innerHTML = last ? '' : `التالي: ${WZ_STEPS[WZ.step + 1].name} ${ic('chevL')}`;
   const go = v.querySelector('[data-a=go]'); go.disabled = !last; go.classList.toggle('locked', !last); go.title = last ? '' : 'يُفتح في الخطوة الأخيرة';
-  v.querySelector('.wz-sum').innerHTML = `${ic('clock')} نحو <b class="num">${estMinutes()}</b> دقيقة · <b class="num">${CFG.rounds}</b> جولات · <b class="num">${CFG.nTeams * CFG.rounds}</b> سؤالًا · ${CFG.storms} عواصف · الجوهرة تكتمل عند <b class="num">100</b>`;
+  v.querySelector('.wz-sum').innerHTML = `${ic('clock')} نحو <b class="num">${estMinutes()}</b> دقيقة · <b class="num">${CFG.rounds}</b> ${CFG.rounds > 10 ? 'جولة' : 'جولات'} · <b class="num">${CFG.nTeams * CFG.rounds}</b> سؤالًا · ${CFG.storms} عواصف · الجوهرة تكتمل عند <b class="num">100</b>`;
 }
 function wzStep1() {
   const saved = loadSaved();
   const teamsCard = (n) => `<button class="card-pick ${CFG.nTeams === n ? 'on' : ''}" data-nt="${n}"><div class="lineup">${'bocn'.slice(0, n).split('').map((c) => `<img src="${art(heroKey(c, 'idle'))}" alt="">`).join('')}</div><b>${['', '', 'فريقان', 'ثلاثة فرق', 'أربعة فرق'][n]}</b><small>${n * CFG.rounds} سؤالًا أساسيًا · نحو ${Math.round(5 + n * 8.75 + CFG.storms * 2 + 14)} دقيقة</small>${n === 4 ? '<i class="rec">الافتراضي</i>' : ''}</button>`;
   return `${saved ? `<div class="resume-bar">${ic('save')}<span>رحلة محفوظة: ${esc(savedLabel(saved))}</span><button class="btn blue" data-a="resume">متابعة الرحلة السابقة</button><button class="btn ghost" data-a="drop">${ic('trash')} حذفها</button></div>` : ''}
-  <section class="pane big">${band(3, 'يغيّر اللعبة كلها')}<h2 class="h1">عدد الفرق</h2><p class="hint">كل فريق له شخصية مثابر ومنصة وتاج خاص، ودور واحد في كل جولة.</p>
+  <div class="cols2 trip"><section class="pane big">${band(3, 'يغيّر اللعبة كلها')}<h2 class="h1">عدد الفرق</h2><p class="hint">كل فريق له شخصية مثابر ومنصة وتاج خاص، ودور واحد في كل جولة.</p>
     <div class="cards3">${[2, 3, 4].map(teamsCard).join('')}</div></section>
   <section class="pane">${band(3, 'يغيّر طول المسابقة')}<h2 class="h1">عدد الجولات</h2><p class="hint">في كل جولة سؤال لكل فريق. الجوهرة تكتمل عند 100 نقطة (سهل 20 · متوسط 35 · صعب 50)، فالجولات الأكثر تعطي فرصة أكبر لاكتمال التاج.</p>
-    <div class="chips">${[6, 8, 10, 12].map((r) => chip(CFG.rounds === r, `data-rd="${r}"`, `<b><span class="num">${r}</span> جولات</b><small>نحو ${Math.round(5 + CFG.nTeams * r * 1.6 + CFG.storms * 2 + 14)} دقيقة</small>`, 'lg')).join('')}</div></section>
-  <div class="cols2">
+    <div class="chips">${[6, 8, 10, 12].map((r) => chip(CFG.rounds === r, `data-rd="${r}"`, `<b><span class="num">${r}</span> ${r > 10 ? 'جولة' : 'جولات'}</b><small>نحو ${Math.round(5 + CFG.nTeams * r * 1.6 + CFG.storms * 2 + 14)} دقيقة</small>`, 'lg')).join('')}</div></section></div>
+  <div class="cols2 trip">
   <section class="pane">${band(3, 'يغيّر اللعبة كلها')}<h2 class="h1">عواصف الأخلاق</h2><p class="hint">أحداث جماعية مفاجئة (دقيقتان تقريبًا لكل عاصفة) تشارك فيها كل الفرق معًا.</p>
     <div class="cards3 sm">${[3, 4, 5].map((s) => `<button class="card-pick sm ${CFG.storms === s ? 'on' : ''}" data-st3="${s}"><div class="stline">${STORM_ORDER.slice(0, s).map((k) => `<img src="${art('storm_' + k)}" alt="">`).join('')}</div><b><span class="num">${s}</span> عواصف</b><small>${s * 2} دقائق تقريبًا</small>${s === 3 ? '<i class="rec">الافتراضي</i>' : ''}</button>`).join('')}</div></section>
   <section class="pane">${band(2, 'يغيّر الإيقاع')}<h2 class="h2">موعد العواصف</h2>
@@ -2329,6 +2355,7 @@ function barqEnd(q) {
 function approveTurn(pts) {
   const c = G.cur; if (!c || c.stage === 'graded' || BUSY) return;
   const base = pts; pts = c.val ? turnPts(c, base) : pts;
+  (G.vals = G.vals || {})[c.key] = c.val ? turnPts(c, c.val) : 0;
   const res = award(c.key, 'turn', `الجولة ${c.round} · ${c.d ? DIFF[c.d].name + ' · ' : ''}${TYPES[c.type].name}${c.pw && c.pw.dbl ? ' ×2' : ''}${c.pw && c.pw.shield && base === 0 ? ' (درع)' : ''}`, [{ t: c.t, g: c.g, p: pts }]);
   if (!res) return;
   if (c.pw) { const P = teamPowers(c.t); ['shield', 'dbl'].forEach((k) => { if (c.pw[k]) P[k] = true; }); if (c.pw.shield && base === 0) toast('الدرع حمى الفريق: نصف النقاط بدل الصفر', 'ok'); }
@@ -2816,7 +2843,7 @@ async function askUndo() {
   regrade(removed);
 }
 function regrade(removed) {
-  const { key, kind, label, g } = removed[0], max = kind === 'turn' ? 100 : 50, vals = kind === 'turn' ? [100, 75, 50, 25, 0] : [50, 25, 0];
+  const { key, kind, label, g } = removed[0], val = (G.vals || {})[key] || 0, max = kind === 'turn' ? val || 100 : 50, vals = kind === 'turn' ? (val ? [val, Math.round(val / 2), 0] : [100, 75, 50, 25, 0]) : [50, 25, 0];
   const o = modal(`<h3>إعادة التقييم</h3><p>${esc(label)} · ${GEMS[g].name}</p><div class="rg">${removed.map((e) => `<div class="rgrow" data-t="${e.t}">${teamChip(e.t)}<div class="seg3">${vals.map((x) => `<button data-v="${x}" class="${x === e.p ? 'on' : ''}">${x}</button>`).join('')}</div><input type="number" min="0" max="${max}" step="5" value="${e.p}" aria-label="النقاط"></div>`).join('')}</div>
     <div class="row"><button class="btn gold" data-y>${ic('check')} اعتماد التقييم الجديد</button><button class="btn ghost" data-n>إبقاؤه دون تقييم</button></div>`, 'wide');
   o.dataset.lock = '1';
